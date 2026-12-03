@@ -61,6 +61,11 @@ REQUIRED = ("title", "description", "date", "slug", "summary")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$")
 NAV_RE = re.compile(r'(<a href="[^"]*learn/index\.html">Learn</a>)')
+# The brand mailbox (hq#1569). The catalog build in mpacarroll/ai-education writes the
+# same line after the Etsy link (build_site.contact_line), and patch_chrome adds it to
+# any page that lacks it, so a republish from an older catalog cannot drop it.
+SUPPORT_EMAIL = "hello@homeschoolaitutor.com"
+CONTACT_LINE = f'<p>Questions: <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a></p>'
 FOOT_RE = re.compile(
     r'(<a href="https://homeschoolaitutor\.etsy\.com">Visit the Etsy shop</a></p>)'
 )
@@ -437,6 +442,7 @@ def chrome(page: Path, title: str, description: str, canonical: str, ld: str, ma
 <p>Every guide is an instant download from our Etsy shop, HomeschoolAITutor. The guides are
 written with AI help, and you run them with an AI tutor of your choice.</p>
 <p><a href="https://homeschoolaitutor.etsy.com">Visit the Etsy shop</a></p>
+{CONTACT_LINE}
 <p><a href="{blog_href}">Blog</a></p></div>
 <div><form class="subscribe" action="https://app.kit.com/forms/9983977/subscriptions" method="POST"><h3>Stay in the loop</h3><p>New guides and updates by email. Unsubscribe any time.</p><label class="sr" for="em">Email</label><input id="em" type="email" name="email_address" placeholder="you@example.com" required><button type="submit">Sign me up</button></form></div>
 <p class="subjects-all">Browse by subject: {subjects}</p>
@@ -538,6 +544,14 @@ def patch_chrome() -> int:
             )
             if count != 1:
                 raise SystemExit(f"could not add Blog to the footer in {path.relative_to(ROOT)}")
+        if sep and SUPPORT_EMAIL not in new_foot:
+            new_foot, count = FOOT_RE.subn(
+                lambda match: match.group(1) + "\n" + CONTACT_LINE,
+                new_foot,
+                count=1,
+            )
+            if count != 1:
+                raise SystemExit(f"could not add the contact line to the footer in {path.relative_to(ROOT)}")
         updated = new_head + sep + new_foot
         if updated != text:
             path.write_text(updated, encoding="utf-8")
