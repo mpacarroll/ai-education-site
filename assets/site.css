@@ -73,6 +73,12 @@ img{max-width:100%;height:auto}
 .steps ol{list-style:none;margin:0;padding-block:22px;display:flex;gap:10px 36px;flex-wrap:wrap;counter-reset:s}
 .steps li{counter-increment:s;display:flex;align-items:baseline;gap:10px;font-size:16px}
 .steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:26px;color:var(--ink)}
+.proof{border-bottom:1px solid var(--line);padding-block:28px}
+.proof h2{margin:0 0 14px}
+.proof .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 28px;margin-bottom:12px}
+.proof .pgrid b{display:block;font-family:var(--display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1}
+.proof .pgrid span{display:block;font-size:15px;line-height:1.45;margin-top:4px}
+.proof a.more{font-weight:700;color:var(--ink);text-underline-offset:3px}
 
 .shop{padding-block:44px 30px}
 h2.big,.shop h2,.checks h2,.sub-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;margin:0 0 18px;color:var(--ink);text-wrap:balance}
