@@ -160,6 +160,8 @@ a.buy{font-family:var(--display);font-weight:700;font-size:18px;text-decoration:
 .article h3{font-family:var(--display);font-weight:700;font-size:20px;margin:26px 0 8px}
 .article p,.article li{font-size:17.5px;line-height:1.6}
 .article blockquote{margin:18px 0;padding:14px 18px;background:#F4F1E8;border-left:4px solid var(--pencil);border-radius:4px}
+.article pre{background:var(--sheet);border:1.5px solid var(--line);border-radius:6px;padding:.9rem;margin:18px 0;max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-wrap:break-word;font-family:var(--mono);font-size:13.5px;line-height:1.5}
+.article pre code{white-space:inherit;overflow-wrap:inherit;font:inherit}
 .article blockquote p{margin:0;font-family:var(--mono);font-size:15px;line-height:1.5;white-space:pre-wrap}
 .article .faq{margin-top:36px;padding-top:8px;border-top:1px solid #DCE2D9}
 .article .faq h2{margin-top:22px}
@@ -204,4 +206,25 @@ a.buy{font-family:var(--display);font-weight:700;font-size:18px;text-decoration:
   .card h4{font-size:15.5px}
   .card .buy{flex-direction:column;gap:2px}
   .bgrid{grid-template-columns:minmax(0,1fr)}
+  .article{padding-top:28px}
+  .article h1{font-size:clamp(30px,8vw,50px)}
+}
+
+/* Blog articles share the Learn article styles. Tables scroll on a phone.
+   The site repo's blog (ai-education-site posts/, blog/) uses these rules; they
+   first lived only in that repo's copy of site.css, so every publish from here
+   overwrote them (hq#1385). Keep them here. */
+.article a{text-underline-offset:3px}
+.article .table-wrap{overflow-x:auto;margin:1rem 0 1.4rem;-webkit-overflow-scrolling:touch}
+.article table{border-collapse:collapse;width:100%;font-size:15.5px}
+.article th,.article td{border:1px solid var(--line);padding:.45rem .65rem;text-align:left;vertical-align:top}
+.article th{font-family:var(--display);font-weight:700;color:var(--ink);background:var(--sheet)}
+.article .date time{color:inherit}
+.learn-list time{display:block;font-size:13px;letter-spacing:.01em;margin:0 0 4px;color:var(--muted)}
+.article ul,.article ol{padding-left:1.25rem}
+.article li+li{margin-top:.35rem}
+@media (prefers-color-scheme: dark){
+  .article .lede,.article .date,.learn-list p,.learn-list time{color:var(--muted)}
+  .learn-list li{background:var(--sheet);border-color:var(--line)}
+  .article blockquote{background:#24302A;color:var(--graphite)}
 }
