@@ -1,0 +1,11 @@
+{
+  "name": "@mc/copy-lint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "House copy-style lint for the fleet: no em dashes, no exclamation points, American spelling, and per-brand rules (TripDeputy, Ground Truth Racing v3, Mick Cairn).",
+  "main": "src/index.js",
+  "bin": { "copy-lint": "bin/copy-lint.js" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}
