@@ -85,7 +85,7 @@ For an early October date, week 1 is mid-July. One session a week is enough: abo
 
 **Week 8.** The PSAT/NMSQT and the SAT share a score scale, so a section score means the same level of work on either test. Note which week 1 skills are still open. Those are the only ones you reopen.
 
-For each week already scripted, with the tutor instructions included, use the [PSAT Prep Study Plan, 12-Week AI Tutor Guide](https://www.etsy.com/listing/4587938543). You still run it at home. It is not a College Board or National Merit product, and it promises no score.
+For each week already scripted, with the tutor instructions included, use the [PSAT Prep Study Plan, 12-Week AI Tutor Guide](https://homeschoolaitutor.etsy.com/listing/4587938543). You still run it at home. It is not a College Board or National Merit product, and it promises no score.
 
 **Week 9.** Both Reading and Writing modules, timed, with a same-day review. The harder items sit at the end of each skill group.
 
@@ -107,5 +107,5 @@ The 12-week guides from Homeschool AI Tutor are written with AI help, then edite
 
 <div class="ctabox">
 <p>Want the twelve weeks written out, one session at a time? The PSAT Prep Study Plan, 12-Week AI Tutor Guide is the download. If you are not sure which week to open, run the free <a href="/diagnostics/psat-placement-diagnostic.html">PSAT placement check</a> first.</p>
-<a class="cta" href="https://www.etsy.com/listing/4587938543">See the plan on Etsy</a>
+<a class="cta" href="https://homeschoolaitutor.etsy.com/listing/4587938543">See the plan on Etsy</a>
 </div>
