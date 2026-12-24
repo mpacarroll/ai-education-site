@@ -92,16 +92,16 @@ Each guide runs twelve weeks, with one guided hour a week. Every week has its ow
 
 Four places families often start:
 
-- [Math That Makes Sense, 12-Week AI Tutor Guide](https://www.etsy.com/listing/4584501192), for ages 9 to 14, including children who say they are bad at math.
-- [Algebra Made Clear, 12-Week AI Tutor Guide](https://www.etsy.com/listing/4584638124), for ages 12 to 16, from pre-algebra to Algebra 1.
-- [Read to Understand, 12-Week AI Tutor Guide](https://www.etsy.com/listing/4584491357), for ages 8 to 12, a reading comprehension plan.
-- [Coding as Literacy, 12-Week AI Tutor Guide](https://www.etsy.com/listing/4584484645), for ages 10 to 16, with no coding experience needed from you.
+- [Math That Makes Sense, 12-Week AI Tutor Guide](https://homeschoolaitutor.etsy.com/listing/4584501192), for ages 9 to 14, including children who say they are bad at math.
+- [Algebra Made Clear, 12-Week AI Tutor Guide](https://homeschoolaitutor.etsy.com/listing/4584638124), for ages 12 to 16, from pre-algebra to Algebra 1.
+- [Read to Understand, 12-Week AI Tutor Guide](https://homeschoolaitutor.etsy.com/listing/4584491357), for ages 8 to 12, a reading comprehension plan.
+- [Coding as Literacy, 12-Week AI Tutor Guide](https://homeschoolaitutor.etsy.com/listing/4584484645), for ages 10 to 16, with no coding experience needed from you.
 
 ## A note on how these guides are made
 
-The 12-week guides from Homeschool AI Tutor are written with AI help, then reviewed and tested by a person. They work with the free AI tool your family already uses. They are not affiliated with OpenAI, Anthropic, Google or Microsoft. The guides are sold in the [HomeschoolAITutor shop](https://www.etsy.com/shop/HomeschoolAITutor).
+The 12-week guides from Homeschool AI Tutor are written with AI help, then reviewed and tested by a person. They work with the free AI tool your family already uses. They are not affiliated with OpenAI, Anthropic, Google or Microsoft. The guides are sold in the [HomeschoolAITutor shop](https://homeschoolaitutor.etsy.com).
 
 <div class="ctabox">
 <p>Not sure where to begin? Run the free <a href="/diagnostics/math-placement-diagnostic.html">math placement check</a> or pick another subject from the <a href="/placement-checks.html">placement checks page</a>. It takes about 15 minutes in any AI chat, and it tells you which week to start at.</p>
-<a class="cta" href="https://www.etsy.com/listing/4584501192">See the math guide on Etsy</a>
+<a class="cta" href="https://homeschoolaitutor.etsy.com/listing/4584501192">See the math guide on Etsy</a>
 </div>
