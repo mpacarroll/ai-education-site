@@ -125,8 +125,11 @@
     }
   }
 
+  /* A screen reader reads these lines out, so only a new line is written. */
+  function say(id, text) { if ($(id).textContent !== text) $(id).textContent = text; }
+
   function noSheet(why) {
-    $('ws-status').textContent = why;
+    say('ws-status', why);
     $('ws-pages').appendChild(el('p', 'ws-paperonly', why));
   }
 
@@ -137,7 +140,7 @@
     var number = $('ws-number');
     var typed = number.value.trim();
     var good = /^\d+$/.test(typed) && Number(typed) >= 1 && Number(typed) <= W.MAX_NUMBER;
-    $('ws-number-error').textContent = good ? '' : 'Type a whole number from 1 to ' + W.MAX_NUMBER + '.';
+    say('ws-number-error', good ? '' : 'Type a whole number from 1 to ' + W.MAX_NUMBER + '.');
     if (good) number.removeAttribute('aria-invalid');
     else number.setAttribute('aria-invalid', 'true');
     $('ws-pages').textContent = '';
@@ -152,7 +155,7 @@
     }
     $('ws-pages').appendChild(sheet(p, o, false));
     if ($('ws-key').checked) $('ws-pages').appendChild(sheet(p, o, true));
-    $('ws-status').textContent = 'Puzzle ' + o.number + ' with ' + count(p.words.length, 'word') + '.' + (p.out.length ? ' ' + count(p.out.length, 'entry').replace('entrys', 'entries') + ' left out, listed under the word box.' : '');
+    say('ws-status', 'Puzzle ' + o.number + ' with ' + count(p.words.length, 'word') + '.' + (p.out.length ? ' ' + count(p.out.length, 'entry').replace('entrys', 'entries') + ' left out, listed under the word box.' : ''));
     return null;
   }
 

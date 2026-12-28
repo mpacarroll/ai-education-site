@@ -191,14 +191,17 @@
   }
   function showErrors(errors) {
     var box = $('ws-errors');
-    document.querySelectorAll('.ws [aria-invalid]').forEach(function (n) { n.removeAttribute('aria-invalid'); });
+    document.querySelectorAll('.ws [aria-invalid]').forEach(function (n) { n.removeAttribute('aria-invalid'); n.removeAttribute('aria-describedby'); });
     box.hidden = !errors.length;
     if (!errors.length) { box.replaceChildren(); return; }
     box.replaceChildren(el('p', { text: errors.length === 1 ? 'One thing to fix first.' : errors.length + ' things to fix first.' }),
-      el('ul', {}, errors.map(function (e) {
+      el('ul', {}, errors.map(function (e, n) {
         var target = fieldFor(e.field);
-        if (target && target.matches('input:not([type=checkbox])')) target.setAttribute('aria-invalid', 'true');
-        return el('li', {}, [el('a', { href: '#' + (target ? target.id : 'ws-form'), text: e.message, on: { click: function (ev) { ev.preventDefault(); if (target) target.focus(); } } })]);
+        if (target && target.matches('input:not([type=checkbox])')) {
+          target.setAttribute('aria-invalid', 'true');
+          target.setAttribute('aria-describedby', ((target.getAttribute('aria-describedby') || '') + ' ws-error-' + n).trim());
+        }
+        return el('li', { id: 'ws-error-' + n }, [el('a', { href: '#' + (target ? target.id : 'ws-form'), text: e.message, on: { click: function (ev) { ev.preventDefault(); if (target) target.focus(); } } })]);
       })));
     box.focus();
   }

@@ -266,5 +266,5 @@ test('what the page says about the printable matches its own page, and links and
   for (const [, link] of page.matchAll(/(?:href|src)=["']([^"'#:]+)["'#]/g)) assert.ok(fs.existsSync(path.join(HERE, link)), link);
   const ids = [...page.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length);
-  for (const [, id] of page.matchAll(/(?:for|aria-labelledby|aria-describedby)=["']([^"']+)["']/g)) assert.ok(ids.includes(id), id);
+  for (const [, list] of page.matchAll(/(?:for|aria-labelledby|aria-describedby)=["']([^"']+)["']/g)) for (const id of list.split(' ')) assert.ok(ids.includes(id), id);
 });
