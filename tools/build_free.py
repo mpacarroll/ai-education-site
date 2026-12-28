@@ -6,7 +6,8 @@
 
 Everything the pages need lives in tools/free/: make_pdfs.py draws the PDFs and preview
 images, and tools/free/files/ holds the results. This script copies them into free/, writes
-the pages, adds their sitemap entries and links them from printables/index.html. It uses the
+the pages, adds their sitemap entries and links them from printables/index.html. The AP exam
+countdown page is in build_ap.py. It uses the
 standard library only, so a catalog publish that clears free/ gets it all back from
 build_blog.py without a browser.
 """
@@ -19,6 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_ap  # noqa: E402
 import build_blog as blog  # noqa: E402
 
 ROOT = blog.ROOT
@@ -29,8 +31,8 @@ SHOP = "https://homeschoolaitutor.etsy.com/listing/"
 LAND, PORT = (1210, 935), (935, 1210)
 
 HUB = {
-    "title": "Free homeschool printables: calendar, planner, log",
-    "description": "Three free homeschool printables as PDFs: a January 2027 calendar, a weekly planner and a reading log. US Letter, no email needed.",
+    "title": "Free homeschool printables: planner, log, AP plans",
+    "description": "Free homeschool printables as PDFs: a January 2027 calendar, a weekly planner, a reading log and AP exam countdowns. No email needed.",
 }
 PRINTABLES = [
     {
@@ -96,7 +98,7 @@ PRINTABLES = [
 ]
 
 INDEX_ANCHOR = "</p></div><div class='subjects'>"
-INDEX_LINK = "</p><p>Three are free, with no email needed: <a href='../free/january-2027-calendar/'>a January 2027 calendar</a>, <a href='../free/homeschool-weekly-planner/'>a weekly planner</a> and <a href='../free/reading-log/'>a reading log</a>. You can also <a href='../make/'>make your own</a> math sheets, schedules, bingo cards and copywork."
+INDEX_LINK = "</p><p>Three are free, with no email needed: <a href='../free/january-2027-calendar/'>a January 2027 calendar</a>, <a href='../free/homeschool-weekly-planner/'>a weekly planner</a> and <a href='../free/reading-log/'>a reading log</a>. There is also <a href='../free/ap-exam-2027-countdown/'>a dated 12-week countdown for each of 14 AP exams</a>. You can also <a href='../make/'>make your own</a> math sheets, schedules, bingo cards and copywork."
 
 
 def url(slug: str = "") -> str:
@@ -135,7 +137,7 @@ def structured(item: dict | None) -> str:
             "description": HUB["description"],
             "url": url(),
             "publisher": org,
-            "hasPart": [work(p) for p in PRINTABLES],
+            "hasPart": [*(work(p) for p in PRINTABLES), {"@type": "CollectionPage", "name": build_ap.META["name"], "url": url(build_ap.META["slug"])}],
         }
     crumbs = [{"@type": "ListItem", "position": n, "name": name, "item": link} for n, (name, link) in enumerate(trail, 1)]
     return blog.json_ld({"@context": "https://schema.org", "@graph": [main, {"@type": "BreadcrumbList", "itemListElement": crumbs}]})
@@ -207,10 +209,11 @@ def hub() -> str:
             f'<article><a href="{slug}/" tabindex="-1" aria-hidden="true">{cover}</a>'
             f'<h2><a href="{slug}/">{p["name"]}</a></h2><p>{p["lede"]}</p></article>'
         )
+    cards += build_ap.card(picture, PORT)
     return f"""<div class="wrap"><div class="sub-hero">
 <p class="crumbs"><a href="../printables/index.html">Printables</a></p>
 <h1>Free homeschool printables</h1>
-<p>Three PDFs to print at home. US Letter, no email or account needed.</p></div>
+<p>PDFs to print at home. US Letter, no email or account needed.</p></div>
 <div class="bgrid" style="padding-block:10px 40px">{cards}</div>
 <div class="prose" style="padding-bottom:40px"><h2>Make your own</h2>
 <p>The <a href="../make/">free makers</a> print math sheets, bingo cards, copywork and a weekly schedule from what you choose.</p></div></div>"""
@@ -220,7 +223,7 @@ def update_sitemap() -> None:
     path = ROOT / "sitemap.xml"
     lines = [line for line in path.read_text(encoding="utf-8").splitlines() if f"<loc>{SITE}/free/" not in line and f"<loc>{SITE}/make/" not in line]
     makers = sorted(f"{SITE}/{p.parent.relative_to(ROOT).as_posix()}/" for p in (ROOT / "make").rglob("index.html"))
-    for loc in [url(), *sorted(url(p["slug"]) for p in PRINTABLES), *makers]:
+    for loc in [url(), *sorted(url(p["slug"]) for p in [*PRINTABLES, build_ap.META]), *makers]:
         after = (
             n for n, line in enumerate(lines)
             if line.strip() == "</urlset>" or ("<loc>" in line and line.split("<loc>", 1)[1].split("</loc>", 1)[0] > loc)
@@ -242,6 +245,14 @@ def link_from_printables() -> None:
     path.write_text(text.replace(INDEX_ANCHOR, INDEX_LINK + INDEX_ANCHOR), encoding="utf-8")
 
 
+def build_ap_page(folder: Path) -> None:
+    meta, base = build_ap.META, url(build_ap.META["slug"])
+    org = {"@type": "Organization", "name": blog.ORG, "url": SITE + "/"}
+    ld = blog.json_ld({"@context": "https://schema.org", "@graph": build_ap.structured(SITE, org, base)})
+    page(folder / "index.html", meta, base, ld, build_ap.main(picture, PORT))
+    build_ap.copy_files(FILES, folder)
+
+
 def build() -> None:
     out = ROOT / "free"
     shutil.rmtree(out, ignore_errors=True)
@@ -251,9 +262,11 @@ def build() -> None:
         page(folder / "index.html", p, url(p["slug"]), structured(p), landing(p))
         for name in [f"{p['slug']}.pdf", *(f"{p['slug']}-{n}.webp" for n in range(1, len(p["pages"]) + 1))]:
             shutil.copyfile(FILES / name, folder / name)
+    build_ap_page(out / build_ap.META["slug"])
     update_sitemap()
     link_from_printables()
-    print(f"built {len(PRINTABLES)} free printable page(s)")
+    build_ap.link_from_subject(ROOT)
+    print(f"built {len(PRINTABLES) + 1} free printable page(s)")
 
 
 if __name__ == "__main__":

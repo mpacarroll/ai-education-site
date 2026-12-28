@@ -4,7 +4,8 @@
     python3 tools/free/make_pdfs.py            all of them
     python3 tools/free/make_pdfs.py reading-log
 
-Writes tools/free/files/<slug>.pdf and <slug>-1.webp, -2.webp ... (one per page).
+Writes tools/free/files/<slug>.pdf and <slug>-1.webp, -2.webp ... (one per page; the AP
+countdowns get preview images for one exam only).
 Needs Node with Playwright and its Chromium, poppler (pdftoppm) and Pillow. The
 results are committed, so the site build (tools/build_free.py) needs none of these.
 Run tools/build_blog.py afterward to copy them into free/.
@@ -21,6 +22,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+import ap_countdown as ap  # noqa: E402
+
 OUT = HERE / "files"
 FONTS = (ROOT / "fonts").as_uri()
 YEAR, MONTH = 2027, 1
@@ -90,6 +94,25 @@ th{{font:700 10.5pt/1.2 D;color:var(--board);background:var(--pale)}}
 .bx{{display:inline-block;width:11pt;height:11pt;border:1pt solid var(--rule);border-radius:2pt;vertical-align:middle}}
 .st{{width:13pt;height:13pt;vertical-align:middle;margin:0 1pt}}
 .num{{font:700 10pt D;color:var(--board)}}
+/* AP countdown */
+.exam{{display:flex;gap:.12in;margin-bottom:.1in}}
+.exam div{{flex:1;background:var(--pale);border-radius:6pt;padding:.06in .11in}}
+.exam div:first-child{{flex:1.35;background:var(--board);color:#fff}}
+.exam small{{display:block;font-size:8.5pt;color:var(--muted)}} .exam div:first-child small{{color:#DDE5DE}}
+.exam b{{font:700 12.5pt/1.2 D}}
+.ap td{{padding:.035in .07in;vertical-align:middle;font-size:9.2pt;line-height:1.24}} .ap th{{height:.25in;padding:0 .07in;vertical-align:middle;font-size:9.5pt}}
+.ap td b{{display:block;font:700 10pt/1.2 D;color:var(--board)}}
+.ap .when{{white-space:nowrap;font-size:9pt}} .ap .when em{{display:block;font:700 9pt/1.25 B;color:var(--board)}}
+.ap .key td{{background:var(--pale)}}
+.ap .bx{{margin:0 1.3pt}} .ap td:last-child{{padding:0;white-space:nowrap}}
+.ap .day td{{background:var(--board);color:#fff}} .ap .day b{{color:#fff}} .ap .day .bx{{background:#fff}}
+.kmt{{margin-top:.08in;font-size:8.8pt;line-height:1.35}}
+.tall td{{height:.42in}} .two{{flex:none}} .two.tall{{flex:1;max-height:4in}} .two td,.two th{{font-size:9.5pt;vertical-align:middle}}
+.plain{{list-style:none;font-size:9.6pt;line-height:1.35}} .plain li{{margin-top:.045in;padding-left:.2in;position:relative}}
+.plain .bx{{position:absolute;left:0;top:1.5pt;width:9pt;height:9pt}}
+.src li{{padding-left:0}}
+.legal{{font-size:8.5pt;line-height:1.35;color:var(--muted);margin-top:.12in}}
+h2.t{{margin:.15in 0 .06in}}
 """
 
 PENCIL = (
@@ -228,12 +251,95 @@ def reading_log() -> str:
     )
 
 
+BX = "<span class=bx></span>"
+
+
+def ap_countdown(p: dict) -> str:
+    """Page 1 is the twelve dated weeks. Page 2 has the sections, a practice record and the free sources."""
+    plan = ap.plan(p)
+    exam = f"{ap.long(p['exam'])}"
+    strip = (
+        f"<div class=exam><div><small>Exam day</small><b>{exam}, 2027</b></div>"
+        f"<div><small>{ap.session(p)}</small><b>{ap.usual_start(p)} at most schools</b></div>"
+        f"<div><small>Start by</small><b>{ap.long(plan['start'])}</b></div></div>"
+    )
+    marks = dict(zip(p["timed"], plan["timed"])) | {12: plan["rehearsal"]}
+    body = ""
+    for n, ((first, last), (title, todo)) in enumerate(zip(plan["weeks"], ap.rows(p)), start=1):
+        special = marks.get(n)
+        on = f"<em>{ap.short(special, True)}</em>" if special else ""
+        due = "".join(f" <strong>{ap.short(d, True)}: outline due.</strong>" for d in p["extra"] if first <= d <= last)
+        body += (
+            f"<tr{' class=key' if special else ''}><td class='c num'>{n}</td><td class=when>{ap.short(first)} to {ap.short(last)}{on}</td>"
+            f"<td><b>{title}</b>{todo}{due}</td><td class=c>{BX * 4}</td></tr>"
+        )
+    a, b = plan["last"]
+    body += f"<tr><td></td><td class=when>{ap.short(a)} to {ap.short(b)}</td><td><b>Last days</b>{ap.LAST_DAYS}</td><td class=c>{BX}</td></tr>"
+    body += f"<tr class=day><td></td><td class=when>{ap.short(p['exam'], True)}</td><td><b>Exam day</b></td><td class=c>{BX}</td></tr>"
+    weeks = (
+        "<table class=ap><thead><tr><th class=c style='width:.36in'>Wk</th><th style='width:1.14in'>Dates</th><th>12-week countdown: what to do</th>"
+        f"<th class=c style='width:.92in'>Sessions</th></tr></thead><tbody>{body}</tbody></table>"
+        "<p class=kmt><strong>K, M or T:</strong> K, I did not know it. M, I knew it and made a mistake. T, I ran out of time. "
+        "<strong>Sessions:</strong> plan four a week of 45 to 75 minutes, and tick a box for each. Dates in bold are timed sittings. Move them if you must, but keep them.</p>"
+    )
+    name = p["name"]
+    size = "26pt" if len(name) < 26 else "19pt" if len(name) < 36 else "16.5pt"
+    head = f'<span style="font-size:{size}">{name}</span>'
+    return "".join([
+        sheet(head, blank("Name"), strip + weeks, "Free 12-week countdown for May 2027."),
+        sheet("Practice record", f"<span>{name}</span>", ap_record(p, plan), "Free 12-week countdown for May 2027."),
+    ])
+
+
+def ap_record(p: dict, plan: dict) -> str:
+    total = sum(m for _, _, m in p["sections"])
+    parts = "".join(f"<tr><td>{name}</td><td>{what}</td><td>{minutes} minutes</td></tr>" for name, what, minutes in p["sections"])
+    about = "about " if p["slug"] == "ap-spanish-language" else ""
+    how = "Answers are typed or recorded in Bluebook, College Board's testing app." if about else (
+        "The whole exam is taken in Bluebook, College Board's testing app." if p["typed"]
+        else "Multiple choice is taken in Bluebook, College Board's testing app. Free response is handwritten on paper.")
+    if about:
+        total = 150
+    note = f" <strong>Watch for this:</strong> {p['note']}" if p["note"] else ""
+    sat = [("Timed practice 1", plan["timed"][0]), ("Timed practice 2", plan["timed"][1]), ("Full rehearsal", plan["rehearsal"])]
+    record = "".join(f"<tr><td><strong>{n}</strong><br>{ap.short(d, True)}</td>" + "<td></td>" * 5 + "</tr>" for n, d in sat)
+    record += ("<tr><td></td>" + "<td></td>" * 5 + "</tr>") * (1 if len(p["sections"]) > 4 else 2)
+    course = ap.COURSES.removeprefix("https://") + p["course"]
+    links = "".join(f"<li>{x}</li>" for x in [
+        f"<strong>Past free-response questions from recent years, with scoring guidelines:</strong><br>{course}/exam",
+        f"<strong>Course and Exam Description</strong> (topics, weights, sample questions):<br>{course}",
+        "<strong>AP test preview:</strong> in the Bluebook app, bluebook.collegeboard.org. It has no clock and no score.",
+        "<strong>Multiple-choice sets:</strong> AP Classroom if your school gives you access, or a current review book from the library.",
+    ])
+    ask = [f"<strong>{ap.short(d, True)}:</strong> {text}" for d, text in p["extra"].items()] + [
+        "My seat is confirmed with a school that gives this exam.",
+        "I know the room, the arrival time and what to bring, from the coordinator.",
+        "Bluebook is installed and opens on the device I will use.",
+        "I have done one timed sitting at the same time of day as the exam.",
+    ]
+    return (
+        "<h2>What the exam looks like</h2><p style='font-size:9.6pt;margin:.03in 0 .07in'>"
+        f"Testing time is {about}{ap.clock(total)}. {how}{note}</p>"
+        f"<table class=two><thead><tr><th>Section</th><th>What is in it</th><th style='width:1.5in'>Time</th></tr></thead><tbody>{parts}</tbody></table>"
+        "<h2 class=t>My timed sittings</h2><table class='two tall'><thead><tr><th style='width:1.45in'>Sitting</th><th style='width:.95in'>Points</th>"
+        "<th class=c style='width:.5in'>K</th><th class=c style='width:.5in'>M</th><th class=c style='width:.5in'>T</th><th>What I will fix next</th></tr></thead>"
+        f"<tbody>{record}</tbody></table>"
+        f"<h2 class=t>Free, and from the source</h2><ul class='plain src'>{links}</ul>"
+        "<h2 class=t>Before exam week</h2><ul class=plain>" + "".join(f"<li>{BX}{x}</li>" for x in ask) + "</ul>"
+        + f"<p class=legal style='margin-top:auto;padding-top:.12in'>{ap.DISCLAIMER.format('This sheet is')} It promises no score. Exam date, session and section times come from College Board's pages, "
+        f"checked by web search on December 28, 2026. Start times differ in some places. Your AP coordinator's word comes first. Made with AI help.</p>"
+    )
+
+
 # slug: (PDF title, orientation, page count, body)
 SHEETS = {
     "january-2027-calendar": ("January 2027 Calendar", "land", 3, january_calendar),
     "homeschool-weekly-planner": ("Weekly Homeschool Planner", "land", 3, weekly_planner),
     "reading-log": ("Reading Log", "port", 3, reading_log),
 }
+AP_SHEETS = {ap.file_name(p): (f"{p['name']} Countdown, May 2027", "port", 2, lambda p=p: ap_countdown(p)) for p in ap.EXAMS}
+ALL = SHEETS | AP_SHEETS
+AP_PREVIEW = ap.file_name(next(p for p in ap.EXAMS if p["slug"] == "ap-biology"))  # the one shown on the page
 
 PRINT_JS = """
 const {chromium}=require('playwright');
@@ -246,7 +352,7 @@ await p.pdf({path:out,width:w,height:h,printBackground:true,tagged:true});await 
 
 
 def document(slug: str) -> str:
-    title, side, _, body = SHEETS[slug]
+    title, side, _, body = ALL[slug]
     return f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>{title}</title><style>{CSS}</style><body class="{side}">{body()}</body></html>'
 
 
@@ -254,7 +360,7 @@ def make(slug: str) -> None:
     from PIL import Image
 
     OUT.mkdir(exist_ok=True)
-    _, side, pages, _ = SHEETS[slug]
+    _, side, pages, _ = ALL[slug]
     size = ("11in", "8.5in") if side == "land" else ("8.5in", "11in")
     pdf = OUT / f"{slug}.pdf"
     with tempfile.TemporaryDirectory() as tmp:
@@ -265,11 +371,11 @@ def make(slug: str) -> None:
         shots = sorted(Path(tmp).glob("p-*.png"))
         if len(shots) != pages:
             raise SystemExit(f"{slug}: {len(shots)} pages, expected {pages}")
-        for n, shot in enumerate(shots, start=1):
+        for n, shot in enumerate(shots if slug in SHEETS or slug == AP_PREVIEW else [], start=1):
             Image.open(shot).convert("RGB").save(OUT / f"{slug}-{n}.webp", quality=82, method=6)
     print(f"{slug}: {pages} pages, {pdf.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or SHEETS:
+    for name in sys.argv[1:] or ALL:
         make(name)
