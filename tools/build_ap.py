@@ -40,8 +40,8 @@ def table(exams: list[dict]) -> str:
     for p in exams:
         plan = ap.plan(p)
         body += (
-            f"<tr><td><strong>{p['name']}</strong><br><a href=\"{ap.file_name(p)}.pdf\">Countdown PDF</a> &middot; "
-            f"<a href=\"../../{pack(p)}\">Guide</a> &middot; <a href=\"../../{check(p)}\">Free check</a></td>"
+            f"<tr><td><strong>{p['name']}</strong><br><a href=\"{ap.file_name(p)}.pdf\" aria-label=\"Countdown PDF, {p['name']}\">Countdown PDF</a> &middot; "
+            f"<a href=\"../../{pack(p)}\" aria-label=\"Guide, {p['name']}\">Guide</a> &middot; <a href=\"../../{check(p)}\" aria-label=\"Free check, {p['name']}\">Free check</a></td>"
             f"<td><time datetime=\"{p['exam'].isoformat()}\">{ap.short(p['exam'], True)}</time><br>{ap.session(p)}</td>"
             f"<td><time datetime=\"{plan['start'].isoformat()}\">{ap.short(plan['start'], True)}</time></td></tr>"
         )
@@ -62,9 +62,9 @@ def main(picture, size: tuple[int, int]) -> str:
 <p class="crumbs">Free. 14 PDFs, 2 pages each, US Letter. No email or account needed.</p></div>
 </div>
 <div class="prose">
-<h2 id="exams">Week 1: May 3 to 7, 2027</h2>
+<h2 id="exams">Exams from May 3 to 7, 2027</h2>
 {table(one)}
-<h2>Week 2: May 10 to 14, 2027</h2>
+<h2>Exams from May 10 to 14, 2027</h2>
 {table(two)}
 <p>Session 1 starts at 8 a.m. local time and Session 2 at 12 p.m. at most schools, including all of the lower 48 states, Hawaii and Washington, D.C. Some places differ, and Alaska starts an hour earlier. Your AP coordinator has the time for your school.</p>
 <p>These are the 14 exams we have a guide for. College Board's <a href="{ap.DATES_URL}">2027 AP Exam Dates page</a> lists every exam, and the late-testing dates of May 17 to 21.</p>
