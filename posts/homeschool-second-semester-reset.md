@@ -50,6 +50,8 @@ Our [free placement checks](/placement-checks.html) do this for every course we 
 
 Write down one sentence for each: "Solid on whole numbers, shaky on fractions." That sentence is worth more than a grade.
 
+If you would like a plan by age, we have starting pages for [ages 5 to 10](/second-semester/elementary.html), [11 to 13](/second-semester/middle-school.html) and [14 to 18](/second-semester/high-school.html).
+
 ## Day 4: cut the list
 
 This is the hard day. Take a clean page and draw three columns.
