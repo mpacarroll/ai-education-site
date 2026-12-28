@@ -16,7 +16,7 @@ Posts are Markdown files in `posts/`. This site is static HTML on GitHub Pages, 
 python3 tools/build_blog.py
 ```
 
-The command writes `blog/index.html` and `blog/<slug>/index.html`, adds a Blog link to the nav and footer, and adds those URLs to `sitemap.xml`.
+The command writes `blog/index.html` and `blog/<slug>/index.html`, adds a Blog link to the nav and footer, and adds those URLs to `sitemap.xml`. It ends with `tools/build_search.py`, which links the newest posts from the home page, keeps one address per page in canonicals and the sitemap (`/learn/`, not `/learn/index.html`), names MC AI Studio LLC as the organization, and writes `llms.txt`. Run it after merging any change to pages or posts; `tests/test_search_index.py` checks every page.
 
 To publish a post, add `posts/your-slug.md` with `title`, `description`, `date` (`YYYY-MM-DD`), `slug`, and `summary`, then run the command and commit `posts/`, `blog/`, `sitemap.xml`, and the nav updates. Set `draft: true` in the front matter to leave a file out of the build.
 

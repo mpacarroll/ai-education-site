@@ -215,12 +215,14 @@ def render_markdown(src: str) -> str:
             blocks.append(f"<ul>\n{lis}\n</ul>")
             continue
         if re.match(r"\d+\. ", line):
+            first = int(line.split(".")[0])
             items = []
             while i < len(lines) and re.match(r"\d+\. ", lines[i]):
                 items.append(re.sub(r"^\d+\. ", "", lines[i]).strip())
                 i += 1
             lis = "".join(f"<li>{inline(item)}</li>" for item in items)
-            blocks.append(f"<ol>\n{lis}\n</ol>")
+            start = f' start="{first}"' if first != 1 else ""
+            blocks.append(f"<ol{start}>\n{lis}\n</ol>")
             continue
         para = [line.strip()]
         i += 1
