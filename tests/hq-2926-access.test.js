@@ -34,7 +34,8 @@ test('every page has a main part and the script that adds the skip link', () => 
   for (const page of pages) {
     const html = read(page);
     assert.match(html, /<main[ >]/, page);
-    assert.match(html, /assets\/site\.js/, page);
+    // The practice room is its own app and carries the link in its page.
+    if (!/<a class="skip" href="#main"/.test(html)) assert.match(html, /assets\/site\.js/, page);
   }
   assert.match(read('assets/site.js'), /Skip to content/);
 });
