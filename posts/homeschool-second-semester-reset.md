@@ -92,11 +92,11 @@ Do these three things on Sunday, and Monday will go well.
 
 These two cause the most January worry, because everything else leans on them.
 
-For **math**, go back to where it was last easy and move forward from there. A twelve-year-old who is shaky on fractions will not be helped by more algebra. Our guide for that is [Math That Makes Sense](https://www.etsy.com/listing/4584501192/homeschool-math-curriculum-12-week-ai), for about ages 9 to 14, and there is more on the method in [catching up in math during second semester](/blog/catch-up-in-math-second-semester/).
+For **math**, go back to where it was last easy and move forward from there. A twelve-year-old who is shaky on fractions will not be helped by more algebra. Our guide for that is [Math That Makes Sense](https://homeschoolaitutor.etsy.com/listing/4584501192/homeschool-math-curriculum-12-week-ai), for about ages 9 to 14, and there is more on the method in [catching up in math during second semester](/blog/catch-up-in-math-second-semester/).
 
-For **reading**, separate two different problems. Some children cannot read the words easily. Others read every word aloud and cannot tell you what happened. The second group needs comprehension practice: asking questions while they read, finding the main idea, saying it back in their own words. [Read to Understand](https://www.etsy.com/listing/4584491357/homeschool-reading-comprehension), for about ages 8 to 12, is built for them.
+For **reading**, separate two different problems. Some children cannot read the words easily. Others read every word aloud and cannot tell you what happened. The second group needs comprehension practice: asking questions while they read, finding the main idea, saying it back in their own words. [Read to Understand](https://homeschoolaitutor.etsy.com/listing/4584491357/homeschool-reading-comprehension), for about ages 8 to 12, is built for them.
 
-If you want most subjects covered from one place, the [core subjects bundle](https://www.etsy.com/listing/4587789790) has twelve courses in it. Be honest about Day 4 first. At today's prices the bundle costs less than single courses only if you will use six or more of the twelve.
+If you want most subjects covered from one place, the [core subjects bundle](https://homeschoolaitutor.etsy.com/listing/4587789790) has twelve courses in it. Be honest about Day 4 first. At today's prices the bundle costs less than single courses only if you will use six or more of the twelve.
 
 ## Where an AI tutor fits
 

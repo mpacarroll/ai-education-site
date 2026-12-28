@@ -124,7 +124,7 @@ It will sometimes count wrong, and it will sometimes call a perfectly good sente
 
 Expect the first few times to be slow and a bit grumpy. By the fourth or fifth piece, passes 1 and 3 should need no reminders. Periods in the right place take longer, often a couple of months, because it is a matter of hearing where a thought ends. Reading aloud every day, anything at all, helps with that.
 
-If you would like the lessons that go under this routine, our course is [Grammar and Spelling That Stick](https://www.etsy.com/listing/4585383204): twelve weeks for about ages 8 to 12, one hour a week. It uses your child's own sentences, and it ends with a paragraph they have edited themselves. If the trouble is getting words onto the page at all, begin with [how to help a reluctant writer](/blog/help-a-reluctant-writer-at-home/).
+If you would like the lessons that go under this routine, our course is [Grammar and Spelling That Stick](https://homeschoolaitutor.etsy.com/listing/4585383204): twelve weeks for about ages 8 to 12, one hour a week. It uses your child's own sentences, and it ends with a paragraph they have edited themselves. If the trouble is getting words onto the page at all, begin with [how to help a reluctant writer](/blog/help-a-reluctant-writer-at-home/).
 
 If spelling stays very hard after a year or more of steady teaching, and above all if reading is slow as well, ask your pediatrician or a reading specialist about it. Some children need a different kind of teaching, and it works better when it starts early.
 
