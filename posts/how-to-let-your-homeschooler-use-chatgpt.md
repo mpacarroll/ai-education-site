@@ -34,7 +34,7 @@ Paste this as the very first message of every session, before your child types a
 
 Then add one line that names the learner and the goal:
 
-I'm [NAME], age [AGE]. Today I want to learn [TOPIC]. Before you explain anything, ask me what I already think about it.
+I'm [FIRST NAME], age [AGE]. Today I want to learn [TOPIC]. Before you explain anything, ask me what I already think about it.
 
 That second line matters. Most bad AI help is pitched at the wrong level. Asking your child what she already thinks makes the assistant start from her answer, not from the textbook.
 
