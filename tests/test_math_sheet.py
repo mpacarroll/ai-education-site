@@ -32,8 +32,8 @@ class MathSheetTest(unittest.TestCase):
     def test_claims_match_the_pages_they_describe(self):
         here = words(PAGE)
         tracker = words(ROOT / "printables" / "math-fluency-and-practice-tracker.html")
-        self.assertIn("a 9-page US Letter PDF with fact grids, timed-run logs and a facts-I-own chart. $6.99 on Etsy", here)
-        for said in ("9 pages", "US Letter PDF", "Fact grids, timed-run logs and a facts-I-own chart", "$6.99", "Buy on Etsy"):
+        self.assertIn("a 9-page US Letter PDF with a grid to color in for each kind of fact, a practice sheet and a practice log. $6.99 on Etsy", here)
+        for said in ("9 pages", "US Letter PDF", "Grids for addition, subtraction, multiplication and division facts to color in", "with a practice sheet and a practice log", "$6.99", "Buy on Etsy"):
             self.assertIn(said, tracker)
         check = words(ROOT / "diagnostics" / "math-placement-diagnostic.html")
         self.assertIn("about fifteen minutes", here)
