@@ -73,7 +73,7 @@ Start any week. Count twelve weeks back from the day you want the project done.
 
 Three habits prevent most ruined pieces. Keep the thread shorter than the span from hand to shoulder, or it knots. Knot the start and fasten the end, or the line pulls out. Mark the seam allowance before you sew, and press by lifting the iron so a bias edge does not stretch.
 
-For each week already written out, with the tutor prompts included, use the [Mend and Make, 12-Week Sewing and Mending Guide](https://www.etsy.com/listing/4588033952). The same list is on the [guide page](/packs/sewing-and-mending-12wk.html). You still run it at home. You set the pace, stay for the iron and the machine, and keep the log. It is written for the person sewing, so a child under 11 should not run it alone.
+For each week already written out, with the tutor prompts included, use the [Mend and Make, 12-Week Sewing and Mending Guide](https://homeschoolaitutor.etsy.com/listing/4588033952). The same list is on the [guide page](/packs/sewing-and-mending-12wk.html). You still run it at home. You set the pace, stay for the iron and the machine, and keep the log. It is written for the person sewing, so a child under 11 should not run it alone.
 
 ## How to assess progress
 
@@ -95,9 +95,9 @@ Felt sewing from a young child is an elementary note. A high-school line fits th
 
 ## A note on how these guides are made
 
-The 12-week guides from Homeschool AI Tutor are written with AI help, then edited by a person. In the session the student still does the sewing. The AI is a tutor you instruct, not a substitute for a parent when a needle, an iron, or a machine is in use. The guides are sold in the [HomeschoolAITutor shop](https://www.etsy.com/shop/HomeschoolAITutor).
+The 12-week guides from Homeschool AI Tutor are written with AI help, then edited by a person. In the session the student still does the sewing. The AI is a tutor you instruct, not a substitute for a parent when a needle, an iron, or a machine is in use. The guides are sold in the [HomeschoolAITutor shop](https://homeschoolaitutor.etsy.com).
 
 <div class="ctabox">
 <p>Want the twelve weeks written out, one session at a time? Mend and Make, the 12-week sewing and mending guide, is the download. If you are not sure which week to open, run the free <a href="/diagnostics/sewing-and-mending-placement-diagnostic.html">sewing placement check</a> first.</p>
-<a class="cta" href="https://www.etsy.com/listing/4588033952">See the guide on Etsy</a>
+<a class="cta" href="https://homeschoolaitutor.etsy.com/listing/4588033952">See the guide on Etsy</a>
 </div>

@@ -19,9 +19,9 @@ import listing_coverage  # noqa: E402
 POST = ROOT / "blog" / "homeschool-psat-prep-12-week-plan" / "index.html"
 SEWING = ROOT / "blog" / "homeschool-sewing-curriculum-guide" / "index.html"
 SOURCE = ROOT / "posts" / "homeschool-psat-prep-12-week-plan.md"
-ETSY = "https://www.etsy.com/listing/4587938543"
-SEWING_LISTING = "https://www.etsy.com/listing/4588033952"
-SHOP = "https://www.etsy.com/shop/HomeschoolAITutor"
+ETSY = "https://homeschoolaitutor.etsy.com/listing/4587938543"
+SEWING_LISTING = "https://homeschoolaitutor.etsy.com/listing/4588033952"
+SHOP = "https://homeschoolaitutor.etsy.com"
 
 
 # hq#2831: one post for each of eight listings that no article led to.
@@ -90,7 +90,7 @@ class BlogBuildTest(unittest.TestCase):
             sewing,
         )
         self.assertEqual(sewing.count(SEWING_LISTING), 2)
-        self.assertEqual(sewing.count(SHOP), 1)
+        self.assertEqual(sewing.count(f'<a href="{SHOP}">HomeschoolAITutor shop</a>'), 1)
         self.assertIn("/diagnostics/sewing-and-mending-placement-diagnostic.html", sewing)
         self.assertIn("sewing placement check", sewing)
         self.assertIn("<time datetime=\"2026-11-12\">", sewing)
@@ -226,12 +226,17 @@ class BlogBuildTest(unittest.TestCase):
         for built in (ROOT / "blog").glob("*/index.html"):
             self.assertNotIn("<p>&gt; ", built.read_text(encoding="utf-8"), built.parent.name)
 
+    def test_etsy_links_are_share_and_save(self) -> None:
+        """Etsy refunds part of its fee only on orders that arrive through the shop's own address."""
+        for page in [*(ROOT / "posts").glob("*.md"), *(ROOT / "blog").rglob("*.html")]:
+            self.assertNotIn("www.etsy.com", page.read_text(encoding="utf-8"), str(page))
+
     def test_chatgpt_rules_post_links(self):
         page = (ROOT / "blog" / "how-to-let-your-homeschooler-use-chatgpt" / "index.html").read_text(
             encoding="utf-8"
         )
         for listing in ("4584501192", "4584638124", "4584491357", "4584484645"):
-            self.assertIn(f"https://www.etsy.com/listing/{listing}", page)
+            self.assertIn(f"https://homeschoolaitutor.etsy.com/listing/{listing}", page)
         self.assertIn("/diagnostics/math-placement-diagnostic.html", page)
         self.assertIn("Rules for you as my tutor", page)
 
