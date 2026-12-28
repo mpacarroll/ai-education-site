@@ -60,6 +60,16 @@
     "alt": "Part of a printed page titled Our week. Monday to Wednesday show timed lessons for a parent and for two of three made-up children, Ana and Ben."
   },
   {
+    "slug": "school-days",
+    "today": "Find out when you finish",
+    "name": "School day counter",
+    "makes": "school day tallies",
+    "get": "A finish date, the days you have to spare, and a printed page with a box to cross off for each school day left. Your breaks are marked.",
+    "suits": "A parent who counts school days and knows the number to reach. Rules differ from place to place, so the page asks for your number and does not suggest one.",
+    "time": "About 5 minutes with your calendar in front of you. A made-up example shows a finished one right away.",
+    "alt": "The top of a printed page titled Made-up example. January to April 2027 show a dated box for each school day, with two days off in February shaded."
+  },
+  {
     "slug": "transcript",
     "today": "Make a high school transcript",
     "name": "High school transcript maker",
