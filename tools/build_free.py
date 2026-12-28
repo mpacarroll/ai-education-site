@@ -53,7 +53,8 @@ PRINTABLES = [
             "<strong>A tracker with 14 rows and 31 days.</strong> Write a subject, a habit or a child's name on each row and check off the days. Weekends are shaded, and the last column is for a total.",
         ],
         "use": "Print the month page and put it where everyone passes it. Write in appointments and days off first, then the school days that are left. Keep the tracker in a folder and fill it in at the end of each day.",
-        "paid": [("Spring 2027 Term Planner (March to June)", "4616709395"), ("Attendance and Hours Log", "4616719958")],
+        "paid": [("Spring 2027 Term Planner", "4616709395"), ("Attendance and Hours Log", "4616719958")],
+        "paid_note": "These are paid printables from our Etsy shop. The term planner covers March to June 2027.",
     },
     {
         "slug": "homeschool-weekly-planner",
@@ -193,7 +194,7 @@ def landing(p: dict) -> str:
 <p>These pages were made with AI help.</p>
 {button}
 <h2>If you want a full kit</h2>
-<p>These are paid printables from our Etsy shop.</p>
+<p>{p.get("paid_note", "These are paid printables from our Etsy shop.")}</p>
 <ul>{paid}</ul>
 <h2>More free printables</h2>
 <ul>{others}</ul>
