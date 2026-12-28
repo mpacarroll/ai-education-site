@@ -34,7 +34,7 @@ This article is general information and not legal advice. The state's own page i
 
 It is tempting to begin on Monday at eight with a desk and a bell. Most families who try it are tired by Thursday.
 
-A child who has just left school has often been through something: boredom, worry, trouble with other children, or months of feeling behind. Give it a week or two. Read together. Cook. Go outside. Let them sleep.
+A child who has just left school has often been through something: boredom, worry, trouble with other children, or months of feeling behind. Give it a week or two. Read together. Cook. Go outside. Let them sleep. If your state counts days or hours, check whether this time counts and write it down.
 
 You are not wasting time. Watch what they do when nobody tells them what to do. What they pick up, take apart, or ask about will help you more in February than any catalog.
 
@@ -52,7 +52,7 @@ Tell your child what it is for: "I want to know where to start, so I do not bore
 
 We have a [free 15-minute placement check](/placement-checks.html) for every course we make, with no sign-up. You can use them whatever you teach with. There is also a longer page on [finding your child's starting level](/learn/find-your-childs-starting-level.html).
 
-Do not panic about gaps. Most children who leave school mid-year are behind in something and ahead in something else, and teaching one child goes faster than teaching a room.
+Do not panic about gaps. Many children who leave school mid-year are behind in something and ahead in something else, and teaching one child goes faster than teaching a room.
 
 ## Week 2: teach two things
 
@@ -89,7 +89,9 @@ Two suggestions for keeping the cost down:
 - **Buy for the next twelve weeks, not the next year.** You will know more by April.
 - **Fix the biggest gap first.** If math is the reason you left, spend there.
 
-If a gap in math is the main worry, [Math That Makes Sense](https://www.etsy.com/listing/4584501192/homeschool-math-curriculum-12-week-ai) starts by finding where the gaps are, for about ages 9 to 14. For a child who reads the words and misses the point, there is [Read to Understand](https://www.etsy.com/listing/4584491357/homeschool-reading-comprehension), for about ages 8 to 12. Each is a single download, and you can finish one before you decide on another.
+If you want a shortlist, our [January starting pages](/second-semester/index.html) sort our own guides by age and by subject, and say who should buy less.
+
+If a gap in math is the main worry, [Math That Makes Sense](https://homeschoolaitutor.etsy.com/listing/4584501192/homeschool-math-curriculum-12-week-ai) starts by finding where the gaps are, for about ages 9 to 14. For a child who reads the words and misses the point, there is [Read to Understand](https://homeschoolaitutor.etsy.com/listing/4584491357/homeschool-reading-comprehension), for about ages 8 to 12. Each is a single download, and you can finish one before you decide on another.
 
 ## Keep simple records from the first day
 

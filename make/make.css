@@ -1,0 +1,16 @@
+/* The list of makers at /make/. Colors and type come from assets/site.css. */
+.article.mk{max-width:980px}
+.mk .mk-note{color:var(--muted);max-width:68ch}
+.mk .mk-list{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:24px}
+.mk .mk-list li{margin:0;padding:22px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;align-items:start}
+.mk .mk-list img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#FFF}
+.mk .mk-list h2{margin:0 0 12px;color:var(--ink)}
+.mk dl{margin:0 0 18px;font-size:17px;line-height:1.5}
+.mk dt{font-weight:700}
+.mk dd{margin:0 0 10px}
+.mk .mk-go{margin:0}
+.mk .mk-go .cta{font-size:18px;padding:12px 20px}
+.mk .mk-more{margin-top:34px}
+@media (max-width:760px){
+  .mk .mk-list li{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
+}

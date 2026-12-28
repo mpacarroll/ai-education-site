@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://homeschoolaitutor.com"
-ORG = "The 12-Week AI-Tutor Guides"
+ORG = "MC AI Studio LLC"  # who runs the site; HomeschoolAITutor is the shop name
 MONTHS = [
     "January",
     "February",
@@ -604,11 +604,19 @@ def build() -> None:
     patched = patch_chrome()
     update_sitemap(posts)
     print(f"built {len(posts)} post(s); updated nav or footer on {patched} page(s)")
+    # The free printables ride on this command so a catalog publish restores them too.
+    import build_free
+
+    build_free.build()
 
 
 def main() -> int:
     try:
         build()
+        # Last, so it sees every page the build wrote: home links, one address per page, llms.txt.
+        import build_search
+
+        build_search.build(load_posts())
     except ValueError as exc:
         print(exc, file=sys.stderr)
         return 1

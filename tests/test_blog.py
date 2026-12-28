@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
@@ -13,13 +14,42 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build_blog  # noqa: E402
+import listing_coverage  # noqa: E402
 
 POST = ROOT / "blog" / "homeschool-psat-prep-12-week-plan" / "index.html"
 SEWING = ROOT / "blog" / "homeschool-sewing-curriculum-guide" / "index.html"
 SOURCE = ROOT / "posts" / "homeschool-psat-prep-12-week-plan.md"
-ETSY = "https://www.etsy.com/listing/4587938543"
-SEWING_LISTING = "https://www.etsy.com/listing/4588033952"
-SHOP = "https://www.etsy.com/shop/HomeschoolAITutor"
+ETSY = "https://homeschoolaitutor.etsy.com/listing/4587938543"
+SEWING_LISTING = "https://homeschoolaitutor.etsy.com/listing/4588033952"
+SHOP = "https://homeschoolaitutor.etsy.com"
+
+
+# hq#2831: one post for each of eight listings that no article led to: (free check, listing).
+LISTING_POSTS = {
+    "teach-a-foreign-language-you-dont-speak": ("language-immersion", "4587720924"),
+    "help-your-teen-study-for-the-permit-test": ("driving-theory", "4587927494"),
+    "gardening-with-kids-in-winter": ("gardening-for-kids", "4587768090"),
+    "help-your-child-memorize-things": ("memory-for-kids", "4587747714"),
+    "is-your-child-ready-for-a-pet": ("pet-care-for-kids", "4587779842"),
+    "photography-lessons-for-kids-with-a-phone": ("photography-for-kids", "4587779543"),
+    "teach-your-child-to-use-tools": ("handy-kid", "4587770520"),
+    "winter-nature-study-for-kids": ("outdoors-for-kids", "4587771069"),
+    # hq#2867: eight more. The timeline kit has no check of its own, so it uses the history one.
+    "how-to-teach-word-problems": ("isee-ssat", "4587947086"),
+    "how-to-teach-literary-analysis": ("ap-english-literature", "4587969070"),
+    "how-to-teach-sentence-structure": ("how-sentences-work", "4588102021"),
+    "how-to-teach-paraphrasing": ("clep-college-composition", "4587924484"),
+    "free-body-diagrams-for-homeschool-physics": ("ap-physics-1", "4587976204"),
+    "answer-your-childs-science-questions": ("everyday-physics", "4588103328"),
+    "how-to-make-a-history-timeline": ("history-inquiry", "4616714770"),
+    "make-a-short-film-with-kids": ("filmmaking-for-kids", "4587759521"),
+}
+
+# Listings whose own page is not packs/<check name>-12wk.html.
+LISTING_PAGES = {
+    "4587947086": "packs/isee-ssat-prep-12wk.html",
+    "4616714770": "printables/history-timeline-and-century-book.html",
+}
 
 
 class BlogBuildTest(unittest.TestCase):
@@ -75,7 +105,7 @@ class BlogBuildTest(unittest.TestCase):
             sewing,
         )
         self.assertEqual(sewing.count(SEWING_LISTING), 2)
-        self.assertEqual(sewing.count(SHOP), 1)
+        self.assertEqual(sewing.count(f'<a href="{SHOP}">HomeschoolAITutor shop</a>'), 1)
         self.assertIn("/diagnostics/sewing-and-mending-placement-diagnostic.html", sewing)
         self.assertIn("sewing placement check", sewing)
         self.assertIn("<time datetime=\"2026-11-12\">", sewing)
@@ -104,7 +134,7 @@ class BlogBuildTest(unittest.TestCase):
             sitemap.count("<loc>https://homeschoolaitutor.com/blog/how-to-let-your-homeschooler-use-chatgpt/</loc>"),
             1,
         )
-        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 14)
+        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 30)
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="blog/index.html">Blog</a>', home)
         nested = (ROOT / "packs" / "psat-prep-12wk.html").read_text(encoding="utf-8")
@@ -143,12 +173,12 @@ class BlogBuildTest(unittest.TestCase):
         build_blog.build()
         self.assertEqual(POST.read_text(encoding="utf-8"), before)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sitemap.count("/blog/"), 14)
+        self.assertEqual(sitemap.count("/blog/"), 30)
 
     def test_january_posts_link_real_pages_and_recorded_listings(self):
         # hq#2573. Every internal link opens a page that exists, and each post offers a next step.
         listings = set()
-        for page in [*ROOT.glob("packs/*.html"), *ROOT.glob("subjects/*.html"), ROOT / "index.html"]:
+        for page in [*ROOT.glob("packs/*.html"), *ROOT.glob("subjects/*.html"), *ROOT.glob("printables/*.html"), ROOT / "index.html"]:
             listings |= set(re.findall(r"etsy\.com/listing/(\d+)", page.read_text(encoding="utf-8")))
         for slug in (
             "homeschool-second-semester-reset",
@@ -162,6 +192,7 @@ class BlogBuildTest(unittest.TestCase):
             "teach-fractions-at-home-with-paper-strips",
             "teach-your-child-to-edit-their-own-writing",
             "why-your-coffee-tastes-sour-or-bitter",
+            *LISTING_POSTS,
         ):
             src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
             for path in re.findall(r"(?:\]\(|href=\")(/[^)\"]*)", src):
@@ -172,6 +203,37 @@ class BlogBuildTest(unittest.TestCase):
                 self.assertIn(listing, listings, slug)
             self.assertIn('class="cta"', src, slug)
 
+    def test_listing_posts_help_first_and_link_one_listing(self):
+        for slug, (pack, listing) in LISTING_POSTS.items():
+            src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
+            link = f"https://homeschoolaitutor.etsy.com/listing/{listing}"
+            self.assertEqual(re.findall(r"https?://[a-z.]*etsy\.com[^)\"]*", src), [link], slug)
+            self.assertEqual(src.count(f"/diagnostics/{pack}-placement-diagnostic.html"), 1, slug)
+            # The listing is the one that product's own page sells, and it comes late.
+            page = LISTING_PAGES.get(listing, f"packs/{pack}-12wk.html")
+            self.assertIn(listing, (ROOT / page).read_text(encoding="utf-8"))
+            self.assertGreater(src.index(link) / len(src), 0.75, slug)
+
+    def test_listing_coverage_finds_the_posts(self):
+        # The report is a dated list, not a gate: `listing_coverage.py --check` says if it is stale.
+        rows = listing_coverage.coverage()
+        self.assertTrue(all(row["id"] for row in rows))
+        reached = {row["id"] for row in rows if row["articles"]}
+        for slug, (_, listing) in LISTING_POSTS.items():
+            self.assertIn(listing, reached, slug)
+
+    def test_pin_text_for_the_listing_posts(self):
+        with (ROOT / "tools" / "pins" / "listing-posts.csv").open(encoding="utf-8", newline="") as handle:
+            pins = list(csv.DictReader(handle))
+        for slug in LISTING_POSTS:
+            self.assertEqual(sum(f"/blog/{slug}/" in pin["link"] for pin in pins), 2, slug)
+        self.assertEqual(len(pins), 32)
+        self.assertEqual(len({pin["title"] for pin in pins}), 32)
+        for pin in pins:
+            self.assertLessEqual(len(pin["title"]), 100, pin["pin_id"])
+            self.assertLessEqual(len(pin["description"]), 500, pin["pin_id"])
+            self.assertNotRegex(pin["title"] + pin["description"], "[!\u2013\u2014\u2018\u2019\u201c\u201d]")
+
     def test_a_split_list_keeps_counting(self):
         # hq#2644. The post refers to its questions by number.
         page = (ROOT / "blog" / "reading-comprehension-questions-for-any-book" / "index.html").read_text(encoding="utf-8")
@@ -180,12 +242,17 @@ class BlogBuildTest(unittest.TestCase):
         for built in (ROOT / "blog").glob("*/index.html"):
             self.assertNotIn("<p>&gt; ", built.read_text(encoding="utf-8"), built.parent.name)
 
+    def test_etsy_links_are_share_and_save(self) -> None:
+        """Etsy refunds part of its fee only on orders that arrive through the shop's own address."""
+        for page in [*(ROOT / "posts").glob("*.md"), *(ROOT / "blog").rglob("*.html")]:
+            self.assertNotIn("www.etsy.com", page.read_text(encoding="utf-8"), str(page))
+
     def test_chatgpt_rules_post_links(self):
         page = (ROOT / "blog" / "how-to-let-your-homeschooler-use-chatgpt" / "index.html").read_text(
             encoding="utf-8"
         )
         for listing in ("4584501192", "4584638124", "4584491357", "4584484645"):
-            self.assertIn(f"https://www.etsy.com/listing/{listing}", page)
+            self.assertIn(f"https://homeschoolaitutor.etsy.com/listing/{listing}", page)
         self.assertIn("/diagnostics/math-placement-diagnostic.html", page)
         self.assertIn("Rules for you as my tutor", page)
 
