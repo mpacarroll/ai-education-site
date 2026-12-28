@@ -1,0 +1,35 @@
+/* Tutor prompt builder. Colors and type come from assets/site.css. */
+.tp [hidden]{display:none}
+.tp-form{margin:26px 0 0;padding:22px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;display:grid;gap:18px}
+.tp-form p{margin:0}
+.tp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.tp-field{min-width:0;margin:0;padding:0;border:0}
+.tp-field>label,.tp-field legend{display:block;font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 6px;padding:0}
+.tp-field label span{font-family:var(--body);font-weight:400;color:var(--muted)}
+.tp-field select,.tp-field input[type=text],.tp-field textarea{display:block;width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--muted);border-radius:6px;background:var(--paper);color:var(--graphite)}
+.tp-field textarea{resize:vertical;line-height:1.45}
+.tp-field [aria-invalid=true]{border-color:var(--margin)}
+.tp-field>.tp-radio{display:flex;font-family:var(--body);font-weight:400;margin:0;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.tp-radio input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--ink)}
+.tp-form .copybtn{font-size:19px;padding:14px 22px;justify-self:start}
+.article .tp-hint{font-size:15px;color:var(--muted);margin-top:5px}
+.article .tp-error{font-size:16px;font-weight:700;margin-top:6px;color:#A52A20}
+.article .tp-note{padding:12px 14px;border-left:4px solid var(--pencil);background:var(--paper);font-size:16px;border-radius:4px}
+.article .tp-warn{font-size:16px;margin-top:8px;padding:10px 12px;border-left:4px solid var(--margin);background:var(--paper);border-radius:4px}
+.article .tp-warn:empty{display:none}
+.tp-said{margin-left:8px;font-size:16px;font-weight:700}
+.tp .copybtn{min-height:44px}
+.tp-out h2:focus{outline:none}
+.article .tp-out pre{font-size:15px;margin:14px 0}
+.article .tp-slip{margin:0 0 20px}
+.article .tp-slip pre{margin:0 0 8px}
+.article .tp-next p:last-child{margin:0}
+.article .tp-next a:not(.cta){color:var(--chalk)}
+@media (max-width:600px){
+  .tp-form{padding:18px 16px}
+  .tp-row{grid-template-columns:minmax(0,1fr)}
+  .tp-form .copybtn{justify-self:stretch}
+}
+@media (prefers-color-scheme:dark){
+  .article .tp-error{color:#FFA79E}
+}
