@@ -198,7 +198,7 @@
       say('fc-list-error', why);
     } else {
       cards = F.times(ticks.filter(function (t) { return t.checked; }).map(function (t) { return Number(t.value); }), Number(picked('upto')));
-      if (!cards.length) { fix = ticks[0]; why = 'Tick at least one times table.'; }
+      if (!cards.length) { fix = ticks[0]; why = 'Check at least one times table.'; }
       mark(ticks, !!fix);
       say('fc-table-error', why);
     }

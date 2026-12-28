@@ -57,7 +57,7 @@
       done = whole(s.done);
       if (done === null) add('done', clean(s.done) ? NUMBER : 'Type how many days you have done. Use 0 if you have not begun.');
     }
-    if (!s.weekdays.some(Boolean)) add('weekdays', 'Tick at least one day of the week.');
+    if (!s.weekdays.some(Boolean)) add('weekdays', 'Check at least one day of the week.');
 
     var breaks = [];
     s.breaks.forEach(function (b, i) {
