@@ -43,7 +43,7 @@ Your child makes a chart. Jobs go down the side, days across the top. Keep it to
 | --- | --- | --- |
 | Breakfast | 7:30 | One scoop of dried beans into a bowl. Back in the jar at night |
 | Fresh water | 7:30 and 5:00 | A real bowl, emptied, rinsed and filled |
-| Walk | 4:00 | Fifteen minutes outside with a leash, whatever the weather |
+| Walk | 4:00 | Fifteen minutes outside with a leash, rain included. Skip it if the weather is unsafe |
 | Brush | After dinner | Two minutes, gently |
 | Look him over | Bedtime | Eyes, ears, paws. Say one thing you noticed |
 
