@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Flash Card Maker: Print Your Own Words or Facts</title><meta name='description' content='Paste a list or pick a times table and print two-sided or fold-over flash cards on Letter or A4. Free, no sign-up.'><link rel='canonical' href='https://homeschoolaitutor.com/make/flash-cards/'><meta property='og:url' content='https://homeschoolaitutor.com/make/flash-cards/'><meta property='og:type' content='website'><meta property='og:title' content='Free Flash Card Maker: Print Your Own Words or Facts'><meta property='og:description' content='Paste a list or pick a times table and print two-sided or fold-over flash cards on Letter or A4. Free, no sign-up.'><meta property='og:site_name' content='HomeschoolAITutor'><meta property='og:image' content='https://homeschoolaitutor.com/og.png'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'><meta name='twitter:card' content='summary_large_image'><meta name='twitter:title' content='Free Flash Card Maker: Print Your Own Words or Facts'><meta name='twitter:description' content='Paste a list or pick a times table and print two-sided or fold-over flash cards on Letter or A4. Free, no sign-up.'><meta name='twitter:image' content='https://homeschoolaitutor.com/og.png'><script type='application/ld+json'>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Flash card maker", "url": "https://homeschoolaitutor.com/make/flash-cards/", "description": "Paste a list or pick a times table and print two-sided or fold-over flash cards on Letter or A4. Free, no sign-up.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "MC AI Studio LLC", "url": "https://homeschoolaitutor.com/"}}</script><meta name='p:domain_verify' content='b7b54350f8a1e7ab78636dd2a79082ac'>
+<link rel="preload" href="../../fonts/BricolageGrotesque-normal-500-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="cards.css" id="fc-css"></head><body>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../index.html">Homeschool<span>AI</span>Tutor</a>
+<nav class="nav" aria-label="Main"><a href="../../index.html#shop">Guides</a>
+<a href="../../placement-checks.html">Free placement checks</a>
+<a href="../../learn/index.html">Learn</a>
+<a href="../../blog/index.html">Blog</a>
+<a href="../../printables/index.html">Printables</a>
+<a href="../../start-here.html">Never used AI? Start here</a></nav></div></header>
+<main>
+<div class="wrap fc-intro"><h1>Flash card maker</h1>
+<p class="fc-lede">Paste your own words or facts, or pick a times table. Print cards with the answers on the back, then cut them out. Free, with no sign-up.</p></div>
+<noscript><div class="wrap"><p class="fc-error">This maker needs JavaScript, which is turned off in your browser. Turn it on and reload the page.</p></div></noscript>
+<div class="wrap fc-tool">
+<form class="fc-form" id="fc-form" novalidate autocomplete="off">
+<fieldset><legend>What goes on the cards</legend>
+<label class="fc-opt"><input type="radio" name="from" value="own" checked><span>My own list</span></label>
+<label class="fc-opt"><input type="radio" name="from" value="times"><span>Times tables</span></label>
+<div id="fc-own">
+<label class="fc-label" for="fc-list">One card to a line, up to 150</label>
+<textarea id="fc-list" rows="10" spellcheck="true" aria-describedby="fc-list-help fc-list-error">aqua = water
+terra = earth, land
+luna = moon
+stella = star
+arbor = tree
+mare = sea
+ignis = fire
+nox = night</textarea>
+<p class="fc-error" id="fc-list-error" role="alert"></p>
+<p class="fc-help" id="fc-list-help">Put the front first, then an equals sign, a comma, a tab or a dash with a space on each side, then the back. Two columns pasted from a spreadsheet work too. These eight Latin words are an example, so type over them.</p>
+<button class="fc-second" type="button" id="fc-clear">Clear the list</button>
+<label class="fc-label fc-gap" for="fc-by">What is between the front and the back</label>
+<select id="fc-by"><option value="auto" selected>Work it out for each line</option><option value="tab">A tab</option><option value="equals">An equals sign</option><option value="dash">A dash with spaces</option><option value="comma">A comma</option></select>
+<div id="fc-out"></div>
+<div id="fc-read" hidden><h2 class="fc-sub" id="fc-read-title">What we read, line by line</h2>
+<div class="fc-scroll" tabindex="0" role="region" aria-labelledby="fc-read-title"><table><thead><tr><th scope="col">Line</th><th scope="col">Front</th><th scope="col">Back</th></tr></thead><tbody id="fc-rows"></tbody></table></div>
+<p class="fc-help" id="fc-empty"></p></div>
+</div>
+<div id="fc-times" hidden>
+<div role="group" aria-labelledby="fc-table-title"><p class="fc-label" id="fc-table-title">Which tables</p>
+<div class="fc-tables"><label class="fc-opt"><input type="checkbox" name="table" value="1" aria-describedby="fc-table-error"><span>1s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="2" aria-describedby="fc-table-error"><span>2s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="3" aria-describedby="fc-table-error"><span>3s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="4" aria-describedby="fc-table-error"><span>4s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="5" aria-describedby="fc-table-error"><span>5s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="6" aria-describedby="fc-table-error"><span>6s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="7" checked aria-describedby="fc-table-error"><span>7s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="8" aria-describedby="fc-table-error"><span>8s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="9" aria-describedby="fc-table-error"><span>9s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="10" aria-describedby="fc-table-error"><span>10s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="11" aria-describedby="fc-table-error"><span>11s</span></label>
+<label class="fc-opt"><input type="checkbox" name="table" value="12" aria-describedby="fc-table-error"><span>12s</span></label></div></div>
+<p class="fc-error" id="fc-table-error" role="alert"></p>
+<div role="group" aria-labelledby="fc-upto-title"><p class="fc-label" id="fc-upto-title">Multiply by</p>
+<label class="fc-opt"><input type="radio" name="upto" value="10" checked><span>1 to 10</span></label>
+<label class="fc-opt"><input type="radio" name="upto" value="12"><span>1 to 12</span></label></div>
+</div></fieldset>
+<fieldset><legend>Card size</legend>
+<label class="fc-opt"><input type="radio" name="size" value="small"><span>Small, 1&frac34; by 2 inches (44 by 51 mm)</span></label>
+<label class="fc-opt"><input type="radio" name="size" value="medium" checked><span>Medium, 3&frac12; by 2 inches (89 by 51 mm)</span></label>
+<label class="fc-opt"><input type="radio" name="size" value="large"><span>Large, 3&frac12; by 3&frac14; inches (89 by 83 mm)</span></label></fieldset>
+<fieldset><legend>Paper</legend>
+<label class="fc-opt"><input type="radio" name="paper" value="letter" checked><span>US Letter</span></label>
+<label class="fc-opt"><input type="radio" name="paper" value="a4"><span>A4</span></label></fieldset>
+<fieldset><legend>How it prints</legend>
+<label class="fc-opt"><input type="radio" name="flip" value="long" checked><span>Two-sided, flip on long edge</span></label>
+<label class="fc-opt"><input type="radio" name="flip" value="short"><span>Two-sided, flip on short edge</span></label>
+<label class="fc-opt"><input type="radio" name="flip" value="fold"><span>Fold-over, for a printer that prints one side</span></label>
+<p class="fc-help">For two-sided cards, pick the same flip here as in your print window. A fold-over card has its front and back side by side. Cut it out, fold it on the dashed line and glue it shut.</p></fieldset>
+<div class="fc-actions"><button class="copybtn" type="submit" id="fc-print">Print the cards</button></div>
+<p class="fc-help" id="fc-how"></p>
+<div id="fc-test-row"><button class="fc-second" type="button" id="fc-test-print">Print a test sheet first</button>
+<p class="fc-help">A printer can shift the paper a little between the two sides, so a back can sit slightly off its front. The test sheet uses one piece of paper. It shows how far yours shifts, and whether you picked the right flip.</p></div>
+</form>
+<section class="fc-side" aria-labelledby="fc-preview"><h2 id="fc-preview">Preview</h2>
+<p class="fc-status" id="fc-status" role="status"></p>
+<div id="fc-pages" class="fc-pages"></div>
+<div id="fc-test" class="fc-pages"></div></section>
+</div>
+<div id="fc-ruler" aria-hidden="true"></div>
+<div class="wrap fc-more"><div class="prose">
+<h2>How the cards are laid out</h2>
+<ul><li>The backs are in mirror order on their page, so each one lands behind its own front when the paper turns over. A last sheet that is only part full works the same way.</li>
+<li>For a short edge flip, the backs look upside down in the preview. That is on purpose. Once cut, every card turns over like a page in a book.</li>
+<li>Only the fronts have cut lines. If the paper shifted, lines on the backs would not match, so cut with the fronts facing up.</li>
+<li>Words are as big as the card allows. A long word gets smaller first, then splits across lines. If it still does not fit, the line is left out and the page tells you which one.</li>
+<li>A number such as 6, 9 or 68 has a line under it, because it reads as another number upside down.</li>
+<li>You can use accents, other alphabets, right-to-left writing, fractions and math signs. Letters that our type does not have are shown in a font from your own device, so check the preview.</li></ul>
+<h2>If a line splits in the wrong place</h2>
+<p>When a line has more than one kind of divider, we use a tab first, then an equals sign, then a dash with spaces, then a comma. You can choose one kind for the whole list above. You can also put quote marks around a side that has a comma in it: "Paris, France","capital city".</p>
+<h2>What this page keeps</h2>
+<p>Your browser makes the cards. Your words are not sent to us or saved, so keep your list if you want the same cards again. Like the rest of this site, the page has a cookieless visit counter, described in the <a href="../../privacy/">privacy policy</a>.</p>
+<h2>More free practice</h2>
+<p>The <a href="../math-sheet/">math sheet maker</a> prints a page of facts with an answer key, and the <a href="../word-search/">word search maker</a> gives a spelling list another use.</p>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div><h3>Sold only on Etsy</h3>
+<p>Every guide is an instant download from our Etsy shop, HomeschoolAITutor. The guides are
+written with AI help, and you run them with an AI tutor of your choice.</p>
+<p><a href="https://homeschoolaitutor.etsy.com">Visit the Etsy shop</a></p>
+<p><a href="../../blog/index.html">Blog</a></p>
+<p>Questions: <a href="mailto:hello@homeschoolaitutor.com">hello@homeschoolaitutor.com</a></p>
+<p><a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div>
+<div><form class="subscribe" action="https://app.kit.com/forms/9983977/subscriptions" method="POST"><h3>Stay in the loop</h3><p>New guides and updates by email. Unsubscribe any time.</p><label class="sr" for="em">Email</label><input id="em" type="email" name="email_address" placeholder="you@example.com" required><button type="submit">Sign me up</button></form></div>
+<p class="subjects-all">Browse by subject: <a href='../../subjects/math.html'>Math</a> &middot; <a href='../../subjects/science.html'>Science</a> &middot; <a href='../../subjects/reading-and-writing.html'>Reading and writing</a> &middot; <a href='../../subjects/coding-and-media.html'>Coding and media</a> &middot; <a href='../../subjects/arts-and-making.html'>Arts and making</a> &middot; <a href='../../subjects/people-and-life.html'>People and life</a> &middot; <a href='../../subjects/history-and-the-world.html'>History and the world</a> &middot; <a href='../../subjects/work-and-career.html'>Work and career</a> &middot; <a href='../../subjects/home-and-hands.html'>Home and hands</a> &middot; <a href='../../subjects/food-and-drink.html'>Food and drink</a> &middot; <a href='../../subjects/mind-and-body.html'>Mind and body</a> &middot; <a href='../../subjects/music-and-art.html'>Music and art</a> &middot; <a href='../../subjects/ideas-and-science.html'>Ideas and science</a> &middot; <a href='../../subjects/college-admissions.html'>College admissions</a> &middot; <a href='../../subjects/ap-exams.html'>AP exams</a> &middot; <a href='../../subjects/graduate-school.html'>Graduate school</a> &middot; <a href='../../subjects/english-exams.html'>English exams</a> &middot; <a href='../../subjects/diplomas-credit-and-life.html'>Diplomas, credit and life</a></p>
+</div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7422966addd54beead21aba5c8c03657"}'></script>
+<script src="../../assets/site.js" defer></script>
+<script src="core.js" defer></script>
+<script src="page.js" defer></script></body></html>

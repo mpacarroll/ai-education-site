@@ -1,5 +1,30 @@
 
 (function(){
+  /* Skip link. Added here so one file gives it to every page. */
+  var main = document.querySelector('main');
+  if (main && !document.querySelector('.skip')) {
+    if (!main.id) main.id = 'main';
+    main.tabIndex = -1;
+    main.style.outline = 'none';
+    var skip = document.createElement('a');
+    skip.className = 'skip';
+    skip.href = '#' + main.id;
+    skip.textContent = 'Skip to content';
+    document.body.insertBefore(skip, document.body.firstChild);
+  }
+  /* One hidden line that a screen reader reads out, after a pause in the typing. */
+  var line, wait;
+  function say(text){
+    if (!line) return;
+    clearTimeout(wait);
+    wait = setTimeout(function(){ if (line.textContent !== text) line.textContent = text; }, 600);
+  }
+  if (document.querySelector('#q, #cq, #cbtn')) {
+    line = document.createElement('p');
+    line.className = 'sr';
+    line.setAttribute('role', 'status');
+    document.body.appendChild(line);
+  }
   var tabs = document.querySelectorAll('.tab[data-track]');
   var panels = document.querySelectorAll('.panel[data-track]');
   function show(track){
@@ -9,6 +34,14 @@
   }
   if (tabs.length) {
     tabs.forEach(function(t){ t.addEventListener('click', function(e){ e.preventDefault(); clearSearch(); show(t.dataset.track); }); });
+    tabs.forEach(function(t, n){ t.addEventListener('keydown', function(e){
+      var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      var next = tabs[(n + step + tabs.length) % tabs.length];
+      next.click();
+      next.focus();
+    }); });
     var start = {'#family':'family','#teach-yourself':'adult','#test-prep':'test-prep'}[location.hash];
     try { start = start || localStorage.getItem('hat-track'); } catch (e) {}
     show(start && document.querySelector('.panel[data-track="' + start + '"]') ? start : 'family');
@@ -27,13 +60,14 @@
   }
   function run(){
     var v = norm(q.value).trim();
-    if (!v) { clearSearch(); return; }
+    if (!v) { clearSearch(); say(''); return; }
     var words = v.split(/\s+/);
     var hits = catalog.filter(function(i){ var h = norm(i.search); return words.every(function(w){ return h.indexOf(w) >= 0; }); });
     document.getElementById('shelves').hidden = true;
     results.hidden = false;
     results.innerHTML = '<div class="group"><h3>Results <span>' + hits.length + ' guide' + (hits.length === 1 ? '' : 's') + ' for "' + esc(q.value.trim()) + '"</span></h3>' +
       (hits.length ? '<div class="grid">' + hits.map(card).join('') + '</div>' : '<p class="empty">No guide matches that yet. Try a broader word, or browse by subject.</p>') + '</div>';
+    say(hits.length ? hits.length + ' guide' + (hits.length === 1 ? '' : 's') + ' found.' : 'No guide matches that yet.');
   }
   if (q) {
     q.addEventListener('input', function(){
@@ -46,16 +80,18 @@
   if (cq) {
     var aud = 'all';
     function filter(){
+      var shown = 0;
       var words = norm(cq.value).trim().split(/\s+/).filter(Boolean);
       document.querySelectorAll('.cgroup').forEach(function(g){
         var any = false;
         g.querySelectorAll('a').forEach(function(a){
           var ok = (aud === 'all' || a.dataset.track === aud) && words.every(function(w){ return norm(a.textContent + ' ' + g.dataset.subject).indexOf(w) >= 0; });
-          a.hidden = !ok; any = any || ok;
+          a.hidden = !ok; any = any || ok; if (ok) shown++;
         });
         g.hidden = !any;
       });
       document.getElementById('cempty').hidden = !!document.querySelector('.cgroup:not([hidden])');
+      say(shown ? shown + ' check' + (shown === 1 ? '' : 's') + ' shown.' : 'No check matches that.');
     }
     cq.addEventListener('input', filter);
     document.querySelectorAll('[data-aud]').forEach(function(b){ b.addEventListener('click', function(){
@@ -67,8 +103,11 @@
   /* copy button on placement-check pages */
   var cb = document.getElementById('cbtn');
   if (cb) cb.addEventListener('click', function(){
-    var t = document.getElementById('proto').innerText;
-    var done = function(){ cb.innerText = 'Copied. Now paste it into your AI chat'; setTimeout(function(){ cb.innerText = 'Copy the prompt'; }, 2500); };
-    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done).catch(function(){});
+    var pre = document.getElementById('proto');
+    var tell = function(words){ cb.innerText = words; line.textContent = words; setTimeout(function(){ cb.innerText = 'Copy the prompt'; line.textContent = ''; }, 4000); };
+    var done = function(){ tell('Copied. Now paste it into your AI chat'); };
+    /* No clipboard: select the prompt, so it can be copied by hand. */
+    var byHand = function(){ getSelection().selectAllChildren(pre); tell('The prompt is selected. Copy it from your menu or keyboard'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(pre.innerText).then(done, byHand); else byHand();
   });
 })();

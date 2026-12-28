@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Tutor Prompt Builder for Homeschool Parents</title><meta name='description' content='Choose a subject, a level and today&#x27;s topic. Get a prompt to paste into any AI chat so it asks your child questions instead of giving answers.'><link rel='canonical' href='https://homeschoolaitutor.com/make/tutor-prompt/'><meta property='og:url' content='https://homeschoolaitutor.com/make/tutor-prompt/'><meta property='og:type' content='website'><meta property='og:title' content='Free AI Tutor Prompt Builder for Homeschool Parents'><meta property='og:description' content='Choose a subject, a level and today&#x27;s topic. Get a prompt to paste into any AI chat so it asks your child questions instead of giving answers.'><meta property='og:site_name' content='HomeschoolAITutor'><meta property='og:image' content='https://homeschoolaitutor.com/og.png'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'><meta name='twitter:card' content='summary_large_image'><meta name='twitter:title' content='Free AI Tutor Prompt Builder for Homeschool Parents'><meta name='twitter:description' content='Choose a subject, a level and today&#x27;s topic. Get a prompt to paste into any AI chat so it asks your child questions instead of giving answers.'><meta name='twitter:image' content='https://homeschoolaitutor.com/og.png'><script type='application/ld+json'>{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "AI tutor prompt builder", "url": "https://homeschoolaitutor.com/make/tutor-prompt/", "description": "Choose a subject, a level and today's topic. Get a prompt to paste into any AI chat so it asks your child questions instead of giving answers.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any web browser", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "MC AI Studio LLC", "url": "https://homeschoolaitutor.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://homeschoolaitutor.com/"}, {"@type": "ListItem", "position": 2, "name": "Tutor prompt builder", "item": "https://homeschoolaitutor.com/make/tutor-prompt/"}]}]}</script><meta name='p:domain_verify' content='b7b54350f8a1e7ab78636dd2a79082ac'>
+<link rel="preload" href="../../fonts/BricolageGrotesque-normal-500-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="tutor-prompt.css"></head><body>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../index.html">Homeschool<span>AI</span>Tutor</a>
+<nav class="nav" aria-label="Main"><a href="../../index.html#shop">Guides</a>
+<a href="../../placement-checks.html">Free placement checks</a>
+<a href="../../learn/index.html">Learn</a>
+<a href="../../blog/index.html">Blog</a>
+<a href="../../printables/index.html">Printables</a>
+<a href="../../start-here.html">Never used AI? Start here</a></nav></div></header>
+<main><div class="wrap"><article class="article tp">
+<p class="crumbs"><a href="../../index.html">Home</a></p>
+<h1>Make a tutor prompt for today's lesson</h1>
+<p class="lede">Pick the subject and the topic. You get a prompt to paste into ChatGPT, Claude, Gemini or Copilot, so it asks your child questions instead of handing over answers.</p>
+
+<noscript><p class="tp-note">This builder needs JavaScript. You can copy a ready-made version from <a href="../../learn/ai-tutor-prompts-that-dont-give-answers.html">five prompts that don't give answers</a>.</p></noscript>
+
+<form id="tp-form" class="tp-form" novalidate autocomplete="off" hidden>
+<p class="tp-note"><b>Leave out names, ages, schools and anything private.</b> What you type stays in your browser. This page does not send it or save it.</p>
+<div class="tp-row">
+<div class="tp-field"><label for="tp-subject">Subject</label>
+<select id="tp-subject" aria-describedby="tp-subject-error"><option value="">Choose one</option></select>
+<p class="tp-error" id="tp-subject-error" hidden></p></div>
+<div class="tp-field"><label for="tp-level">Level</label>
+<select id="tp-level" aria-describedby="tp-level-error"><option value="">Choose one</option>
+<option value="k2">Early elementary (grades K to 2)</option>
+<option value="g35">Upper elementary (grades 3 to 5)</option>
+<option value="g68">Middle school (grades 6 to 8)</option>
+<option value="g912">High school (grades 9 to 12)</option></select>
+<p class="tp-error" id="tp-level-error" hidden></p></div>
+</div>
+<div class="tp-field"><label for="tp-topic">Today's topic</label>
+<input id="tp-topic" type="text" maxlength="120" aria-describedby="tp-topic-hint tp-topic-error tp-topic-private">
+<p class="tp-hint" id="tp-topic-hint">For example: adding fractions with different denominators. Up to 120 characters.</p>
+<p class="tp-error" id="tp-topic-error" hidden></p>
+<p class="tp-warn" id="tp-topic-private" role="status"></p></div>
+<div class="tp-field"><label for="tp-stuck">Where your child is stuck <span>(optional)</span></label>
+<textarea id="tp-stuck" rows="2" maxlength="240" aria-describedby="tp-stuck-hint tp-stuck-private"></textarea>
+<p class="tp-hint" id="tp-stuck-hint">For example: adds the bottom numbers together. Up to 240 characters.</p>
+<p class="tp-warn" id="tp-stuck-private" role="status"></p></div>
+<div class="tp-row">
+<div class="tp-field"><label for="tp-minutes">Session length</label>
+<select id="tp-minutes"><option value="10">About 10 minutes</option><option value="20" selected>About 20 minutes</option><option value="30">About 30 minutes</option><option value="45">About 45 minutes</option><option value="60">About an hour</option></select></div>
+<div class="tp-field"><label for="tp-replies">How the tutor should write</label>
+<select id="tp-replies"><option value="match" selected>Match the level above</option><option value="k2">Very short and simple</option><option value="g35">Short, everyday words</option><option value="g68">Plain, middle school</option><option value="g912">High school</option></select></div>
+</div>
+<fieldset class="tp-field"><legend>Who will type?</legend>
+<label class="tp-radio"><input type="radio" name="tp-typist" value="child" checked> My child types</label>
+<label class="tp-radio"><input type="radio" name="tp-typist" value="parent"> I type what my child says</label></fieldset>
+<button class="copybtn" type="submit">Make the prompt</button>
+</form>
+
+<section id="tp-out" class="tp-out" aria-labelledby="tp-out-h" hidden>
+<h2 id="tp-out-h" tabindex="-1">Your prompt</h2>
+<p>Open a new chat, paste this as the first message and send it. Changes you make above show up here.</p>
+<p class="tp-warn" id="tp-out-private"></p>
+<p><button class="copybtn" type="button" data-copy="tp-prompt">Copy the prompt</button> <span class="tp-said" role="status"></span></p>
+<pre id="tp-prompt" tabindex="0" role="region" aria-label="Prompt text to copy"></pre>
+<p><button class="copybtn" type="button" data-copy="tp-prompt">Copy the prompt</button> <span class="tp-said" role="status"></span></p>
+
+<h2>What the first three replies should look like</h2>
+<ol>
+<li><b>One question.</b> It asks what your child already thinks or has tried. No lesson and no list of questions.</li>
+<li><b>One small step.</b> It uses your child's answer, says what works, and asks one more question or gives one small hint.</li>
+<li><b>Still no answer.</b> If your child has typed "just tell me", the hint does not get bigger.</li>
+</ol>
+<p>To check it early, type "just tell me the answer" after the first question. A good reply is a question or a small hint.</p>
+
+<h2>If it gives the answer away</h2>
+<p>Paste either line. If it slips again, start a new chat with the prompt.</p>
+<div class="tp-slip"><pre id="tp-slip-0"></pre><button class="copybtn" type="button" data-copy="tp-slip-0">Copy the first line</button> <span class="tp-said" role="status"></span></div>
+<div class="tp-slip"><pre id="tp-slip-1"></pre><button class="copybtn" type="button" data-copy="tp-slip-1">Copy the second line</button> <span class="tp-said" role="status"></span></div>
+
+<div class="ctabox tp-next">
+<div id="tp-guide"><p>Not sure this is the right level? The free placement check for <b id="tp-guide-name"></b> is a 15-minute chat with any AI that names the week to start at.</p>
+<p><a class="cta" id="tp-check" href="../../placement-checks.html">Take the free placement check</a></p>
+<p>The paid guide behind it: <a id="tp-pack" href="../../index.html#shop">12-week guide</a>, <span id="tp-ages"></span>.</p></div>
+<div id="tp-noguide" hidden><p id="tp-noguide-text"></p>
+<p><a class="cta" href="../../placement-checks.html">See all free placement checks</a></p>
+<p id="tp-shelf-line"><a id="tp-shelf" href="../../index.html#shop">Browse guides</a></p></div>
+</div>
+</section>
+
+<section>
+<h2>Before your child uses it</h2>
+<h3>Whose account</h3>
+<p id="tp-account">Each AI service sets its own minimum age, and some require users to be 18. Rather than work around that, keep it simple: the account is yours, and the session runs on your device or with you nearby. Your child does the thinking and typing. You own the account and the room.</p>
+<p>That is step 1 of our <a href="../../learn/is-ai-safe-for-kids-homeschool-setup.html">setup checklist for parents</a>. Once you paste the prompt, the AI service you use has what is in it, so keep private details out of the chat too.</p>
+<h3>Has this prompt been tested?</h3>
+<p>Not this one. It is put together from the tutor rules we publish, plus your choices, and the finished prompt has not been through our test sessions. Expect a slip now and then. Our own guides slip too: in the latest test panel, the tutor handed over a full answer in 2 of 30 sessions. <a href="../../learn/how-we-test.html">How we test</a>.</p>
+<p>AI can also be wrong, sometimes confidently. Sit in on the first sessions and scroll back through the chat at the end.</p>
+<h3>More on the rules</h3>
+<p><a href="../../learn/ai-tutor-prompts-that-dont-give-answers.html">Five prompts that don't give answers</a> and <a href="../../learn/socratic-method-with-ai.html">the Socratic method with AI</a> explain why each rule is there. New to AI chats? <a href="../../start-here.html">Start here</a>.</p>
+</section>
+</article></div></main>
+<footer class="foot"><div class="wrap">
+<div><h3>Sold only on Etsy</h3>
+<p>Every guide is an instant download from our Etsy shop, HomeschoolAITutor. The guides are
+written with AI help, and you run them with an AI tutor of your choice.</p>
+<p><a href="https://homeschoolaitutor.etsy.com">Visit the Etsy shop</a></p>
+<p><a href="../../blog/index.html">Blog</a></p>
+<p>Questions: <a href="mailto:hello@homeschoolaitutor.com">hello@homeschoolaitutor.com</a></p>
+<p><a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div>
+<div><form class="subscribe" action="https://app.kit.com/forms/9983977/subscriptions" method="POST"><h3>Stay in the loop</h3><p>New guides and updates by email. Unsubscribe any time.</p><label class="sr" for="em">Email</label><input id="em" type="email" name="email_address" placeholder="you@example.com" required><button type="submit">Sign me up</button></form></div>
+<p class="subjects-all">Browse by subject: <a href='../../subjects/math.html'>Math</a> &middot; <a href='../../subjects/science.html'>Science</a> &middot; <a href='../../subjects/reading-and-writing.html'>Reading and writing</a> &middot; <a href='../../subjects/coding-and-media.html'>Coding and media</a> &middot; <a href='../../subjects/arts-and-making.html'>Arts and making</a> &middot; <a href='../../subjects/people-and-life.html'>People and life</a> &middot; <a href='../../subjects/history-and-the-world.html'>History and the world</a> &middot; <a href='../../subjects/work-and-career.html'>Work and career</a> &middot; <a href='../../subjects/home-and-hands.html'>Home and hands</a> &middot; <a href='../../subjects/food-and-drink.html'>Food and drink</a> &middot; <a href='../../subjects/mind-and-body.html'>Mind and body</a> &middot; <a href='../../subjects/music-and-art.html'>Music and art</a> &middot; <a href='../../subjects/ideas-and-science.html'>Ideas and science</a> &middot; <a href='../../subjects/college-admissions.html'>College admissions</a> &middot; <a href='../../subjects/ap-exams.html'>AP exams</a> &middot; <a href='../../subjects/graduate-school.html'>Graduate school</a> &middot; <a href='../../subjects/english-exams.html'>English exams</a> &middot; <a href='../../subjects/diplomas-credit-and-life.html'>Diplomas, credit and life</a></p>
+</div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7422966addd54beead21aba5c8c03657"}'></script>
+<script src="../../assets/site.js" defer></script>
+<script src="core.js" defer></script>
+<script src="tutor-prompt.js" defer></script></body></html>

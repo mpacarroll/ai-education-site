@@ -1,0 +1,45 @@
+/* Copywork sheet maker (hq#2851). Site colors and type come from assets/site.css.
+   The font file is Playwrite DE Grund from github.com/google/fonts, saved as WOFF2
+   with nothing else changed. License: fonts/OFL.txt. */
+@font-face{font-family:"Copywork Print";font-style:normal;font-weight:100 400;font-display:block;src:url("fonts/PlaywriteDEGrund-wght.woff2") format("woff2")}
+.cw-intro{padding-block:36px 6px}
+.cw-intro h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
+.cw-lede{font-size:19px;margin:0 0 14px;color:var(--muted);max-width:60ch}
+.cw-tool{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:36px;align-items:start;padding-bottom:30px}
+.cw-form fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0 12px;min-width:0}
+.cw-form legend{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);float:left;width:100%;padding:0;margin:0 0 6px}
+.cw-form legend+*{clear:both}
+.cw-form [hidden],.cw-error[hidden]{display:none}
+.cw-opt{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.cw-opt input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--ink)}
+.cw-label{display:block;font-weight:700;font-size:16px;margin:10px 0 6px}
+.cw-form select,.cw-form textarea{font:inherit;width:100%;color:var(--graphite);background:var(--sheet);border:2px solid var(--muted);border-radius:6px;padding:10px 12px;min-height:48px}
+.cw-form textarea{min-height:9em;resize:vertical;display:block}
+.cw-help{font-size:15px;color:var(--muted);margin:6px 0 4px}
+.cw-error{color:#A8281C;font-weight:700;font-size:16px;margin:0 0 12px;overflow-wrap:anywhere}
+.cw-actions{border-top:1px solid var(--line);padding-top:18px}
+.cw-actions .copybtn{font-size:18px;padding:12px 30px;min-height:48px}
+.cw-actions .copybtn:disabled{opacity:.5;cursor:not-allowed}
+.cw-side h2,.cw-more h2{font-family:var(--display);color:var(--ink);font-size:26px;margin:0 0 6px}
+.cw-status{margin:0 0 12px;color:var(--muted)}
+.cw-note{margin:0 0 12px;overflow-wrap:anywhere}
+.cw-status:empty,.cw-note:empty{display:none}
+.cw-pages{display:grid;gap:22px;max-width:640px}
+.cw-sheet{display:block;width:100%;height:auto;background:#FFF;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.cw-letters{font-family:"Copywork Print",sans-serif;font-weight:400;white-space:pre}
+.cw-small{font-family:var(--body)}
+.cw-more{border-top:1px solid var(--line);padding-block:28px 40px}
+.cw-more>*{max-width:46rem}
+@media (prefers-color-scheme:dark){.cw-error{color:#FF9C8F}}
+@media (max-width:900px){.cw-tool{grid-template-columns:minmax(0,1fr)}}
+
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#FFF;margin:0;padding:0}
+  .top,.foot,.cw-intro,.cw-form,.cw-more,.cw-side>*:not(.cw-pages),noscript,.sr{display:none}
+  main,.cw-tool,.cw-side,.cw-pages{display:block;margin:0;padding:0;max-width:none}
+  /* Real size on paper; the limits only matter where a browser forces margins. */
+  .cw-sheet{width:auto;height:auto;max-width:100%;max-height:100vh;border:0;box-shadow:none;break-after:page;break-inside:avoid}
+  .cw-sheet:last-child{break-after:auto}
+}
+@page{size:letter portrait;margin:0}

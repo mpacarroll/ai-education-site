@@ -125,7 +125,7 @@ It can, and it is patient about it, but it needs to be told how. Left alone, it 
 
 Sit with your child for this. The [tutor rules we use](/blog/how-to-let-your-homeschooler-use-chatgpt/) are free to copy.
 
-If you would like the whole thing laid out, our course is [Read to Understand](https://www.etsy.com/listing/4584491357/homeschool-reading-comprehension): twelve weeks for about ages 8 to 12, one hour a week, with your own books. It is for a child who reads the words well and loses the meaning. For one who is still sounding words out, start with [our reading level page](/learn/homeschool-reading-level-check.html).
+If you would like the whole thing laid out, our course is [Read to Understand](https://homeschoolaitutor.etsy.com/listing/4584491357/homeschool-reading-comprehension): twelve weeks for about ages 8 to 12, one hour a week, with your own books. It is for a child who reads the words well and loses the meaning. For one who is still sounding words out, start with [our reading level page](/learn/homeschool-reading-level-check.html).
 
 ## When to look for more help
 
