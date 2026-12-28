@@ -24,7 +24,7 @@ SEWING_LISTING = "https://homeschoolaitutor.etsy.com/listing/4588033952"
 SHOP = "https://homeschoolaitutor.etsy.com"
 
 
-# hq#2831: one post for each of eight listings that no article led to.
+# hq#2831: one post for each of eight listings that no article led to: (free check, listing).
 LISTING_POSTS = {
     "teach-a-foreign-language-you-dont-speak": ("language-immersion", "4587720924"),
     "help-your-teen-study-for-the-permit-test": ("driving-theory", "4587927494"),
@@ -34,6 +34,21 @@ LISTING_POSTS = {
     "photography-lessons-for-kids-with-a-phone": ("photography-for-kids", "4587779543"),
     "teach-your-child-to-use-tools": ("handy-kid", "4587770520"),
     "winter-nature-study-for-kids": ("outdoors-for-kids", "4587771069"),
+    # hq#2867: eight more. The timeline kit has no check of its own, so it uses the history one.
+    "how-to-teach-word-problems": ("isee-ssat", "4587947086"),
+    "how-to-teach-literary-analysis": ("ap-english-literature", "4587969070"),
+    "how-to-teach-sentence-structure": ("how-sentences-work", "4588102021"),
+    "how-to-teach-paraphrasing": ("clep-college-composition", "4587924484"),
+    "free-body-diagrams-for-homeschool-physics": ("ap-physics-1", "4587976204"),
+    "answer-your-childs-science-questions": ("everyday-physics", "4588103328"),
+    "how-to-make-a-history-timeline": ("history-inquiry", "4616714770"),
+    "make-a-short-film-with-kids": ("filmmaking-for-kids", "4587759521"),
+}
+
+# Listings whose own page is not packs/<check name>-12wk.html.
+LISTING_PAGES = {
+    "4587947086": "packs/isee-ssat-prep-12wk.html",
+    "4616714770": "printables/history-timeline-and-century-book.html",
 }
 
 
@@ -119,7 +134,7 @@ class BlogBuildTest(unittest.TestCase):
             sitemap.count("<loc>https://homeschoolaitutor.com/blog/how-to-let-your-homeschooler-use-chatgpt/</loc>"),
             1,
         )
-        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 22)
+        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 30)
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="blog/index.html">Blog</a>', home)
         nested = (ROOT / "packs" / "psat-prep-12wk.html").read_text(encoding="utf-8")
@@ -158,12 +173,12 @@ class BlogBuildTest(unittest.TestCase):
         build_blog.build()
         self.assertEqual(POST.read_text(encoding="utf-8"), before)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sitemap.count("/blog/"), 22)
+        self.assertEqual(sitemap.count("/blog/"), 30)
 
     def test_january_posts_link_real_pages_and_recorded_listings(self):
         # hq#2573. Every internal link opens a page that exists, and each post offers a next step.
         listings = set()
-        for page in [*ROOT.glob("packs/*.html"), *ROOT.glob("subjects/*.html"), ROOT / "index.html"]:
+        for page in [*ROOT.glob("packs/*.html"), *ROOT.glob("subjects/*.html"), *ROOT.glob("printables/*.html"), ROOT / "index.html"]:
             listings |= set(re.findall(r"etsy\.com/listing/(\d+)", page.read_text(encoding="utf-8")))
         for slug in (
             "homeschool-second-semester-reset",
@@ -194,8 +209,9 @@ class BlogBuildTest(unittest.TestCase):
             link = f"https://homeschoolaitutor.etsy.com/listing/{listing}"
             self.assertEqual(re.findall(r"https?://[a-z.]*etsy\.com[^)\"]*", src), [link], slug)
             self.assertEqual(src.count(f"/diagnostics/{pack}-placement-diagnostic.html"), 1, slug)
-            # The listing is the one that course's own page sells, and it comes late.
-            self.assertIn(listing, (ROOT / "packs" / f"{pack}-12wk.html").read_text(encoding="utf-8"))
+            # The listing is the one that product's own page sells, and it comes late.
+            page = LISTING_PAGES.get(listing, f"packs/{pack}-12wk.html")
+            self.assertIn(listing, (ROOT / page).read_text(encoding="utf-8"))
             self.assertGreater(src.index(link) / len(src), 0.75, slug)
 
     def test_listing_coverage_finds_the_posts(self):
@@ -211,8 +227,8 @@ class BlogBuildTest(unittest.TestCase):
             pins = list(csv.DictReader(handle))
         for slug in LISTING_POSTS:
             self.assertEqual(sum(f"/blog/{slug}/" in pin["link"] for pin in pins), 2, slug)
-        self.assertEqual(len(pins), 16)
-        self.assertEqual(len({pin["title"] for pin in pins}), 16)
+        self.assertEqual(len(pins), 32)
+        self.assertEqual(len({pin["title"] for pin in pins}), 32)
         for pin in pins:
             self.assertLessEqual(len(pin["title"]), 100, pin["pin_id"])
             self.assertLessEqual(len(pin["description"]), 500, pin["pin_id"])

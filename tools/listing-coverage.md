@@ -5,16 +5,14 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 
 | Kind | Listings | With no article |
 | --- | --- | --- |
-| course | 138 | 69 |
+| course | 138 | 62 |
 | bundle | 3 | 0 |
-| printable kit | 40 | 18 |
-| all | 181 | 87 |
+| printable kit | 40 | 17 |
+| all | 181 | 79 |
 
-## No article: course (69)
+## No article: course (62)
 
 - Ace the ACCUPLACER, listing 4587912670, `packs/accuplacer-12wk.html`
-- Ace AP English Literature, listing 4587969070, `packs/ap-english-literature-12wk.html`
-- Ace AP Physics 1, listing 4587976204, `packs/ap-physics-1-12wk.html`
 - Ace AP Spanish Language, listing 4587981378, `packs/ap-spanish-language-12wk.html`
 - Ace AP U.S. Government, listing 4587983027, `packs/ap-us-government-12wk.html`
 - Ace the ASVAB, listing 4587918446, `packs/asvab-prep-12wk.html`
@@ -26,13 +24,10 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 - The Chemistry of Cooking, listing 4588094955, `packs/chemistry-of-cooking-12wk.html`
 - Learn Chess Properly, listing 4588101344, `packs/chess-fundamentals-12wk.html`
 - Pass the U.S. Citizenship Test, listing 4587921576, `packs/citizenship-test-12wk.html`
-- Pass CLEP College Composition, listing 4587924484, `packs/clep-college-composition-12wk.html`
 - Cook Without a Recipe, listing 4588011338, `packs/cooking-fundamentals-12wk.html`
 - Make It Better, listing 4587733111, `packs/design-thinking-12wk.html`
 - Sell Without Being Sleazy, listing 4588084370, `packs/ethical-selling-12wk.html`
-- The Physics of Everyday Things, listing 4588103328, `packs/everyday-physics-12wk.html`
 - Ferment It Yourself, listing 4588008517, `packs/fermentation-12wk.html`
-- Make Movies, listing 4587759521, `packs/filmmaking-for-kids-12wk.html`
 - Handle an Emergency, listing 4588060810, `packs/first-aid-basics-12wk.html`
 - Fix Anything, listing 4588017892, `packs/fix-anything-12wk.html`
 - Grow Something, listing 4588014809, `packs/gardening-12wk.html`
@@ -43,14 +38,12 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 - Declutter and Organize, listing 4588022154, `packs/home-organizing-12wk.html`
 - Fix It Yourself, listing 4588019169, `packs/home-repair-12wk.html`
 - How Cities Work, listing 4588100363, `packs/how-cities-work-12wk.html`
-- How Sentences Actually Work, listing 4588102021, `packs/how-sentences-work-12wk.html`
 - How the Internet Actually Works, listing 4588108392, `packs/how-the-internet-works-12wk.html`
 - How Your Body Actually Works, listing 4588063174, `packs/how-your-body-works-12wk.html`
 - How Your Senses Work, listing 4588064786, `packs/how-your-senses-work-12wk.html`
 - IB Skills: Theory of Knowledge & the Extended Essay, listing 4587713603, `packs/ib-tok-extended-essay-12wk.html`
 - Ace the IELTS, listing 4587931125, `packs/ielts-prep-12wk.html`
 - Think Fast, Be Funny, listing 4588083879, `packs/improv-and-humor-12wk.html`
-- Ace the ISEE and SSAT, listing 4587947086, `packs/isee-ssat-prep-12wk.html`
 - A Sharp Kitchen, listing 4588026586, `packs/knife-sharpening-12wk.html`
 - Your Language Partner, listing 4588105219, `packs/language-partner-12wk.html`
 - Find Your Voice, listing 4588037993, `packs/learn-to-sing-12wk.html`
@@ -86,7 +79,7 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 
 None.
 
-## No article: printable kit (18)
+## No article: printable kit (17)
 
 - 2027 Goals and Habit Planner, listing 4616700386, `printables/2027-goals-and-habit-planner.html`
 - 2027 Homeschool Calendar, listing 4616709326, `printables/2027-homeschool-calendar.html`
@@ -95,7 +88,6 @@ None.
 - Composer and Listening Study, listing 4616728180, `printables/composer-and-listening-study.html`
 - Field Trip and Outing Log, listing 4616706220, `printables/field-trip-and-outing-log.html`
 - Garden and Spring Nature Planner, listing 4616723762, `printables/garden-and-spring-nature-planner.html`
-- History Timeline and Century Book, listing 4616714770, `printables/history-timeline-and-century-book.html`
 - Holiday Family Activity Pack, listing 4616698577, `printables/holiday-family-activity-pack.html`
 - Homeschool Meal Planner, listing 4616703735, `printables/homeschool-meal-planner.html`
 - Homeschool Portfolio Binder, listing 4616708768, `printables/homeschool-portfolio-binder.html`
@@ -118,8 +110,10 @@ None.
 | Ace AP Calculus AB (4587954983) | `packs/ap-calculus-ab-12wk.html` | learn/ap-exam-prep-with-ai.html, blog/ap-exam-study-plan-january-to-may |
 | Ace AP Chemistry (4587963068) | `packs/ap-chemistry-12wk.html` | learn/homeschool-high-school-chemistry.html, blog/ap-exam-study-plan-january-to-may |
 | Ace AP English Language (4587965402) | `packs/ap-english-language-12wk.html` | blog/ap-exam-study-plan-january-to-may |
+| Ace AP English Literature (4587969070) | `packs/ap-english-literature-12wk.html` | blog/how-to-teach-literary-analysis |
 | Ace AP Environmental Science (4587971430) | `packs/ap-environmental-science-12wk.html` | learn/homeschool-earth-science-curriculum.html, learn/self-study-ap-classes-at-home.html |
 | Ace AP Human Geography (4587968213) | `packs/ap-human-geography-12wk.html` | learn/homeschool-geography-curriculum.html, learn/self-study-ap-classes-at-home.html |
+| Ace AP Physics 1 (4587976204) | `packs/ap-physics-1-12wk.html` | blog/free-body-diagrams-for-homeschool-physics |
 | Ace AP Psychology (4587978948) | `packs/ap-psychology-12wk.html` | learn/ap-exam-prep-with-ai.html, learn/self-study-ap-classes-at-home.html, blog/ap-exam-study-plan-january-to-may |
 | Ace AP Statistics (4587985816) | `packs/ap-statistics-12wk.html` | blog/ap-exam-study-plan-january-to-may |
 | Ace AP U.S. History (4587992330) | `packs/ap-us-history-12wk.html` | learn/ap-exam-prep-with-ai.html, learn/homeschool-history-curriculum-high-school.html, learn/how-we-test.html, learn/self-study-ap-classes-at-home.html, blog/ap-exam-study-plan-january-to-may |
@@ -132,6 +126,7 @@ None.
 | Intro to Chemistry (4585402692) | `packs/chemistry-for-kids-12wk.html` | learn/homeschool-high-school-chemistry.html, learn/homeschool-science-curriculum-middle-school.html, learn/homeschool-science-with-ai.html |
 | Learn Chess (4587757084) | `packs/chess-for-kids-12wk.html` | learn/gifts-that-teach-a-skill.html |
 | How Government Works (4587706713) | `packs/civics-for-kids-12wk.html` | learn/homeschool-civics-curriculum.html |
+| Pass CLEP College Composition (4587924484) | `packs/clep-college-composition-12wk.html` | blog/how-to-teach-paraphrasing |
 | Coding as Literacy (4584484645) | `packs/coding-literacy-12wk.html` | learn/ai-at-work-basics-for-teens.html, learn/best-free-ai-for-homeschool.html, learn/gifts-that-teach-a-skill.html, learn/homeschool-coding-with-ai.html, learn/how-we-test.html, learn/is-ai-safe-for-kids-homeschool-setup.html, learn/use-chatgpt-as-a-homeschool-tutor.html, blog/how-to-let-your-homeschooler-use-chatgpt |
 | Dial In Your Coffee (4588003257) | `packs/coffee-craft-12wk.html` | blog/why-your-coffee-tastes-sour-or-bitter |
 | Master the Computer (4587727313) | `packs/computer-skills-for-kids-12wk.html` | learn/homeschool-coding-with-ai.html, learn/is-ai-safe-for-kids-homeschool-setup.html, learn/screen-time-rules-for-ai-tutoring.html |
@@ -141,6 +136,8 @@ None.
 | Pass Your Driver's Permit Test (4587927494) | `packs/driving-theory-12wk.html` | blog/help-your-teen-study-for-the-permit-test |
 | Earth and Space Science (4587708255) | `packs/earth-and-space-12wk.html` | learn/homeschool-earth-science-curriculum.html, learn/one-hour-a-week-homeschool-with-ai.html |
 | Handle Big Feelings (4587735059) | `packs/emotions-for-kids-12wk.html` | learn/teaching-manners-with-an-ai-role-play.html |
+| The Physics of Everyday Things (4588103328) | `packs/everyday-physics-12wk.html` | blog/answer-your-childs-science-questions |
+| Make Movies (4587759521) | `packs/filmmaking-for-kids-12wk.html` | blog/make-a-short-film-with-kids |
 | Grow a Garden (4587768090) | `packs/gardening-for-kids-12wk.html` | blog/gardening-with-kids-in-winter |
 | Mapping the World (4587709963) | `packs/geography-for-kids-12wk.html` | learn/homeschool-geography-curriculum.html |
 | Geometry You Can See (4585379474) | `packs/geometry-foundations-12wk.html` | learn/free-homeschool-math-placement-test.html, learn/homeschool-algebra-curriculum.html, learn/homeschool-math-with-ai-for-math-anxious-parents.html |
@@ -149,6 +146,8 @@ None.
 | The Handy Kid (4587770520) | `packs/handy-kid-12wk.html` | blog/teach-your-child-to-use-tools |
 | History Is an Argument (4585412690) | `packs/history-inquiry-12wk.html` | learn/homeschool-critical-thinking-curriculum.html, learn/homeschool-history-curriculum-high-school.html, learn/socratic-method-with-ai.html |
 | How to Do Honors-Level Work (4587711665) | `packs/honors-research-methods-12wk.html` | learn/ai-at-work-basics-for-teens.html |
+| How Sentences Actually Work (4588102021) | `packs/how-sentences-work-12wk.html` | blog/how-to-teach-sentence-structure |
+| Ace the ISEE and SSAT (4587947086) | `packs/isee-ssat-prep-12wk.html` | blog/how-to-teach-word-problems |
 | Learn to Knit and Crochet (4588023873) | `packs/knitting-and-crochet-12wk.html` | learn/gifts-that-teach-a-skill.html |
 | Speak First (4587720924) | `packs/language-immersion-12wk.html` | blog/teach-a-foreign-language-you-dont-speak |
 | Big Kid Skills (4587736807) | `packs/life-skills-for-kids-12wk.html` | learn/one-hour-a-week-homeschool-with-ai.html, learn/screen-time-rules-for-ai-tutoring.html |
@@ -188,6 +187,7 @@ None.
 | Daily Rhythm and Morning Basket (4616696277) | `printables/daily-rhythm-and-morning-basket.html` | learn/is-ai-safe-for-kids-homeschool-setup.html, learn/one-hour-a-week-homeschool-with-ai.html |
 | Handwriting Practice Pages Kit (4616715507) | `printables/handwriting-practice-pages.html` | learn/teach-your-child-to-read-with-ai.html |
 | High School Credits and Transcript (4616712994) | `printables/high-school-credits-and-transcript.html` | learn/ap-exam-prep-with-ai.html, learn/homeschool-history-curriculum-high-school.html, learn/homeschool-record-keeping-template.html, learn/sat-prep-with-a-free-ai-tutor.html |
+| History Timeline and Century Book (4616714770) | `printables/history-timeline-and-century-book.html` | blog/how-to-make-a-history-timeline |
 | Homeschool Record Keeping Kit (4616699806) | `printables/homeschool-record-keeping-kit.html` | learn/find-your-childs-starting-level.html, learn/free-homeschool-math-placement-test.html, learn/homeschool-record-keeping-template.html, learn/use-chatgpt-as-a-homeschool-tutor.html, blog/start-homeschooling-mid-year |
 | Homeschool Weekly Planner 2026-27 (4616690291) | `printables/homeschool-weekly-planner.html` | learn/best-free-ai-for-homeschool.html, learn/homeschool-record-keeping-template.html, learn/one-hour-a-week-homeschool-with-ai.html, learn/use-chatgpt-as-a-homeschool-tutor.html |
 | Human Body Unit Study (4616722476) | `printables/human-body-unit-study.html` | learn/homeschool-science-with-ai.html |
