@@ -106,4 +106,4 @@ In March, check first that a school can still add you: orders close on March 12.
 <a class="cta" href="/subjects/ap-exams.html">See the AP guides and free checks</a>
 </div>
 
-*AP is a trademark registered by the College Board, which is not affiliated with this site and does not endorse it. The exam dates and order deadlines above come from College Board's published pages, checked by web search on December 28, 2026.*
+*AP is a trademark registered by the College Board, which is not affiliated with this site and does not endorse it. The exam dates and order deadlines above were read on College Board's published pages on December 28, 2026.*

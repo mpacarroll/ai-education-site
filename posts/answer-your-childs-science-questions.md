@@ -64,7 +64,9 @@ Nobody asks this one. Ask it yourself.
 
 ## "Why does the guitar string sound higher when you tighten it?"
 
-**Try.** Stretch a rubber band between two fingers, away from everybody's face, and pluck it. Stretch it a little tighter. Pluck again. Guess first: higher, or lower?
+**Try.** Stretch a rubber band around an open box or a loaf pan, and pluck the part across the top. Now hold the band against one side of the box and pull it down there, so the part across the top gets tighter but no longer. Pluck again. Guess first: higher, or lower? Keep faces well back, in case it snaps.
+
+The box matters. If you stretch a band between two fingers it gets tighter and longer at once. Tighter raises the note and longer lowers it, so you may hear hardly any change.
 
 **Why.** The band shakes back and forth and pushes the air, and the push travels to your ear. When the band is tighter, it snaps back faster, so there are more shakes in every second. More shakes in a second is what we hear as a higher note.
 

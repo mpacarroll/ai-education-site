@@ -79,7 +79,7 @@ About twenty-five minutes a day. If your teen has more than a few topics under M
 | Monday | The five answers from your state's site. Sort the topics into three columns |
 | Tuesday | Signs by shape. Then a drive, calling them out |
 | Wednesday | The top two topics under Missing. Read, close the handbook, explain |
-| Thursday | Who goes first: draw six junctions and move two toy cars through them |
+| Thursday | Who goes first: draw six intersections and move two toy cars through them |
 | Friday | The numbers: speeds, distances, limits. Cards, five at a time |
 | Saturday | Your state's official practice test, timed, no help. Mark each miss K, M or R |
 | Sunday | Only the misses. Then make up three new questions and try them on a parent |

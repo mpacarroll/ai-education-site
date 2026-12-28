@@ -10,7 +10,7 @@ Put a book on the table and ask your teen how many forces are acting on it.
 
 "None, it's not moving" is a common answer. So is "One, gravity." The answer is two, and a student who can say why has understood something that trips up a lot of people in a first physics course.
 
-The tool for this is the free-body diagram. It is a dot with some arrows. It looks too simple to bother with, so students skip it, go straight to the formula, and lose the marks there. If you can help with one thing in physics, help with this one. You do not need to remember the formulas.
+The tool for this is the free-body diagram. It is a dot with some arrows. It looks too simple to bother with, so students skip it, go straight to the formula, and lose points there. If you can help with one thing in physics, help with this one. You do not need to remember the formulas.
 
 ## The rules of the drawing
 

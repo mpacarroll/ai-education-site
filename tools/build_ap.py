@@ -51,13 +51,13 @@ def table(exams: list[dict]) -> str:
 def main(picture, size: tuple[int, int]) -> str:
     one = [p for p in ap.EXAMS if p["exam"].day < 8]
     two = [p for p in ap.EXAMS if p["exam"].day > 8]
-    cover = picture(f"{PREVIEW}-1.webp", "Page 1 of the AP Biology countdown: twelve dated weeks with boxes to tick, two timed practice dates and a full rehearsal", size)
+    cover = picture(f"{PREVIEW}-1.webp", "Page 1 of the AP Biology countdown: twelve dated weeks with boxes to check, two timed practice dates and a full rehearsal", size)
     second = picture(f"{PREVIEW}-2.webp", "Page 2 of the AP Biology countdown: exam sections and times, a record for timed sittings, free official sources and a checklist", size, True)
     return f"""<div class="wrap"><div class="product">
 <div>{cover}</div>
 <div><p class="crumbs"><a href="../../printables/index.html">Printables</a> / <a href="../">Free</a></p>
 <h1>AP exam dates for May 2027, with a free 12-week countdown for each</h1>
-<p>{META["lede"]} Print it, tick the boxes, and always know which week you are in.</p>
+<p>{META["lede"]} Print it, check off the boxes, and always know which week you are in.</p>
 <p><a class="cta" href="#exams">Pick your exam</a></p>
 <p class="crumbs">Free. 14 PDFs, 2 pages each, US Letter. No email or account needed.</p></div>
 </div>
@@ -69,7 +69,7 @@ def main(picture, size: tuple[int, int]) -> str:
 <p>Session 1 starts at 8 a.m. local time and Session 2 at 12 p.m. at most schools, including all of the lower 48 states, Hawaii and Washington, D.C. Some places differ, and Alaska starts an hour earlier. Your AP coordinator has the time for your school.</p>
 <p>These are the 14 exams we have a guide for. College Board's <a href="{ap.DATES_URL}">2027 AP Exam Dates page</a> lists every exam, and the late-testing dates of May 17 to 21.</p>
 <h2>What is on each sheet</h2>
-<ul><li><strong>Page 1: twelve dated weeks.</strong> Each week has one job and four boxes to tick, one for each study session. Two timed practice dates and one full rehearsal are marked, all on Saturdays.</li>
+<ul><li><strong>Page 1: twelve dated weeks.</strong> Each week has one job and four boxes to check, one for each study session. Two timed practice dates and one full rehearsal are marked, all on Saturdays.</li>
 <li><strong>Page 2: a practice record.</strong> The exam's sections and times, a place to log each timed sitting, where to find free official questions, and a short list for exam week.</li></ul>
 <div class="bgrid"><div>{second}<p class="crumbs">Page 2, shown for AP Biology</p></div></div>
 <h2>How the dates are counted</h2>
@@ -83,7 +83,7 @@ def main(picture, size: tuple[int, int]) -> str:
 <h2>Printing</h2>
 <p>Print on US Letter paper at 100 percent, or "Actual size". Put page 1 on the wall and keep page 2 in a folder.</p>
 <h2>Where the dates come from</h2>
-<p>We read the exam dates, sessions and section times on College Board's pages by web search on December 28, 2026: the dates page linked above, and each exam's own page. Dates can change. Check with your AP coordinator before you plan around one.</p>
+<p>We read the exam dates, sessions and section times on College Board's pages on December 28, 2026: the dates page linked above, and each exam's own page. Dates can change. Check with your AP coordinator before you plan around one.</p>
 <p><em>{ap.DISCLAIMER.format("These sheets are")} They promise no score. They were made with AI help.</em></p>
 </div></div>"""
 

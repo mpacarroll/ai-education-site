@@ -33,7 +33,7 @@
     function add(field, message) { errors.push({ field: field, message: message }); }
     if (!input.children.length) add('children', 'Add at least one child.');
     if (input.children.length > LIMITS.children) add('children', 'This planner takes up to five children.');
-    if (!input.days.length) add('days', 'Tick at least one teaching day.');
+    if (!input.days.length) add('days', 'Check at least one teaching day.');
     input.days.forEach(function (d) {
       var name = DAY_NAMES[d.day];
       if (!onStep(d.start) || !onStep(d.end)) add('day-' + d.day, name + ' needs a start and a finish time, in steps of 5 minutes.');
@@ -48,7 +48,7 @@
     input.subjects.forEach(function (s, i) {
       var name = (s.name || '').trim(), label = name || 'Subject ' + (i + 1);
       if (!name) add('name-' + s.id, label + ' needs a name.');
-      if (!s.who.length) add('who-' + s.id, label + ': tick who takes it.');
+      if (!s.who.length) add('who-' + s.id, label + ': check who takes it.');
       if (!whole(s.times) || s.times < 1 || s.times > LIMITS.times) add('times-' + s.id, label + ': times a week can be 1 to 14.');
       if (!onStep(s.minutes) || s.minutes < LIMITS.minutesMin || s.minutes > LIMITS.minutesMax) add('minutes-' + s.id, label + ': use 5 to 240 minutes, in steps of 5.');
     });

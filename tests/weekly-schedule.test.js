@@ -210,7 +210,7 @@ test('bad input is refused in plain words', () => {
   assert.match(messages({ days: [{ day: 0, start: 600, end: 540 }] }), /Monday has to finish after it starts/);
   assert.match(messages({ days: [{ day: 0, start: NaN, end: 540 }] }), /Monday needs a start/);
   assert.match(messages({ rest: { start: 720, minutes: 7 } }), /Break length/);
-  assert.match(messages({ subjects: [{ id: 'm', name: ' ', who: [], how: 'each', times: 0, minutes: 33 }] }), /needs a name.*tick who.*1 to 14.*5 to 240/);
+  assert.match(messages({ subjects: [{ id: 'm', name: ' ', who: [], how: 'each', times: 0, minutes: 33 }] }), /needs a name.*check who.*1 to 14.*5 to 240/);
 });
 
 test('nothing on the page sends or stores what a parent types', () => {

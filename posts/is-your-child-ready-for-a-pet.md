@@ -100,7 +100,7 @@ These stay with you: nail trims, ears, teeth, baths for a nervous animal, medici
 | Wednesday | Day 1 of the trial. Practice the slow greeting too |
 | Thursday | Read a real pet food label together. How much, for what weight? |
 | Friday | Watch a video of a dog or cat with the sound off. What are the tail and ears doing? |
-| Saturday | Last day of reminders. Visit a friend's calm pet if you can, and stay with them |
+| Saturday | Day 4, and the first day with no reminders. Visit a friend's calm pet if you can, and stay with them |
 | Sunday | Add up what a year would cost: food, vet, bedding, somebody to feed it when you travel |
 
 ## If the answer is not yet
