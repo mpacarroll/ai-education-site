@@ -71,7 +71,9 @@ function check(p, options) {
     runs.push(new Set(cells));
   }
   const flat = lines.map((l) => ({ cells: l.cells, text: l.text.replaceAll('\u00d1', 'N') }));
+  const all = flat.map((l) => l.text).join('|');
   for (const bad of RUDE) {
+    if (!all.includes(bad) && !all.includes(flip(bad))) continue; // saves time only
     for (const hit of findAll(flat, bad)) {
       assert.ok(runs.some((run) => hit.every((x) => run.has(x))), 'a blocked word is in the grid. ' + label);
     }

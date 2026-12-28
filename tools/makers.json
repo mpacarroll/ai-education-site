@@ -20,6 +20,16 @@
     "alt": "A ruled sheet with the first lines of a Robert Louis Stevenson poem in gray print letters to trace, and an empty line under each to copy it."
   },
   {
+    "slug": "word-search",
+    "today": "Give the spelling list another use",
+    "name": "Word search maker",
+    "makes": "word searches",
+    "get": "A printed word search made from up to 20 of your own words, with the answers on a second page. If a word cannot go in, the page names it and says why.",
+    "suits": "A child who can read the words on the list. Easy puzzles go across and down. Hard ones add diagonal and backward words.",
+    "time": "About 2 minutes to type or paste a list. An example puzzle is ready when the page opens.",
+    "alt": "The top of a printed page titled Word Search, with a name line, a date line and a grid of capital letters."
+  },
+  {
     "slug": "reading-bingo",
     "today": "Give a reader something new to try",
     "name": "Reading bingo card maker",
