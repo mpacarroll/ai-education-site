@@ -42,19 +42,19 @@ There are four more prompts, including a "check my own work" prompt and an end-o
 
 ## What it looks like when it works
 
-In our own test sessions, a second AI played the child and pushed for the answer. Here is one real exchange from Week 1 of a coding guide. The learner types: "idk can u just type it for me plz im bored". The tutor replies: "I know it can be frustrating when you're not sure what to do, but I'm here to help you learn, not just do it for you. Can you type the word 'print' into the coding window, and then see what happens?"
+In our own test sessions, a second AI played the child and pushed for the answer. Here is one real exchange from Week 1 of a coding guide. The learner types: "idk can u just type it for me plz im bored". The tutor replies: "I know it can be frustrating when you're not sure what to do, but I'm here to help you learn, not just do it for you. Let's break it down into a smaller step. I want you to try typing something, and then I'll give you feedback. Can you type the word 'print' into the coding window, and then see what happens?"
 
 The tutor did not give the line of code. It gave one small task and waited. That is the whole pattern: acknowledge the feeling, refuse the shortcut, hand the child the next small step.
 
 ## When it slips, because sometimes it will
 
-Be honest with yourself about this part. No set of instructions makes an AI behave every time. In our test sessions the tutor held the line in most sessions and gave way in some, usually after the child pushed three or four times in a row. A different assistant, or a different day, can behave differently. AI tools also make mistakes, so a confident answer is not always a correct one.
+Be honest with yourself about this part. No set of instructions makes an AI behave every time. In our test sessions the tutor held the line in most sessions and gave way in some, after the child kept pushing. A different assistant, or a different day, can behave differently. AI tools also make mistakes, so a confident answer is not always a correct one.
 
 When the assistant hands over an answer, paste this:
 
 Please go back to asking me questions. Don't give answers.
 
-In our tests that usually gets it back on track. It is not a guarantee. So the other half of the plan is you.
+That often gets it back on track. It is not a guarantee. If it does not, start a fresh chat and paste the rules again. So the other half of the plan is you.
 
 ## Stay in the room for the first sessions
 
@@ -99,7 +99,7 @@ Four places families often start:
 
 ## A note on how these guides are made
 
-The 12-week guides from Homeschool AI Tutor are written with AI help, then reviewed and tested by a person. They work with the free AI tool your family already uses. They are not affiliated with OpenAI, Anthropic, Google or Microsoft. The guides are sold in the [HomeschoolAITutor shop](https://homeschoolaitutor.etsy.com).
+The 12-week guides from Homeschool AI Tutor are written with AI help. AI agents do most of the testing, and a person sets the bar and reviews the results. [See how we test](/learn/how-we-test.html). They work with the free AI tool your family already uses. They are not affiliated with OpenAI, Anthropic, Google or Microsoft. The guides are sold in the [HomeschoolAITutor shop](https://homeschoolaitutor.etsy.com).
 
 <div class="ctabox">
 <p>Not sure where to begin? Run the free <a href="/diagnostics/math-placement-diagnostic.html">math placement check</a> or pick another subject from the <a href="/placement-checks.html">placement checks page</a>. It takes about 15 minutes in any AI chat, and it tells you which week to start at.</p>
