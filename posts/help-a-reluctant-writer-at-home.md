@@ -36,7 +36,7 @@ Work on that one thing for a few weeks. Leave the others alone, even when you ca
 
 A blank page is a big thing to look at. Two sentences is not. Start there, and mean it. If they write two sentences, they are finished.
 
-After a week or two, most children go past two without being asked, because the hard part was starting. If yours stops at two every time, that is still ten sentences by Friday, which may be more than they wrote last month.
+After a week or two, many children go past two without being asked, because the hard part was starting. If yours stops at two every time, that is still ten sentences by Friday, which may be more than they wrote last month.
 
 ## Eight assignments that do not feel like assignments
 
@@ -76,7 +76,7 @@ Do it out loud and not in red pen. And keep content and spelling for different d
 
 Give them a notebook that nobody corrects and nobody reads unless invited. Ten minutes, twice a week, anything at all. Lists count. So do drawings with one line under them.
 
-It feels like a waste of a lesson. It is not. Children who only write to be marked learn to write as little as possible.
+It feels like a waste of a lesson. It is not. A child who only writes to be marked can learn to write as little as possible.
 
 ## What about AI?
 

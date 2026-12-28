@@ -34,7 +34,7 @@ This article is general information and not legal advice. The state's own page i
 
 It is tempting to begin on Monday at eight with a desk and a bell. Most families who try it are tired by Thursday.
 
-A child who has just left school has often been through something: boredom, worry, trouble with other children, or months of feeling behind. Give it a week or two. Read together. Cook. Go outside. Let them sleep.
+A child who has just left school has often been through something: boredom, worry, trouble with other children, or months of feeling behind. Give it a week or two. Read together. Cook. Go outside. Let them sleep. If your state counts days or hours, check whether this time counts and write it down.
 
 You are not wasting time. Watch what they do when nobody tells them what to do. What they pick up, take apart, or ask about will help you more in February than any catalog.
 
@@ -52,7 +52,7 @@ Tell your child what it is for: "I want to know where to start, so I do not bore
 
 We have a [free 15-minute placement check](/placement-checks.html) for every course we make, with no sign-up. You can use them whatever you teach with. There is also a longer page on [finding your child's starting level](/learn/find-your-childs-starting-level.html).
 
-Do not panic about gaps. Most children who leave school mid-year are behind in something and ahead in something else, and teaching one child goes faster than teaching a room.
+Do not panic about gaps. Many children who leave school mid-year are behind in something and ahead in something else, and teaching one child goes faster than teaching a room.
 
 ## Week 2: teach two things
 
