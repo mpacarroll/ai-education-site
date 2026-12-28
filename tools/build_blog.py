@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://homeschoolaitutor.com"
-ORG = "The 12-Week AI-Tutor Guides"
+ORG = "MC AI Studio LLC"  # who runs the site; HomeschoolAITutor is the shop name
 MONTHS = [
     "January",
     "February",
@@ -607,6 +607,10 @@ def build() -> None:
 def main() -> int:
     try:
         build()
+        # Last, so it sees every page the build wrote: home links, one address per page, llms.txt.
+        import build_search
+
+        build_search.build(load_posts())
     except ValueError as exc:
         print(exc, file=sys.stderr)
         return 1
