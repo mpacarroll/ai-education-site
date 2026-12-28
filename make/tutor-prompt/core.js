@@ -95,7 +95,7 @@
   function privateDetail(text) {
     var s = String(text || '');
     var email = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/.test(s);
-    var phone = /(^|[^\d.,])(\+?1[-. ]?)?(\(\d{3}\) ?|\d{3}[-. ]?)\d{3}[-. ]?\d{4}(?![\d,]|\.\d)/.test(s) ||
+    var phone = /(^|[^\d.,])(\+?1[-. ]?)?(\(\d{3}\) ?|\d{3}[-. ]?)\d{3}[-. ]?\d{4}(?!\d|[.,]\d)/.test(s) ||
       /(^|[^\d.,-])\d{3}-\d{4}(?![\d-])/.test(s) ||
       /\+\d{1,3}[-. ]?\d(?:[-. ]?\d){6,12}/.test(s);
     if (email && phone) return 'an email address and a phone number';
@@ -150,7 +150,10 @@
     add('- When ' + v.get + ' something right, ask how ' + v.know + ' before you move on. A right answer with no reason is not finished.');
     add('- Before you say whether an attempt is right, work the answer out privately and do not show it. If you are not sure of something, say so and ask how we could check it.');
     add("- Stay on today's topic. If we drift, bring us back to it.");
-    add('- Do not ask for a name, an age, a school or any other private detail.');
+    add('- Do not ask for a name, an age, a school or any other private detail. If one is shared anyway, do not repeat it or use it. Say to leave it out next time.');
+    add(parent
+      ? '- If the learner says they are hurt, scared or unsafe, stop the lesson and tell me to look after that first.'
+      : '- If I say I am hurt, scared or unsafe, stop the lesson and tell me to get my parent or another adult I trust right now.');
     add('');
     add("Today's session:");
     add(input.subject === 'other' ? '- Subject: the topic below' : '- Subject: ' + subject.name);

@@ -153,6 +153,7 @@ def llms_txt(posts: list[dict], root: Path = ROOT) -> str:
         ("Blog", rows(["blog/index.html"]) + [
             f"- [{post['title']}]({SITE}/blog/{post['slug']}/): {post['description']}" for post in posts]),
         ("Free printables", rows(folder("free"))),
+        ("Free makers", rows(folder("make"))),
         ("Bundles", bundles),
         ("Every 12-week guide", guides),
         ("Printables", rows(folder("printables"))),

@@ -95,8 +95,17 @@ PRINTABLES = [
     },
 ]
 
+# Free makers under make/, kept by hand. Listed here so the hub, sitemap and llms.txt find them.
+MAKERS = [
+    ("math-sheet", "Math sheet maker", "Pick the facts and print a practice sheet with its answer key."),
+    ("weekly-schedule", "Weekly schedule maker", "Add your children, days and subjects, and print a week that never puts you in two lessons at once."),
+    ("reading-bingo", "Reading bingo card maker", "Pick an age and a theme, change any square, and print one card or a set."),
+    ("copywork", "Copywork sheet maker", "Print a short passage, your own words or a spelling list to trace and copy."),
+    ("tutor-prompt", "Tutor prompt builder", "Choose a subject, a level and a topic, and copy a prompt that asks before it tells."),
+]
+
 INDEX_ANCHOR = "</p></div><div class='subjects'>"
-INDEX_LINK = "</p><p>Three are free, with no email needed: <a href='../free/january-2027-calendar/'>a January 2027 calendar</a>, <a href='../free/homeschool-weekly-planner/'>a weekly planner</a> and <a href='../free/reading-log/'>a reading log</a>."
+INDEX_LINK = "</p><p>Three are free, with no email needed: <a href='../free/january-2027-calendar/'>a January 2027 calendar</a>, <a href='../free/homeschool-weekly-planner/'>a weekly planner</a> and <a href='../free/reading-log/'>a reading log</a>. You can also <a href='../free/#make-your-own'>make your own</a> math sheets, schedules, bingo cards and copywork."
 
 
 def url(slug: str = "") -> str:
@@ -207,17 +216,22 @@ def hub() -> str:
             f'<article><a href="{slug}/" tabindex="-1" aria-hidden="true">{cover}</a>'
             f'<h2><a href="{slug}/">{p["name"]}</a></h2><p>{p["lede"]}</p></article>'
         )
+    makers = "".join(f'<li><a href="../make/{slug}/">{name}</a>. {line}</li>' for slug, name, line in MAKERS)
     return f"""<div class="wrap"><div class="sub-hero">
 <p class="crumbs"><a href="../printables/index.html">Printables</a></p>
 <h1>Free homeschool printables</h1>
 <p>Three PDFs to print at home. US Letter, no email or account needed.</p></div>
-<div class="bgrid" style="padding-block:10px 40px">{cards}</div></div>"""
+<div class="bgrid" style="padding-block:10px 40px">{cards}</div>
+<div class="prose" style="padding-bottom:40px"><h2 id="make-your-own">Make your own</h2>
+<p>Five free makers. They run in your browser, with no sign-up.</p>
+<ul>{makers}</ul></div></div>"""
 
 
 def update_sitemap() -> None:
     path = ROOT / "sitemap.xml"
-    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if f"<loc>{SITE}/free/" not in line]
-    for loc in [url(), *sorted(url(p["slug"]) for p in PRINTABLES)]:
+    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if f"<loc>{SITE}/free/" not in line and f"<loc>{SITE}/make/" not in line]
+    makers = sorted(f"{SITE}/make/{slug}/" for slug, _, _ in MAKERS)
+    for loc in [url(), *sorted(url(p["slug"]) for p in PRINTABLES), *makers]:
         after = (
             n for n, line in enumerate(lines)
             if line.strip() == "</urlset>" or ("<loc>" in line and line.split("<loc>", 1)[1].split("</loc>", 1)[0] > loc)

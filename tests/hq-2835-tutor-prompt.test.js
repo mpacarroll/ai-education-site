@@ -79,7 +79,7 @@ test('missing or unknown choices are refused', () => {
 });
 
 test('an email address or phone number is noticed, ordinary school work is not', () => {
-  for (const s of ['ask kid@example.com', 'call 555-123-4567', '(555) 123-4567', '555 123 4567', '5551234567', '+1 555 123 4567', '+44 20 7946 0958', '555-1234'])
+  for (const s of ['ask kid@example.com', 'call 555-123-4567', '(555) 123-4567', '555 123 4567', '5551234567', '+1 555 123 4567', '+44 20 7946 0958', '555-1234', 'Call me 555-123-4567, thanks'])
     assert.ok(T.privateDetail(s), s);
   for (const s of ['3,456,789 x 12', '1/2 + 1/3', '3.1415926535', '1914 to 1918', '1861-1865', '543 - 1234', 'July 4, 1776', '12 x 12 = 144', 'at 5 @ 3 each', '2026-12-28', '100 200 300'])
     assert.strictEqual(T.privateDetail(s), '', s);
@@ -128,4 +128,13 @@ test('the page sends and stores nothing, and limits match the code', () => {
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|innerHTML|insertAdjacentHTML/);
   assert.match(html, new RegExp(`id="tp-topic"[^>]*maxlength="${T.TOPIC_MAX}"`));
   assert.match(html, new RegExp(`id="tp-stuck"[^>]*maxlength="${T.STUCK_MAX}"`));
+});
+
+test('a private detail or a worry is handled, whoever is typing', () => {
+  for (const typist of ['child', 'parent']) {
+    const { prompt } = make({ typist });
+    assert.match(prompt, /If one is shared anyway, do not repeat it or use it/);
+    assert.match(prompt, /hurt, scared or unsafe, stop the lesson/);
+  }
+  assert.match(make({}).prompt, /get my parent or another adult I trust right now/);
 });
