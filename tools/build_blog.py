@@ -602,6 +602,10 @@ def build() -> None:
     patched = patch_chrome()
     update_sitemap(posts)
     print(f"built {len(posts)} post(s); updated nav or footer on {patched} page(s)")
+    # The free printables ride on this command so a catalog publish restores them too.
+    import build_free
+
+    build_free.build()
 
 
 def main() -> int:
