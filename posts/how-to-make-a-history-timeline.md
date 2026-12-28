@@ -80,7 +80,7 @@ A few rules keep it alive.
 
 **Write down where you got it.** Just the title of the book, very small. When two books give different dates, and they will, you have something interesting to talk about.
 
-**Leave gaps.** Your child will be adding to this in three years.
+**Leave gaps.** Your child will still be adding to this in three years.
 
 **Keep an index at the back.** Name, year, page. It takes ten seconds for each entry, and without it nobody can find anything by spring.
 
