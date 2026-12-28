@@ -62,7 +62,7 @@ Pick one thing your child asks for every day. Water is a good one. From tomorrow
 
 **Wednesday.** You ask back, *¿agua o leche?* Water or milk? Now they have to listen, and not only recite.
 
-**Thursday.** They want juice, and do not know the word. This is the moment you have been waiting for. *¿Qué es esto?* they ask the voice, holding up the carton. The word they went looking for is the one that stays.
+**Thursday.** They want juice, and do not know the word. This is the moment you have been waiting for. *¿Qué es esto?* they ask the voice, holding up the carton. That is a word they will keep asking for.
 
 **Friday.** A brother or sister starts doing it too.
 
