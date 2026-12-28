@@ -182,7 +182,7 @@
   function marks() {
     var now = document.activeElement, byRow = {};
     result.problems.forEach(function (p) {
-      var i = p.scale ? document.querySelector('[data-scale="' + p.scale + '"]') : p.course < 0 ? document.querySelector('[data-year="' + p.year + '"]') :
+      var i = p.student ? document.querySelector('[data-student="' + p.student + '"]') : p.scale ? document.querySelector('[data-scale="' + p.scale + '"]') : p.course < 0 ? document.querySelector('[data-year="' + p.year + '"]') :
         document.querySelector('[data-at="' + p.year + ' ' + p.course + ' ' + p.field + '"]');
       p.box = i;
       p.show = !!i && (asked || (i !== now && T.clean(i.value) !== ''));
@@ -201,26 +201,32 @@
     document.querySelectorAll('.tr-row .tr-err').forEach(function (e) { e.textContent = (byRow[e.id.slice(7)] || []).join(' '); });
     $('tr-scale-error').textContent = bad.filter(function (p) { return p.scale; }).map(function (p) { return p.message; }).join(' ');
   }
+  function goTo(p) {
+    var li = el('li'), b = el('button', 'tr-link', p.message);
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      if (p.scale && !/^extra/.test(p.scale)) $('tr-scale').open = true;
+      if (p.box) p.box.focus(); else focus(p.year, p.course, p.field);
+    });
+    li.append(b);
+    return li;
+  }
   function problems() {
     var home = $('tr-problems'), list = home.querySelector('ul');
     home.hidden = !result.problems.length;
     $('tr-problems-title').textContent = !result.ok ? 'Fix the grading scale to see the averages.' :
       result.left ? plural(result.left, 'course is', 'courses are') + ' not counted yet.' : 'One more thing before you print.';
     list.textContent = '';
-    result.problems.forEach(function (p) {
-      var li = el('li'), b = el('button', 'tr-link', p.message);
-      b.type = 'button';
-      b.addEventListener('click', function () {
-        if (p.scale && !/^extra/.test(p.scale)) $('tr-scale').open = true;
-        if (p.box) p.box.focus();
-      });
-      li.append(b); list.append(li);
-    });
+    result.problems.forEach(function (p) { list.append(goTo(p)); });
+    var check = $('tr-check').querySelector('ul');
+    $('tr-check').hidden = !result.notes.length;
+    check.textContent = '';
+    result.notes.forEach(function (n) { check.append(goTo(n)); });
   }
 
   function sentence(sum, t) {
     var d = T.longhand(sum, t.counted), answer = T.average(sum, t.counted);
-    return T.show(sum, 5) + ' grade points \u00f7 ' + credits(t.counted) + ' credits = ' + d.text + (d.exact ? (d.text === answer ? '' : ', rounded to ' + answer) : '..., rounded to ' + answer);
+    return T.show(sum, 5) + ' grade points \u00f7 ' + credits(t.counted) + (t.counted === 1000 ? ' credit = ' : ' credits = ') + d.text + (d.exact ? (d.text === answer ? '' : ', rounded to ' + answer) : '..., rounded to ' + answer);
   }
   function cells(r, tag, list) {
     list.forEach(function (x, i) { var c = el(tag, i > 1 ? 'n' : '', x); if (tag === 'th') c.scope = 'col'; r.append(c); });
@@ -264,7 +270,10 @@
       p.append(el('b', '', x[0] + ': '), v);
       who.append(p);
     });
-    if (result.problems.length) f.append(el('p', 'key', 'Draft. ' + (result.left ? plural(result.left, 'course', 'courses') + ' left out because something is missing.' : 'A year needs a name.')));
+    if (result.problems.length) {
+      f.append(el('p', 'draft', ['Draft.'].concat(result.left ? plural(result.left, 'course', 'courses') + ' left out because something is missing.' : [],
+        result.problems.filter(function (p) { return p.student || p.course < 0; }).map(function (p) { return p.message; })).join(' ')));
+    }
     f.append(who);
     return f;
   }
@@ -291,7 +300,7 @@
   }
   function used(test) { return result.courses.some(test); }
   function end() {
-    var e = el('div', 'end'), sums = el('div', 'sums'), t = result.totals, a = el('div'), b = el('div'), dl = el('dl'), ds = el('dl', result.subjects.length > 4 && !result.subjects.some(function (s) { return s.progress; }) ? 'two' : '');
+    var e = el('div', 'end'), sums = el('div', 'sums'), t = result.totals, a = el('div'), b = el('div'), dl = el('dl'), many = result.subjects.length > 16, ds = el('dl', many ? 'three' : result.subjects.length > 4 && !result.subjects.some(function (s) { return s.progress; }) ? 'two' : '');
     function line(d, name, value, math) { var x = el('div'); x.append(el('dt', '', name), el('dd', '', value)); if (math) x.append(el('dd', 'math', math)); d.append(x); }
     a.append(el('h4', '', 'Summary'));
     line(dl, 'Credits earned', credits(t.earned));
@@ -304,6 +313,8 @@
     b.append(el('h4', '', 'Credits by subject'));
     result.subjects.forEach(function (s) { line(ds, s.name, credits(s.earned) + (s.progress ? ' (+' + credits(s.progress) + ' in progress)' : '')); });
     b.append(ds);
+    /* A long list of subjects gets the full width under the summary. */
+    if (many) sums.className = 'sums many';
     sums.append(a, b);
 
     var scale = result.scale, st = el('table', 'scale'), sh = el('thead'), sb = el('tbody'), r1 = el('tr'), r2 = el('tr'), r3 = el('tr'), list = T.names(scale);
@@ -379,6 +390,9 @@
     var e = end();
     inner.append(e);
     if (tall(inner)) { e.remove(); next(again); inner.append(e); }
+    /* Dozens of subjects can still be too long for a page, and a page that runs over makes
+       every page number wrong. Use smaller type for this one. */
+    for (var s = size - 0.5; tall(inner) && s >= 5; s -= 0.5) inner.parentNode.style.fontSize = s + 'pt';
     var all = $('tr-sheets').querySelectorAll('.no');
     all.forEach(function (n, i) { n.textContent = 'Page ' + (i + 1) + ' of ' + all.length; });
   }
@@ -430,6 +444,10 @@
     }, function () { no('Your browser could not read that file. Try choosing it again.'); });
   }
 
+  /* A box stops taking letters at its limit without a word, so a long paste would be cut quietly. */
+  $('tr-tool').addEventListener('input', function (e) {
+    if (e.target.maxLength > 0 && e.target.value.length >= e.target.maxLength) say('That box is full at ' + e.target.maxLength + ' characters. Check that the end was not cut off.');
+  });
   document.querySelectorAll('[data-save]').forEach(function (b) { b.addEventListener('click', save); });
   $('tr-open').addEventListener('click', function () { $('tr-file').click(); });
   $('tr-file').addEventListener('change', function () { var f = this.files[0]; this.value = ''; if (f) openFile(f); });

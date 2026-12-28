@@ -52,6 +52,7 @@ html{scroll-padding:76px 0 20px}
 .tr-scroll .n{text-align:right;font-variant-numeric:tabular-nums}
 .tr-scroll tfoot th,.tr-scroll tfoot td{border-top:2px solid var(--ink);font-weight:700}
 .tr-problems{border:2px solid var(--margin);border-radius:8px;background:var(--sheet);padding:14px 18px;margin:14px 0;max-width:78ch}
+.tr-check-list{border-color:var(--pencil)}
 .tr-problems p{font-weight:700;margin:0 0 6px}
 .tr-problems ul{margin:0;padding:0;list-style:none}
 .tr-problems li{margin:0;overflow-wrap:anywhere}
@@ -104,6 +105,9 @@ html{scroll-padding:76px 0 20px}
 .tr-page .scale th:first-child{width:14%;text-align:left;padding-left:.4em}
 .tr-page .scale thead th{font-weight:700}
 .tr-page .key{font-size:.88em;overflow-wrap:anywhere}
+.tr-page .draft{font-weight:700;margin:0 0 .5em;overflow-wrap:anywhere}
+.tr-page .sums.many{grid-template-columns:minmax(0,1fr);gap:.6em}
+.tr-page .sums dl.three{columns:3;column-gap:1.6em}
 .tr-page .notes{margin-top:.5em;overflow-wrap:anywhere}
 .tr-page .vow{margin-top:.9em}
 .tr-page .sign{display:grid;grid-template-columns:2fr 1fr;gap:2em;margin-top:2.4em}

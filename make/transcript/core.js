@@ -167,11 +167,39 @@
     return order;
   }
 
+  /* Things that add up but may not be what the parent meant: a course listed again, and a
+     college's credit hours typed in as high school credits. Notes never stop a printout. */
+  function notesOn(rows) {
+    var notes = [], byName = Object.create(null), order = [], most = 0;
+    rows.forEach(function (r) {
+      var key = r.made.title.toLowerCase();
+      if (!byName[key]) { byName[key] = []; order.push(key); }
+      byName[key].push(r);
+      if (r.made.kind !== 'dual' && r.made.credit > most) most = r.made.credit;
+    });
+    order.forEach(function (key) {
+      var same = byName[key].filter(function (r) { return r.made.status !== 'progress'; }), last = same[same.length - 1];
+      var size = same.reduce(function (n, r) { return n + r.made.credit; }, 0);
+      /* Two half credits in one year are two halves of one course. */
+      if (same.length < 2 || (size <= 1000 && same.every(function (r) { return r.year === last.year; }))) return;
+      var earned = same.reduce(function (n, r) { return n + r.made.earned; }, 0);
+      notes.push({ year: last.year, course: last.course, field: 'title', message: last.made.title + ' is listed ' + same.length + ' times and earns ' + show(earned, 3) + (earned === 1000 ? ' credit' : ' credits') + ' in all.' +
+        (same.some(function (r) { return r.made.counted; }) ? ' Every letter or percent grade for it is in the average.' : '') +
+        ' That is right for a class taken each year, such as choir. If it was repeated for a better grade, decide which rows count and explain it in the notes.' });
+    });
+    rows.forEach(function (r) {
+      if (r.made.kind !== 'dual' || r.made.credit < 2000 || r.made.credit <= most) return;
+      var n = show(r.made.credit, 3);
+      notes.push({ year: r.year, course: r.course, field: 'credit', message: r.made.title + ' has ' + n + ' credits, so it counts ' + n + ' times as much as a 1-credit course. If ' + n + ' is the college\'s credit hours, change it to the high school credit you are giving.' });
+    });
+    return notes;
+  }
+
   /* Everything the page and the printout show. problems lists what is left out. */
   function work(state) {
     var scale = readScale(state.scale), problems = scale.errors.map(function (e) { return { scale: e.where, message: e.message }; });
-    var all = [], groups = [], left = 0;
-    if (scale.errors.length) return { ok: false, scale: scale, problems: problems, left: 0, courses: [], groups: [], subjects: [], totals: add([]) };
+    var all = [], rows = [], groups = [], left = 0;
+    if (scale.errors.length) return { ok: false, scale: scale, problems: problems, notes: [], left: 0, courses: [], groups: [], subjects: [], totals: add([]) };
     state.years.forEach(function (y, yi) {
       var label = clean(y.label), span = clean(y.span), name = label && span ? label + ', ' + span : label || span;
       var mine = [];
@@ -181,16 +209,17 @@
         r.errors.forEach(function (e) { problems.push({ year: yi, course: ci, field: e.field, message: who + ' ' + e.message + '.' }); });
         if (r.errors.length) { left++; return; }
         r.year = name;
-        mine.push(r);
+        mine.push(r); rows.push({ year: yi, course: ci, made: r });
       });
       if (mine.length && !name) problems.push({ year: yi, course: -1, field: 'label', message: 'Year ' + (yi + 1) + ' needs a name, such as 9th grade.' });
       if (mine.length) groups.push({ name: name || 'Year ' + (yi + 1), courses: mine });
       all = all.concat(mine);
     });
+    if (all.length && !clean(state.student.name)) problems.push({ student: 'name', message: 'The student\'s name is missing.' });
     var subjects = bySubject(all);
     if (state.group === 'subject') groups = subjects;
     return {
-      ok: true, scale: scale, problems: problems, left: left, courses: all,
+      ok: true, scale: scale, problems: problems, notes: notesOn(rows), left: left, courses: all,
       groups: groups.map(function (g) { return { name: g.name, courses: g.courses, totals: add(g.courses) }; }),
       subjects: subjects.map(function (s) { var t = add(s.courses); return { name: s.name, earned: t.earned, progress: t.progress }; }),
       totals: add(all)
