@@ -100,7 +100,7 @@ Stop at 4:30. A finished film with a wobble in shot four is worth more than a pe
 
 Turn down the lights. Sit people in rows if you have enough people. Have your child stand up and introduce it in one sentence. Play it twice, because everyone will miss something the first time.
 
-Then ask a real question. Not "Was it fun?" but "Why did you go close on his face there?" You are asking a film-maker about a choice they made. They will have an answer, and it may surprise you.
+Then ask a real question. Not "Was it fun?" but "Why did you go close on his face there?" You are asking a filmmaker about a choice they made. They will have an answer, and it may surprise you.
 
 ## What went wrong, probably
 
@@ -125,6 +125,6 @@ And if one turns into six, our course [Make Movies](https://homeschoolaitutor.et
 Somebody should eat that cookie now.
 
 <div class="ctabox">
-<p>Good ideas but shaky filming, or the other way round? The free film check takes 15 to 20 minutes, run by you in any AI chat, and shows which week to start with.</p>
+<p>Good ideas but shaky filming, or the other way around? The free film check takes 15 to 20 minutes, run by you in any AI chat, and shows which week to start with.</p>
 <a class="cta" href="/diagnostics/filmmaking-for-kids-placement-diagnostic.html">Take the free film check</a>
 </div>

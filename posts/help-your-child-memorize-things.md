@@ -100,7 +100,7 @@ There is more about spacing this out in our piece on [teaching a middle schooler
 | Tuesday | Silly pictures, with five odd facts |
 | Wednesday | Choose the kitchen path. Walk it until the stops are automatic |
 | Thursday | Put the planets, or a list they really need, in the kitchen |
-| Friday | Cold test at breakfast. Mend one picture |
+| Friday | Cold test at breakfast. Fix one picture |
 | Saturday | They teach a trick to somebody else |
 | Sunday | Ten new words, using any trick. Compare with Monday |
 

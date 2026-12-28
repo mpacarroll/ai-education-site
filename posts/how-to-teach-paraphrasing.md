@@ -24,7 +24,7 @@ Lay it next to the original. "Most" became "the majority." "Arrive" became "come
 
 Teachers call it patchwriting. It usually happens because the writer had the source open in front of them while they wrote, and went along it with a finger, line by line.
 
-Adding "(Ortega)" at the end does not mend it. That tells the reader where the *idea* came from. It does not say that the *sentences* were hers as well.
+Adding "(Ortega)" at the end does not fix it. That tells the reader where the *idea* came from. It does not say that the *sentences* were hers as well.
 
 ## So what is a real paraphrase?
 

@@ -42,11 +42,11 @@ Then see if anyone can drink with two straws in their mouth, one in the glass an
 
 **Why.** You do not pull the water. The air pushes it. Air presses on everything, all the time, including the water in the glass. When you suck, you take some air out of the straw, so there is less push inside it than outside. The outside air wins, and shoves the water up. With a second straw open to the room, air keeps coming in, and there is nothing to win.
 
-## "Why do I slide when the car goes round a corner?"
+## "Why do I slide when the car goes around a corner?"
 
 **Try.** With the car parked, put a ball on a tray and carry it across the room. Now turn quickly. Where did the ball go?
 
-**Why.** It carried on in the direction it was already going. Things that are moving keep moving the same way until something makes them change. When the car turns, your body tries to go straight on, and the door or the seat belt has to push you round the corner with everybody else.
+**Why.** It carried on in the direction it was already going. Things that are moving keep moving the same way until something makes them change. When the car turns, your body tries to go straight on, and the door or the seat belt has to push you around the corner with everybody else.
 
 It feels as if something threw you sideways. Nothing did. The car turned, and you had not yet.
 
@@ -91,7 +91,7 @@ You will not, quite often. Here are some honest things to say.
 
 The list is worth having. Put a sheet of paper on the fridge and call it *Things We Don't Know Yet.* Pick one on Saturday morning. Some will stay there for months. That is as it should be. A scientist's list never gets shorter.
 
-One thing to avoid is a grand word used as a full stop. "It's inertia." "It's gravity." Those are names. If you use one, say what it does as well, or it will only teach them to stop asking.
+One thing to avoid is a grand word used to end the conversation. "It's inertia." "It's gravity." Those are names. If you use one, say what it does as well, or it will only teach them to stop asking.
 
 And if you look something up, or ask a chat assistant, check it against the real thing if you can. Do the spoon test yourself. Being wrong in front of a child, and finding out, and saying "Well, I had that backwards," may be the most scientific thing they see all week.
 
