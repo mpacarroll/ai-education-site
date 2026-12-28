@@ -117,6 +117,8 @@
       }
       box.appendChild(list);
     }
+    var joined = W.together(p.words);
+    if (joined) box.appendChild(el('p', 'ws-help', joined));
     var inner = p.words.filter(function (w) { return w.inside; });
     if (inner.length) {
       box.appendChild(el('p', 'ws-help', 'Found inside another word: ' + inner.map(function (w) { return w.text + ' in ' + w.inside; }).join(', ') + '.'));

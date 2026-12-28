@@ -353,5 +353,12 @@
     }
   }
 
-  return { SIZES: SIZES, MAX_WORDS: MAX_WORDS, MAX_NUMBER: MAX_NUMBER, fold: fold, readList: readList, build: build, reason: reason, blockedWords: blockedWords };
+  /* A line with a space in it goes in the grid as one long word. Right for ice cream, wrong
+     for three spelling words typed on one line, so the page says which lines it joined. */
+  function together(words) {
+    var joined = words.filter(function (w) { return /\s/.test(w.text); }).map(function (w) { return w.text + ' is ' + w.letters; });
+    return joined.length ? 'In the grid as one word: ' + joined.join(', ') + '. If you meant separate words, put a comma or a new line between them.' : '';
+  }
+
+  return { together: together, SIZES: SIZES, MAX_WORDS: MAX_WORDS, MAX_NUMBER: MAX_NUMBER, fold: fold, readList: readList, build: build, reason: reason, blockedWords: blockedWords };
 });

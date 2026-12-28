@@ -62,13 +62,14 @@
 <label>Phone or email, optional <input type="text" data-student="contact" autocomplete="off"></label>
 <label>Date of birth, optional <input type="text" data-student="birth" autocomplete="off" aria-describedby="tr-birth-help"></label>
 </div>
-<p class="tr-help" id="tr-birth-help">Colleges often ask for a date of birth. Whether it goes on this page is your choice. If you leave it blank, nothing is printed.</p>
+<p class="tr-help" id="tr-birth-help">A college may ask for a date of birth. Whether it goes on this page is your choice. If you leave it blank, nothing is printed.</p>
 <div class="tr-fields tr-wide"><label>Notes to print, optional <input type="text" data-student="notes" autocomplete="off"></label></div>
 <p id="tr-ssn" class="tr-err" role="alert"></p>
 </fieldset>
 
 <fieldset class="tr-step" id="tr-courses"><legend>2. Courses</legend>
 <p class="tr-help" id="tr-grade-help"><b>Grade</b> can be a letter such as B+, or a percent such as 88. Use <b>P</b> for passed, <b>NP</b> for not passed and <b>IP</b> for in progress. None of those three goes into the average.</p>
+<p class="tr-help"><b>Credit</b> is how much a course counts. Use one measure for every course, such as 1 for a full year and 0.5 for half a year. A college's credit hours are a different measure, so do not copy a 3 from a college class unless that is the high school credit you mean to give.</p>
 <p class="tr-help">Empty rows are skipped. Press Enter in the last row of a year to add another.</p>
 <div id="tr-years"></div>
 <datalist id="tr-subjects"><option value="English"><option value="Math"><option value="Science"><option value="Social studies"><option value="World language"><option value="Arts"><option value="PE and health"><option value="Computer science"><option value="Religion"><option value="Elective"></datalist>
@@ -101,6 +102,7 @@
 <details id="tr-math"><summary>Show the math</summary><div id="tr-working"></div></details>
 </div>
 <div id="tr-problems" class="tr-problems" tabindex="-1" hidden><p id="tr-problems-title"></p><ul></ul></div>
+<div id="tr-check" class="tr-problems tr-check-list" hidden><p>Worth a second look. These do not stop you from printing.</p><ul></ul></div>
 <p class="tr-line"><span id="tr-group-label">Group the courses by</span>
 <span role="radiogroup" aria-labelledby="tr-group-label"><label class="tr-check"><input type="radio" name="tr-group" value="year" autocomplete="off"> Year</label>
 <label class="tr-check"><input type="radio" name="tr-group" value="subject" autocomplete="off"> Subject</label></span></p>
@@ -127,6 +129,7 @@
 <li>The weighted average adds the extra weight for honors, AP and dual enrollment first.</li>
 <li>Pass, not passed and in-progress courses stay out of both averages. A passed course still earns its credit.</li>
 <li>An F counts as 0 points, stays in the average and earns no credit.</li>
+<li>A course listed twice counts twice. Both grades are in the average, and each passing grade earns its credit. If your student repeated a course, you decide which rows to keep. Some places want to see both tries, so ask, and explain what you did in the notes.</li>
 <li>Rounding happens once, at the end, to two decimal places. A half goes up, so 3.665 becomes 3.67.</li>
 </ul>
 <p>A college may work out its own average from the same grades and get a different number.</p>
