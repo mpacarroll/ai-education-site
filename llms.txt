@@ -138,10 +138,11 @@ The site is run by MC AI Studio LLC. Guides and printables are sold only on Etsy
 
 ## Free makers
 
-- [Free Homeschool Makers: Pick One and Use It Today](https://homeschoolaitutor.com/make/): Make your own math sheets, copywork sheets, reading bingo cards, tutor prompts and weekly schedules. Free, in your browser, with no sign-up.
+- [Free Homeschool Makers: Pick One and Use It Today](https://homeschoolaitutor.com/make/): Make your own math sheets, copywork sheets, reading bingo cards, tutor prompts, weekly schedules and high school transcripts. Free, in your browser, with no sign-up.
 - [Free Copywork and Handwriting Sheet Maker](https://homeschoolaitutor.com/make/copywork/): Make a handwriting sheet from a short classic passage, your own words or a spelling list. Pick the line size, then print. Free, no sign-up.
 - [Free Math Worksheet Maker with Answer Key](https://homeschoolaitutor.com/make/math-sheet/): Make a math practice sheet with its answer key. Pick the operation, the number range and how many problems, then print. Free, no sign-up.
 - [Free Reading Bingo Card Maker for Homeschool](https://homeschoolaitutor.com/make/reading-bingo/): Make a free printable reading bingo card for pre-readers to teens. Pick an age and theme, change any square, and print one card or a set of up to 30.
+- [Free Homeschool High School Transcript Maker](https://homeschoolaitutor.com/make/transcript/): Type in courses, credits and grades. Get a transcript with weighted and unweighted averages and the math shown. Print it or save a file. Free, no sign-up.
 - [Free AI Tutor Prompt Builder for Homeschool Parents](https://homeschoolaitutor.com/make/tutor-prompt/): Choose a subject, a level and today's topic. Get a prompt to paste into any AI chat so it asks your child questions instead of giving answers.
 - [Homeschool Weekly Schedule Maker: Free, Fills In the Week](https://homeschoolaitutor.com/make/weekly-schedule/): Add your children, teaching days and subjects. Get a filled week that never puts you in two lessons at once, adjust it, and print it on one page. Free, no sign-up.
 

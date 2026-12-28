@@ -48,5 +48,15 @@
     "suits": "A parent teaching one child or several, with some lessons together and some on their own.",
     "time": "About 10 minutes to enter children, days and subjects. Two made-up examples show a finished week right away.",
     "alt": "Part of a printed page titled Our week. Monday to Wednesday show timed lessons for a parent and for two of three made-up children, Ana and Ben."
+  },
+  {
+    "slug": "transcript",
+    "today": "Make a high school transcript",
+    "name": "High school transcript maker",
+    "makes": "high school transcripts",
+    "get": "A transcript to print and sign, with courses, credits, grades and the math behind both averages. Save a file to finish it later.",
+    "suits": "A parent of a teenager who is applying to a college or a job. It is a record you make, not accreditation, and each college sets its own rules.",
+    "time": "About 30 minutes for four years, if your list of courses and grades is ready. A made-up example shows a finished one right away.",
+    "alt": "The top of a printed page titled High School Transcript for a made-up student, Ana Example, with courses, credits and grades listed year by year."
   }
 ]

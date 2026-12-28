@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Homeschool High School Transcript Maker</title>
+<meta name="description" content="Type in courses, credits and grades. Get a transcript with weighted and unweighted averages and the math shown. Print it or save a file. Free, no sign-up.">
+<link rel="canonical" href="https://homeschoolaitutor.com/make/transcript/">
+<meta property="og:url" content="https://homeschoolaitutor.com/make/transcript/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Homeschool High School Transcript Maker">
+<meta property="og:description" content="Type in courses, credits and grades. Get a transcript with weighted and unweighted averages and the math shown. Print it or save a file. Free, no sign-up.">
+<meta property="og:site_name" content="HomeschoolAITutor">
+<meta property="og:image" content="https://homeschoolaitutor.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Homeschool High School Transcript Maker">
+<meta name="twitter:description" content="Type in courses, credits and grades. Get a transcript with weighted and unweighted averages and the math shown. Print it or save a file. Free, no sign-up.">
+<meta name="twitter:image" content="https://homeschoolaitutor.com/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://homeschoolaitutor.com/make/transcript/", "url": "https://homeschoolaitutor.com/make/transcript/", "name": "Free Homeschool High School Transcript Maker", "description": "Type in courses, credits and grades. Get a transcript with weighted and unweighted averages and the math shown. Print it or save a file. Free, no sign-up.", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "The 12-Week AI-Tutor Guides", "url": "https://homeschoolaitutor.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://homeschoolaitutor.com/"}, {"@type": "ListItem", "position": 2, "name": "High school transcript maker", "item": "https://homeschoolaitutor.com/make/transcript/"}]}]}</script>
+<link rel="preload" href="../../fonts/BricolageGrotesque-normal-500-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../index.html">Homeschool<span>AI</span>Tutor</a>
+<nav class="nav" aria-label="Main"><a href="../../index.html#shop">Guides</a>
+<a href="../../placement-checks.html">Free placement checks</a>
+<a href="../../learn/index.html">Learn</a>
+<a href="../../blog/index.html">Blog</a>
+<a href="../../printables/index.html">Printables</a>
+<a href="../../start-here.html">Never used AI? Start here</a></nav></div></header>
+<main class="wrap tr">
+<div class="sub-hero">
+<p class="crumbs"><a href="../../index.html">Home</a> / <a href="../">Free makers</a> / High school transcript maker</p>
+<h1>Make a high school transcript</h1>
+<p>Type in the courses, credits and grades. The page works out the averages, shows its math, and lays out a transcript to print and sign.</p>
+</div>
+<noscript><p class="tr-note">This page works out the averages in your browser, so it needs JavaScript turned on.</p></noscript>
+
+<div id="tr-tool" hidden>
+<div class="tr-note">
+<p><b>Leave off social security numbers.</b> A transcript made here never needs one.</p>
+<p>Nothing you type is sent to us, and this page does not keep it. If you close the page, it is gone. To come back later, save a file to your own computer and open it here again.</p>
+<p class="tr-tools"><button type="button" class="tr-btn" data-save>Save to a file</button>
+<button type="button" class="tr-btn" id="tr-open">Open a saved file</button>
+<button type="button" class="tr-link" id="tr-example">See a made-up example</button></p>
+<input type="file" id="tr-file" accept=".json,application/json" hidden>
+<p id="tr-file-error" class="tr-err" role="alert"></p>
+</div>
+<p class="tr-said"><span id="tr-said" role="status"></span> <button type="button" class="tr-link" id="tr-undo" hidden>Undo</button></p>
+
+<fieldset class="tr-step" id="tr-student"><legend>1. Student and home</legend>
+<div class="tr-fields">
+<label>Student's full name <input type="text" data-student="name" autocomplete="off"></label>
+<label>Homeschool name, if you use one <input type="text" data-student="school" autocomplete="off"></label>
+<label>Graduation date, or when you expect it <input type="text" data-student="graduation" autocomplete="off"></label>
+<label>Parent or guardian who will sign <input type="text" data-student="parent" autocomplete="off"></label>
+<label>Address, optional <input type="text" data-student="address" autocomplete="off"></label>
+<label>Phone or email, optional <input type="text" data-student="contact" autocomplete="off"></label>
+<label>Date of birth, optional <input type="text" data-student="birth" autocomplete="off" aria-describedby="tr-birth-help"></label>
+</div>
+<p class="tr-help" id="tr-birth-help">Colleges often ask for a date of birth. Whether it goes on this page is your choice. If you leave it blank, nothing is printed.</p>
+<div class="tr-fields tr-wide"><label>Notes to print, optional <input type="text" data-student="notes" autocomplete="off"></label></div>
+<p id="tr-ssn" class="tr-err" role="alert"></p>
+</fieldset>
+
+<fieldset class="tr-step" id="tr-courses"><legend>2. Courses</legend>
+<p class="tr-help" id="tr-grade-help"><b>Grade</b> can be a letter such as B+, or a percent such as 88. Use <b>P</b> for passed, <b>NP</b> for not passed and <b>IP</b> for in progress. None of those three goes into the average.</p>
+<p class="tr-help">Empty rows are skipped. Press Enter in the last row of a year to add another.</p>
+<div id="tr-years"></div>
+<datalist id="tr-subjects"><option value="English"><option value="Math"><option value="Science"><option value="Social studies"><option value="World language"><option value="Arts"><option value="PE and health"><option value="Computer science"><option value="Religion"><option value="Elective"></datalist>
+<button type="button" class="tr-btn" id="tr-add-year">Add a year</button>
+</fieldset>
+
+<fieldset class="tr-step" id="tr-counting"><legend>3. How grades are counted</legend>
+<p class="tr-help">These are our starting numbers, not a rule. Change them to match how you grade. The scale is printed on the transcript.</p>
+<label class="tr-check"><input type="checkbox" id="tr-plusminus" autocomplete="off"> Plus and minus grades count differently, so a B+ is worth more than a B</label>
+<div class="tr-fields tr-extra">
+<label>Extra weight, honors <input type="text" inputmode="decimal" data-scale="extra honors" autocomplete="off"></label>
+<label>Extra weight, AP <input type="text" inputmode="decimal" data-scale="extra ap" autocomplete="off"></label>
+<label>Extra weight, dual enrollment <input type="text" inputmode="decimal" data-scale="extra dual" autocomplete="off"></label>
+</div>
+<p class="tr-help">Extra weight is added to the grade points in the weighted average only. A course with an F gets none.</p>
+<details id="tr-scale"><summary>Change the points and percents for each letter</summary>
+<p class="tr-help">A percent becomes the first letter whose lowest percent it reaches. It is never rounded up first, so with 90 as the lowest A-, 89.9 is a B+.</p>
+<div id="tr-letters"></div>
+<button type="button" class="tr-link" id="tr-scale-reset">Put the starting scale back</button>
+</details>
+<p id="tr-scale-error" class="tr-err"></p>
+</fieldset>
+
+<section id="tr-result" aria-labelledby="tr-result-title">
+<h2 class="big" id="tr-result-title">The averages</h2>
+<p id="tr-empty">Add a course with a credit and a grade, and the averages show up here.</p>
+<div id="tr-numbers" hidden>
+<dl class="tr-gpa"><div><dt>Unweighted</dt><dd id="tr-gpa-plain"></dd></div><div><dt>Weighted</dt><dd id="tr-gpa-weighted"></dd></div><div><dt>Credits earned</dt><dd id="tr-earned"></dd></div><div><dt>In progress</dt><dd id="tr-progress"></dd></div></dl>
+<p class="sr" id="tr-live" role="status"></p>
+<details id="tr-math"><summary>Show the math</summary><div id="tr-working"></div></details>
+</div>
+<div id="tr-problems" class="tr-problems" tabindex="-1" hidden><p id="tr-problems-title"></p><ul></ul></div>
+<p class="tr-line"><span id="tr-group-label">Group the courses by</span>
+<span role="radiogroup" aria-labelledby="tr-group-label"><label class="tr-check"><input type="radio" name="tr-group" value="year" autocomplete="off"> Year</label>
+<label class="tr-check"><input type="radio" name="tr-group" value="subject" autocomplete="off"> Subject</label></span></p>
+<p class="tr-tools"><button type="button" class="copybtn" id="tr-print">Print the transcript</button>
+<button type="button" class="tr-btn" data-save>Save to a file</button>
+<button type="button" class="tr-link" id="tr-clear">Start over</button></p>
+<p class="tr-help">Prints on US Letter or A4. To keep a PDF, choose Save as PDF in the print window. If your browser adds a web address or date at the edge of the page, turn off headers and footers there.</p>
+</section>
+<section id="tr-preview" aria-labelledby="tr-preview-title" hidden>
+<h2 class="big" id="tr-preview-title">What will print</h2>
+<p class="tr-help" id="tr-pages"></p>
+<div id="tr-sheets"></div>
+</section>
+</div>
+
+<section class="prose tr-about">
+<h2>What this is, and what it is not</h2>
+<p>This is a record you make as the parent. Your signature says it is yours. It is not accreditation, a diploma or an official document from a school, and we do not check or approve it.</p>
+<p>Colleges, employers and states each set their own rules. Some may want more, such as course descriptions, test scores, a notary or a form of their own. We do not know which ones, so ask the place you are sending it to, and read your own state's current homeschool rules.</p>
+<p>AP is a College Board program with its own rules on who may call a course AP. Look those up before you use that label. If you are not sure, mark the course honors and give it a plain name.</p>
+<h2>How the averages are worked out</h2>
+<ul>
+<li>Each course's credit is multiplied by its grade points. Those are added up, then divided by the credits that counted. A full-year course counts twice as much as a half credit.</li>
+<li>The weighted average adds the extra weight for honors, AP and dual enrollment first.</li>
+<li>Pass, not passed and in-progress courses stay out of both averages. A passed course still earns its credit.</li>
+<li>An F counts as 0 points, stays in the average and earns no credit.</li>
+<li>Rounding happens once, at the end, to two decimal places. A half goes up, so 3.665 becomes 3.67.</li>
+</ul>
+<p>A college may work out its own average from the same grades and get a different number.</p>
+<h2>About the saved file</h2>
+<p>The file holds everything you typed, in plain text, so keep it somewhere private. Saving again makes a new file. Your browser may add a number to its name, and the newest one is the one to open.</p>
+<h2>If you would rather write it by hand</h2>
+<p>Our <a href="../../printables/high-school-credits-and-transcript.html">High School Credits and Transcript</a> is a 10-page US Letter PDF with course descriptions, credit logs by year and a transcript to fill in. It costs $8.99 on Etsy. You do not need it to use this page. For day-to-day notes there is a free <a href="../../learn/homeschool-record-keeping-template.html">record keeping template</a>.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><h3>Sold only on Etsy</h3>
+<p>Every guide is an instant download from our Etsy shop, HomeschoolAITutor. The guides are
+written with AI help, and you run them with an AI tutor of your choice.</p>
+<p><a href="https://homeschoolaitutor.etsy.com">Visit the Etsy shop</a></p>
+<p><a href="../../blog/index.html">Blog</a></p>
+<p>Questions: <a href="mailto:hello@homeschoolaitutor.com">hello@homeschoolaitutor.com</a></p>
+<p><a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div>
+<div><form class="subscribe" action="https://app.kit.com/forms/9983977/subscriptions" method="POST"><h3>Stay in the loop</h3><p>New guides and updates by email. Unsubscribe any time.</p><label class="sr" for="em">Email</label><input id="em" type="email" name="email_address" placeholder="you@example.com" required><button type="submit">Sign me up</button></form></div>
+<p class="subjects-all">Browse by subject: <a href='../../subjects/math.html'>Math</a> &middot; <a href='../../subjects/science.html'>Science</a> &middot; <a href='../../subjects/reading-and-writing.html'>Reading and writing</a> &middot; <a href='../../subjects/coding-and-media.html'>Coding and media</a> &middot; <a href='../../subjects/arts-and-making.html'>Arts and making</a> &middot; <a href='../../subjects/people-and-life.html'>People and life</a> &middot; <a href='../../subjects/history-and-the-world.html'>History and the world</a> &middot; <a href='../../subjects/work-and-career.html'>Work and career</a> &middot; <a href='../../subjects/home-and-hands.html'>Home and hands</a> &middot; <a href='../../subjects/food-and-drink.html'>Food and drink</a> &middot; <a href='../../subjects/mind-and-body.html'>Mind and body</a> &middot; <a href='../../subjects/music-and-art.html'>Music and art</a> &middot; <a href='../../subjects/ideas-and-science.html'>Ideas and science</a> &middot; <a href='../../subjects/college-admissions.html'>College admissions</a> &middot; <a href='../../subjects/ap-exams.html'>AP exams</a> &middot; <a href='../../subjects/graduate-school.html'>Graduate school</a> &middot; <a href='../../subjects/english-exams.html'>English exams</a> &middot; <a href='../../subjects/diplomas-credit-and-life.html'>Diplomas, credit and life</a></p>
+</div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7422966addd54beead21aba5c8c03657"}'></script>
+<script src="../../assets/site.js" defer></script>
+<script src="core.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>
