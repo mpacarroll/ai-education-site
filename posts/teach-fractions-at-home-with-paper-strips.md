@@ -10,7 +10,7 @@ Ask a child which is bigger, 1/3 or 1/4. Plenty of them will say 1/4, because 4 
 
 If your child says it, more practice with fraction rules will not help yet. They need to see what a fraction is. Paper is good for that, and it costs next to nothing.
 
-Here are six lessons of about fifteen minutes. They suit most children from about 8 or 9, and older ones who learned the rules and lost them again. Do not rush. If one lesson takes three days, it is the one they needed.
+Here are six lessons of about fifteen minutes. The first five suit most children from about 8 or 9. Adding unlike fractions, in lesson 6, is usually fifth grade work, so a younger child can stop before it. Older children who learned the rules and lost them again can do all six. Do not rush. If one lesson takes three days, it is the one they needed.
 
 ## What you need
 

@@ -80,7 +80,7 @@ A common one looks like this:
 
 Write the order on one page and put it where everyone can see it. If you would like a printed version, the [spring 2027 term planner](/printables/spring-2027-term-planner.html) covers March to June, for the part of the plan after winter.
 
-Then choose one subject to run as a weekly hour and not a daily chore. A single good hour, with a parent paying attention, often does more than five rushed twenty-minute sessions. It also fits around work.
+Then choose one subject to run as a weekly hour and not a daily chore. A single good hour, with a parent paying attention, can do more than a string of rushed sessions, as long as a few minutes of practice on other days keep it fresh. It also fits around work.
 
 ## The weekend: set up the first Monday
 
@@ -98,7 +98,7 @@ For **math**, go back to where it was last easy and move forward from there. A t
 
 For **reading**, separate two different problems. Some children cannot read the words easily. Others read every word aloud and cannot tell you what happened. The second group needs comprehension practice: asking questions while they read, finding the main idea, saying it back in their own words. [Read to Understand](https://homeschoolaitutor.etsy.com/listing/4584491357/homeschool-reading-comprehension), for about ages 8 to 12, is built for them.
 
-If you want most subjects covered from one place, the [core subjects bundle](https://homeschoolaitutor.etsy.com/listing/4587789790) has twelve courses in it. Be honest about Day 4 first. A bundle is good value if you will use several of the courses, and poor value if you need one.
+If you want most subjects covered from one place, the [core subjects bundle](https://homeschoolaitutor.etsy.com/listing/4587789790) has twelve courses in it. Be honest about Day 4 first. At today's prices the bundle costs less than single courses only if you will use six or more of the twelve.
 
 ## Where an AI tutor fits
 
@@ -116,7 +116,7 @@ Put a note in the calendar for the first week of February. Ask three questions.
 
 If the answers are mostly good, leave everything alone. If one change did not take, make it smaller before you replace it. Half an hour that happens beats an hour that does not.
 
-That is the whole reset: look back, ask, check, cut, and begin with something easy. The families who are still going in May are usually the ones who started January with less on the list.
+That is the whole reset: look back, ask, check, cut, and begin with something easy. A short list in January is easier to keep going until May.
 
 <div class="ctabox">
 <p>Not sure where to begin? Every course has a free 15-minute placement check. Pick the subject that stopped in the fall and start there.</p>

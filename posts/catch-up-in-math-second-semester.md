@@ -6,7 +6,7 @@ slug: catch-up-in-math-second-semester
 summary: Find the last place math was easy, repair from there, and spend twelve weeks on the few ideas that everything after them needs.
 ---
 
-A child who is behind in math is almost never behind in all of it. Usually one or two ideas went by too fast, and everything built on top of them has been shaky since. Find those, repair them, and the rest moves quicker than you would expect.
+A child who is behind in math is often not behind in all of it. Many times one or two ideas went by too fast, and everything built on top of them has been shaky since. Find those, repair them, and the rest moves quicker than you would expect.
 
 That is good news in January. You do not have time to repeat two years of math before summer. You do have time to fix two or three ideas.
 

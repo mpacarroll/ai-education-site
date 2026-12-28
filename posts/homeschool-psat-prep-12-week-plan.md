@@ -103,7 +103,7 @@ Timings, the Selection Index, the 2026 window and fee, and the away-student rule
 
 ## A note on how these guides are made
 
-The 12-week guides from Homeschool AI Tutor are written with AI help, then edited by a person. In the session the student still does the thinking. The AI is a tutor you instruct, not the scorer of the real test. This page is not affiliated with College Board or the National Merit Scholarship Corporation.
+The 12-week guides from Homeschool AI Tutor are written with AI help. AI agents do most of the testing, and a person sets the bar and reviews the results. [See how we test](/learn/how-we-test.html). In the session the student still does the thinking. The AI is a tutor you instruct, not the scorer of the real test. This page is not affiliated with College Board or the National Merit Scholarship Corporation.
 
 <div class="ctabox">
 <p>Want the twelve weeks written out, one session at a time? The PSAT Prep Study Plan, 12-Week AI Tutor Guide is the download. If you are not sure which week to open, run the free <a href="/diagnostics/psat-placement-diagnostic.html">PSAT placement check</a> first.</p>
