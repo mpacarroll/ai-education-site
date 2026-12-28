@@ -100,6 +100,19 @@ test('how numbers are written', () => {
   assert.deepEqual(shown({ labels: 'none' }), []);
 });
 
+test('the printed end numbers never reach the first and last blanks', () => {
+  for (const [start, end, step] of [['1000', '2000', '50'], ['-100', '0', '5'], ['100 1/12', '101 3/4', '1/12'], ['10 3/10', '16 3/10', '3/10'], ['0', '2', '1/4'], ['-100000', '100000', '20000']]) {
+    const made = line({ start, end, step, labels: 'ends' });
+    assert.equal(made.why, undefined, made.why);
+    const gap = F.AXIS / made.steps;
+    for (const m of [made.marks[0], made.marks[made.steps]]) assert.ok(F.wide(m.words, made.size) / 2 + 12 < gap, `${start} to ${end}`);
+  }
+  const far = line({ start: '99999 1/12', end: '100000', step: '1/12', labels: 'ends' });
+  assert.equal(far.why, undefined, far.why);
+  assert.equal(line({ labels: 'ends' }).size, 22, 'a line with room keeps its large numbers');
+  assert.match(line({ start: '1000 1/12', end: '1001 3/4', step: '1/12', labels: 'ends' }).why, /no room to write under 21 marks\. For blanks, use 1\d steps or fewer/);
+});
+
 test('numbers we read, and ones we do not', () => {
   for (const [text, n, d] of [['5', 5, 1], [' -3 ', -3, 1], ['+2', 2, 1], ['.5', 1, 2], ['0.250', 1, 4], ['6/8', 3, 4], ['-1 1/2', -3, 2], ['1,000', 1000, 1], ['3 / 4', 3, 4], ['100000', 100000, 1], ['-0', 0, 1], ['1.000000', 1, 1]]) {
     const r = F.number(text);

@@ -15,6 +15,7 @@
   var ARROW = 26;        /* how far the line runs on past its end marks */
   var MAX_STEPS = 100;
   var WRITE = 32;        /* room to write a number by hand, 1/3 inch */
+  var BLANK = 24;        /* the short line to write on */
   var BIG = 22, SMALL = 13;
   /* How wide the site's bold type is, in ems, each a little over the real width. */
   var EMS = { 0: 0.66, 1: 0.46, 2: 0.6, 3: 0.62, 4: 0.66, 5: 0.63, 6: 0.65, 7: 0.59, 8: 0.64, 9: 0.65, '.': 0.26, '\u2212': 0.61 };
@@ -115,7 +116,10 @@
     }
     var size = BIG;
     if (o.labels === 'ends') {
-      if (gap < WRITE) return { at: 'step', why: 'There is no room to write under ' + (steps + 1) + ' marks. For blanks, use ' + Math.floor(AXIS / WRITE) + ' steps or fewer.' };
+      /* The printed end numbers get smaller before they reach the first and last blanks. */
+      var need = function (size) { return Math.max(WRITE, Math.max(wide(marks[0].words, size), wide(marks[steps].words, size)) / 2 + BLANK / 2 + 1); };
+      if (steps > 1) while (size > SMALL && need(size) > gap) size--;
+      if (steps > 1 && need(size) > gap) return { at: 'step', why: 'There is no room to write under ' + (steps + 1) + ' marks. For blanks, use ' + Math.floor(AXIS / need(SMALL)) + ' steps or fewer.' };
     } else if (o.labels !== 'none') {
       while (size > SMALL && !fits(every, size)) size--;
       if (!fits(every, size)) {
@@ -183,7 +187,7 @@
         var x = left + m.x, half = m.shown || made.marks.length < 22 ? 12 : 7;
         out.push(line('mark', x, y - half, x, y + half, made.steps > 50 && !m.shown ? 1 : 1.6));
         if (m.shown) out.push.apply(out, draw(m.words, x, y + 20, made.size));
-        if (m.blank) out.push(line('write', x - 12, y + 46, x + 12, y + 46, 1));
+        if (m.blank) out.push(line('write', x - BLANK / 2, y + 46, x + BLANK / 2, y + 46, 1));
       });
     }
     return out;
