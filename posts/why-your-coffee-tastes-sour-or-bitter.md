@@ -110,7 +110,7 @@ If the cup is flat, not sour or bitter but simply dull, the coffee may be stale.
 
 Once you can taste the difference between sour, bitter and weak, a new bag takes two or three cups to sort out. That is the whole skill. The rest is detail, and the detail is fun.
 
-If you would like someone to walk you through it, our course is [Dial In Your Coffee](https://www.etsy.com/listing/4588003257): twelve weeks for adults, one hour a week, with an AI chat assistant as the coach. It has you taste and guess before it says anything. It covers grind, ratio, water, time and brewers, with one week on milk, and you finish by hosting a tasting. It is not a book of recipes, and there is no latte art in it.
+If you would like someone to walk you through it, our course is [Dial In Your Coffee](https://homeschoolaitutor.etsy.com/listing/4588003257): twelve weeks for adults, one hour a week, with an AI chat assistant as the coach. It has you taste and guess before it says anything. It covers grind, ratio, water, time and brewers, with one week on milk, and you finish by hosting a tasting. It is not a book of recipes, and there is no latte art in it.
 
 It would also be a decent answer to a child who asks why you are still taking lessons. You found something you did badly, and you are finding out why.
 

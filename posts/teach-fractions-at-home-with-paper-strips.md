@@ -10,7 +10,7 @@ Ask a child which is bigger, 1/3 or 1/4. Plenty of them will say 1/4, because 4 
 
 If your child says it, more practice with fraction rules will not help yet. They need to see what a fraction is. Paper is good for that, and it costs next to nothing.
 
-Here are six lessons of about fifteen minutes. They suit most children from about 8 or 9, and older ones who learned the rules and lost them again. Do not rush. If one lesson takes three days, it is the one they needed.
+Here are six lessons of about fifteen minutes. The first five suit most children from about 8 or 9. Adding unlike fractions, in lesson 6, is usually fifth grade work, so a younger child can stop before it. Older children who learned the rules and lost them again can do all six. Do not rush. If one lesson takes three days, it is the one they needed.
 
 ## What you need
 
@@ -122,7 +122,7 @@ An AI chat assistant is useful here as well, if you set it up to ask and not to 
 
 After fractions come percents and ratios, which are fractions in other clothes. If your child is behind in more than fractions, our [catch-up plan for math](/blog/catch-up-in-math-second-semester/) has eight quick questions that show where the first gap is.
 
-Our course is [Math That Makes Sense](https://www.etsy.com/listing/4584501192/homeschool-math-curriculum-12-week-ai): twelve weeks for about ages 9 to 14, one hour a week, with fractions in week 3 and the number line in week 4. It is made for a child who thinks they are bad at math, and for a parent who would sooner not explain it alone.
+Our course is [Math That Makes Sense](https://homeschoolaitutor.etsy.com/listing/4584501192/homeschool-math-curriculum-12-week-ai): twelve weeks for about ages 9 to 14, one hour a week, with fractions in week 3 and the number line in week 4. It is made for a child who thinks they are bad at math, and for a parent who would sooner not explain it alone.
 
 If number facts will not stick after months of steady work, or if your child has trouble telling which of two amounts is larger even with objects in front of them, talk to your pediatrician or an educational specialist. Some children have a learning difference with numbers, and the right teaching helps.
 

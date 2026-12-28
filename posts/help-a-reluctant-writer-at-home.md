@@ -36,7 +36,7 @@ Work on that one thing for a few weeks. Leave the others alone, even when you ca
 
 A blank page is a big thing to look at. Two sentences is not. Start there, and mean it. If they write two sentences, they are finished.
 
-After a week or two, most children go past two without being asked, because the hard part was starting. If yours stops at two every time, that is still ten sentences by Friday, which may be more than they wrote last month.
+After a week or two, many children go past two without being asked, because the hard part was starting. If yours stops at two every time, that is still ten sentences by Friday, which may be more than they wrote last month.
 
 ## Eight assignments that do not feel like assignments
 
@@ -76,7 +76,7 @@ Do it out loud and not in red pen. And keep content and spelling for different d
 
 Give them a notebook that nobody corrects and nobody reads unless invited. Ten minutes, twice a week, anything at all. Lists count. So do drawings with one line under them.
 
-It feels like a waste of a lesson. It is not. Children who only write to be marked learn to write as little as possible.
+It feels like a waste of a lesson. It is not. A child who only writes to be marked can learn to write as little as possible.
 
 ## What about AI?
 
@@ -97,7 +97,7 @@ Sit beside them while they do it. If the assistant slips and offers a better ver
 
 At the end, read week 1 and week 4 side by side. Let your child find the difference before you say anything.
 
-If you would like the next step planned for you, our course is [Write Like You Mean It](https://www.etsy.com/listing/4585370955): twelve weeks for about ages 10 to 16, one hour a week. It goes from sentences to stories, persuasion and one finished piece, with the same rule about AI. If your child is younger, or if spelling and punctuation are what stop them, [the grammar course](https://www.etsy.com/listing/4585383204) is for about ages 8 to 12.
+If you would like the next step planned for you, our course is [Write Like You Mean It](https://homeschoolaitutor.etsy.com/listing/4585370955): twelve weeks for about ages 10 to 16, one hour a week. It goes from sentences to stories, persuasion and one finished piece, with the same rule about AI. If your child is younger, or if spelling and punctuation are what stop them, [the grammar course](https://homeschoolaitutor.etsy.com/listing/4585383204) is for about ages 8 to 12.
 
 ## When it is more than reluctance
 

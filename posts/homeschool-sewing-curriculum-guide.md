@@ -73,7 +73,7 @@ Start any week. Count twelve weeks back from the day you want the project done.
 
 Three habits prevent most ruined pieces. Keep the thread shorter than the span from hand to shoulder, or it knots. Knot the start and fasten the end, or the line pulls out. Mark the seam allowance before you sew, and press by lifting the iron so a bias edge does not stretch.
 
-For each week already written out, with the tutor prompts included, use the [Mend and Make, 12-Week Sewing and Mending Guide](https://www.etsy.com/listing/4588033952). The same list is on the [guide page](/packs/sewing-and-mending-12wk.html). You still run it at home. You set the pace, stay for the iron and the machine, and keep the log. It is written for the person sewing, so a child under 11 should not run it alone.
+For each week already written out, with the tutor prompts included, use the [Mend and Make, 12-Week Sewing and Mending Guide](https://homeschoolaitutor.etsy.com/listing/4588033952). The same list is on the [guide page](/packs/sewing-and-mending-12wk.html). You still run it at home. You set the pace, stay for the iron and the machine, and keep the log. It is written for the person sewing, so a child under 11 should not run it alone.
 
 ## How to assess progress
 
@@ -85,19 +85,19 @@ Keep a folder of scraps, the washed shirt, and a photo of the project. Log a pla
 
 ## Counting sewing as a home ec or life skills credit
 
-You award the credit. States ask for different records, so read your own state's current homeschool rules before you write a transcript line. If they name hours, subjects, or a portfolio, follow them. You choose the course title: Home Economics, Family and Consumer Science, Practical Arts, or Life Skills.
+In many states the parent awards the credit. States ask for different records, so read your own state's current homeschool rules before you write a transcript line. If they name hours, subjects, or a portfolio, follow them. You choose the course title: Home Economics, Family and Consumer Science, Practical Arts, or Life Skills.
 
 Each log line needs the date, the minutes, the skill, and one sentence on what finished or what still needs work. The portfolio is the samples plus the final project. If a form asks for hours, add the minutes and divide by 60. Count time you actually sat. Do not round the log up.
 
-Twelve sessions of about an hour are a short elective: a light life-skills credit, or one part of a larger home economics course. For a heavier credit, add household mending, a second project, and a short note on washing and pressing. Put that time in the same log.
+Twelve sessions of about an hour are one part of a larger home economics course, not a full credit. A common rule of thumb is about 120 hours for one high school credit, so check what your state expects. To build it up, log time on household mending and more projects.
 
 Felt sewing from a young child is an elementary note. A high-school line fits the teen who can explain the stitches, show a repair that survived a wash, and point to a finished project.
 
 ## A note on how these guides are made
 
-The 12-week guides from Homeschool AI Tutor are written with AI help, then edited by a person. In the session the student still does the sewing. The AI is a tutor you instruct, not a substitute for a parent when a needle, an iron, or a machine is in use. The guides are sold in the [HomeschoolAITutor shop](https://www.etsy.com/shop/HomeschoolAITutor).
+The 12-week guides from Homeschool AI Tutor are written with AI help. AI agents do most of the testing, and a person sets the bar and reviews the results. [See how we test](/learn/how-we-test.html). In the session the student still does the sewing. The AI is a tutor you instruct, not a substitute for a parent when a needle, an iron, or a machine is in use. The guides are sold in the [HomeschoolAITutor shop](https://homeschoolaitutor.etsy.com).
 
 <div class="ctabox">
 <p>Want the twelve weeks written out, one session at a time? Mend and Make, the 12-week sewing and mending guide, is the download. If you are not sure which week to open, run the free <a href="/diagnostics/sewing-and-mending-placement-diagnostic.html">sewing placement check</a> first.</p>
-<a class="cta" href="https://www.etsy.com/listing/4588033952">See the guide on Etsy</a>
+<a class="cta" href="https://homeschoolaitutor.etsy.com/listing/4588033952">See the guide on Etsy</a>
 </div>

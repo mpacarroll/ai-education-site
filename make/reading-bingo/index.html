@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Reading Bingo Card Maker for Homeschool</title>
+<meta name="description" content="Make a free printable reading bingo card for pre-readers to teens. Pick an age and theme, change any square, and print one card or a set of up to 30.">
+<link rel="canonical" href="https://homeschoolaitutor.com/make/reading-bingo/">
+<meta property="og:url" content="https://homeschoolaitutor.com/make/reading-bingo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Reading Bingo Card Maker for Homeschool">
+<meta property="og:description" content="Make a free printable reading bingo card for pre-readers to teens. Pick an age and theme, change any square, and print one card or a set of up to 30.">
+<meta property="og:site_name" content="HomeschoolAITutor">
+<meta property="og:image" content="https://homeschoolaitutor.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Reading Bingo Card Maker for Homeschool">
+<meta name="twitter:description" content="Make a free printable reading bingo card for pre-readers to teens. Pick an age and theme, change any square, and print one card or a set of up to 30.">
+<meta name="twitter:image" content="https://homeschoolaitutor.com/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Free Reading Bingo Card Maker for Homeschool", "description": "Make a free printable reading bingo card for pre-readers to teens. Pick an age and theme, change any square, and print one card or a set of up to 30.", "url": "https://homeschoolaitutor.com/make/reading-bingo/", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "The 12-Week AI-Tutor Guides", "url": "https://homeschoolaitutor.com/"}}</script>
+<link rel="preload" href="../../fonts/BricolageGrotesque-normal-500-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="bingo.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../index.html">Homeschool<span>AI</span>Tutor</a>
+<nav class="nav" aria-label="Main"><a href="../../index.html#shop">Guides</a>
+<a href="../../placement-checks.html">Free placement checks</a>
+<a href="../../learn/index.html">Learn</a>
+<a href="../../blog/index.html">Blog</a>
+<a href="../../printables/index.html">Printables</a>
+<a href="../../start-here.html">Never used AI? Start here</a></nav></div></header>
+<main>
+<div class="wrap">
+<div class="sub-hero">
+<h1>Make a reading bingo card</h1>
+<p>Pick an age and a theme, change any square you like, and print. It is free, and there is nothing to sign up for.</p>
+</div>
+<noscript><p class="note">This page needs JavaScript to make a card. Please turn it on, then reload the page.</p></noscript>
+
+<div id="tool" class="tool" hidden>
+<div class="controls">
+<fieldset><legend>Who is reading?</legend>
+<label class="chip"><input type="radio" name="band" autocomplete="off" value="P"><span><b>Pre-readers</b><small>with a grown-up, 4 by 4</small></span></label>
+<label class="chip"><input type="radio" name="band" autocomplete="off" value="E" checked><span><b>Early readers</b><small>5 by 5</small></span></label>
+<label class="chip"><input type="radio" name="band" autocomplete="off" value="M"><span><b>Middle grades</b><small>5 by 5</small></span></label>
+<label class="chip"><input type="radio" name="band" autocomplete="off" value="T"><span><b>Teens</b><small>5 by 5</small></span></label>
+</fieldset>
+<fieldset aria-describedby="about"><legend>Theme</legend>
+<label class="chip"><input type="radio" name="theme" autocomplete="off" value="W" checked><span><b>Winter and January</b></span></label>
+<label class="chip"><input type="radio" name="theme" autocomplete="off" value="N"><span><b>Nature</b></span></label>
+<label class="chip"><input type="radio" name="theme" autocomplete="off" value="A"><span><b>Any time</b></span></label>
+<label class="chip"><input type="radio" name="theme" autocomplete="off" value="H"><span><b>History and real people</b></span></label>
+<p class="hint2" id="about"></p></fieldset>
+<p class="field"><label for="title">Title on the card</label>
+<input id="title" type="text" maxlength="40" autocomplete="off"></p>
+<p class="field"><label for="count">How many to print</label>
+<select id="count" autocomplete="off"></select></p>
+<p class="tick" id="everyrow" hidden><label><input type="checkbox" id="every" autocomplete="off"> <span>Put the squares I wrote on every card, each time in a different spot</span></label></p>
+<p class="acts"><button type="button" class="main" id="print">Print this card</button>
+<button type="button" class="second" id="deal">Deal a new card</button></p>
+<p class="hint2" id="setnote"></p>
+<p class="hint2">Prints on US Letter or A4. Pick your paper in the print window, or save it as a PDF there.</p>
+</div>
+
+<section class="cardside" aria-labelledby="cardtitle">
+<div class="say"><p id="status" role="status"></p><button type="button" class="link" id="undo" hidden>Undo</button></div>
+<div class="cardbox">
+<div class="cardtop"><h2 id="cardtitle" tabindex="-1"></h2><p>Card <span id="cardcode"></span></p></div>
+<ol id="grid" aria-label="Squares on the card. Choose one to change it."></ol>
+</div>
+<p class="hint2">Choose any square to change it.</p>
+<div id="edits" hidden><h3>Squares you changed</h3><ul id="editlist"></ul>
+<p class="hint2">The code by itself opens the card without these changes. To keep them, copy the text below.</p></div>
+</section>
+
+<section class="keep" aria-labelledby="keep-h">
+<h2 id="keep-h">Keep this card, or open one again</h2>
+<p class="hint2">We do not save your card. Copy this text somewhere safe, and it will bring back the same card with your title, your set and every square you changed.</p>
+<div class="two">
+<div><label for="text">This card as text</label>
+<textarea id="text" readonly rows="2" spellcheck="false"></textarea>
+<button type="button" class="second" id="copy">Copy</button> <span id="copied" role="status"></span></div>
+<form id="openform" novalidate><label for="paste">Open a card from its code or text</label>
+<textarea id="paste" rows="2" spellcheck="false" autocomplete="off" aria-describedby="perr"></textarea>
+<button type="submit" class="second">Open card</button>
+<p class="err" id="perr" role="alert"></p></form>
+</div>
+</section>
+</div>
+
+<div class="prose">
+<h2>How to play</h2>
+<p>Put the card on the fridge or inside a notebook. When a square is done, color it in or write the book title across it. Five in a row is bingo, or four on the pre-reader card. Rows count across, down and corner to corner. If bingo comes too fast, go for the four corners, then the whole card.</p>
+<p>Being read to counts, and so do audiobooks, comics and rereading. One book can fill one square or several. Decide that together before you begin. If a square does not suit your reader, change it.</p>
+<h2>What is on the cards</h2>
+<p>The squares ask for something you can do with a book you already have or can borrow. None of them needs a purchase, a yard or a brother or sister. A few from each age:</p>
+<ul>
+<li><b>Pre-readers:</b> "Whisper a whole book from start to finish." "Find the moon in a book, then look for it tonight."</li>
+<li><b>Early readers:</b> "Read a page aloud in mittens and see how it goes." "Read a joke and tell it to someone."</li>
+<li><b>Middle grades:</b> "Read a mystery and write down your suspect halfway through." "Read the history of something in your kitchen."</li>
+<li><b>Teens:</b> "Read a novel with a narrator you do not trust." "Read a primary source, then a textbook on the same event."</li>
+</ul>
+<h2>For a co-op or a class</h2>
+<p>Choose up to 30 cards and each one prints on its own page with its own mix, its own order and its own code. Some prompts will show up on more than one card. If a card gets lost, open its code and print it again. Squares you wrote yourself are not in the code, so keep the text of the set too.</p>
+<p>To put your own square on all of them, such as "Bring a book to co-op to share", change a square on the first card, then tick the box that puts it on every card.</p>
+<h2>A place to write the books down</h2>
+<p>The card does not keep a list of what was read. If you want one, a notebook page works. We also sell a <a href="../../printables/reading-tracker-and-book-log.html">Reading Tracker and Book Log</a>, a 10-page US Letter PDF with book logs, a place for a book abandoned and why, and 25-book and 50-book challenge grids to fill in. It is sold on Etsy. You do not need it to play.</p>
+</div>
+</div>
+
+<dialog id="dialog" aria-labelledby="dname">
+<form id="dform" novalidate>
+<h2 id="dname"></h2>
+<label for="mine">What this square says</label>
+<textarea id="mine" rows="3" aria-describedby="left derr"></textarea>
+<p class="hint2" id="left"></p>
+<p class="err" id="derr" role="alert"></p>
+<p class="sr" id="dsay" role="status"></p>
+<p class="acts"><button type="button" class="second" id="another">Suggest another prompt</button>
+<button type="button" class="second" id="back">Put the first one back</button></p>
+<p class="acts"><button type="submit" class="main">Use this</button>
+<button type="button" class="link" id="cancel">Cancel</button></p>
+</form>
+</dialog>
+</main>
+<div id="sheets" aria-hidden="true"></div>
+<footer class="foot"><div class="wrap">
+<div><h3>Sold only on Etsy</h3>
+<p>Every guide is an instant download from our Etsy shop, HomeschoolAITutor. The guides are
+written with AI help, and you run them with an AI tutor of your choice.</p>
+<p><a href="https://homeschoolaitutor.etsy.com">Visit the Etsy shop</a></p>
+<p>Questions: <a href="mailto:hello@homeschoolaitutor.com">hello@homeschoolaitutor.com</a></p>
+<p><a href="../../blog/index.html">Blog</a></p>
+<p><a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div>
+<div><form class="subscribe" action="https://app.kit.com/forms/9983977/subscriptions" method="POST"><h3>Stay in the loop</h3><p>New guides and updates by email. Unsubscribe any time.</p><label class="sr" for="em">Email</label><input id="em" type="email" name="email_address" placeholder="you@example.com" required><button type="submit">Sign me up</button></form></div>
+<p class="subjects-all">Browse by subject: <a href="../../subjects/math.html">Math</a> &middot; <a href="../../subjects/science.html">Science</a> &middot; <a href="../../subjects/reading-and-writing.html">Reading and writing</a> &middot; <a href="../../subjects/coding-and-media.html">Coding and media</a> &middot; <a href="../../subjects/arts-and-making.html">Arts and making</a> &middot; <a href="../../subjects/people-and-life.html">People and life</a> &middot; <a href="../../subjects/history-and-the-world.html">History and the world</a> &middot; <a href="../../subjects/work-and-career.html">Work and career</a> &middot; <a href="../../subjects/home-and-hands.html">Home and hands</a> &middot; <a href="../../subjects/food-and-drink.html">Food and drink</a> &middot; <a href="../../subjects/mind-and-body.html">Mind and body</a> &middot; <a href="../../subjects/music-and-art.html">Music and art</a> &middot; <a href="../../subjects/ideas-and-science.html">Ideas and science</a> &middot; <a href="../../subjects/college-admissions.html">College admissions</a> &middot; <a href="../../subjects/ap-exams.html">AP exams</a> &middot; <a href="../../subjects/graduate-school.html">Graduate school</a> &middot; <a href="../../subjects/english-exams.html">English exams</a> &middot; <a href="../../subjects/diplomas-credit-and-life.html">Diplomas, credit and life</a></p>
+</div></footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7422966addd54beead21aba5c8c03657"}'></script>
+<script src="../../assets/site.js" defer></script>
+<script src="prompts.js" defer></script><script src="core.js" defer></script><script src="app.js" defer></script></body>
+</html>

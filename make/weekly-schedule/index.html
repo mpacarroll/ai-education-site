@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeschool Weekly Schedule Maker: Free, Fills In the Week</title>
+<meta name="description" content="Add your children, teaching days and subjects. Get a filled week that never puts you in two lessons at once, adjust it, and print it on one page. Free, no sign-up.">
+<link rel="canonical" href="https://homeschoolaitutor.com/make/weekly-schedule/">
+<meta property="og:url" content="https://homeschoolaitutor.com/make/weekly-schedule/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Homeschool Weekly Schedule Maker: Free, Fills In the Week">
+<meta property="og:description" content="Add your children, teaching days and subjects. Get a filled week that never puts you in two lessons at once, adjust it, and print it on one page. Free, no sign-up.">
+<meta property="og:site_name" content="HomeschoolAITutor">
+<meta property="og:image" content="https://homeschoolaitutor.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Homeschool Weekly Schedule Maker: Free, Fills In the Week">
+<meta name="twitter:description" content="Add your children, teaching days and subjects. Get a filled week that never puts you in two lessons at once, adjust it, and print it on one page. Free, no sign-up.">
+<meta name="twitter:image" content="https://homeschoolaitutor.com/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://homeschoolaitutor.com/make/weekly-schedule/", "url": "https://homeschoolaitutor.com/make/weekly-schedule/", "name": "Homeschool Weekly Schedule Maker: Free, Fills In the Week", "description": "Add your children, teaching days and subjects. Get a filled week that never puts you in two lessons at once, adjust it, and print it on one page. Free, no sign-up.", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "The 12-Week AI-Tutor Guides", "url": "https://homeschoolaitutor.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://homeschoolaitutor.com/"}, {"@type": "ListItem", "position": 2, "name": "Weekly schedule maker", "item": "https://homeschoolaitutor.com/make/weekly-schedule/"}]}]}</script>
+<link rel="preload" href="../../fonts/BricolageGrotesque-normal-500-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../index.html">Homeschool<span>AI</span>Tutor</a>
+<nav class="nav" aria-label="Main"><a href="../../index.html#shop">Guides</a>
+<a href="../../placement-checks.html">Free placement checks</a>
+<a href="../../learn/index.html">Learn</a>
+<a href="../../blog/index.html">Blog</a>
+<a href="../../printables/index.html">Printables</a>
+<a href="../../start-here.html">Never used AI? Start here</a></nav></div></header>
+<main class="wrap ws">
+<div class="sub-hero">
+<p class="crumbs"><a href="../../index.html">Home</a> / Weekly schedule maker</p>
+<h1>Your homeschool week, filled in</h1>
+<p>Say who you teach, when, and how often. You get a full week back, with you in only one lesson at a time. Move or lock anything, then print it on one page.</p>
+</div>
+<noscript><p class="ws-note">This page builds the week in your browser, so it needs JavaScript turned on.</p></noscript>
+
+<form id="ws-form" novalidate hidden>
+<p class="ws-note">Nothing you type in this planner is sent or saved. Close or reload this page and it is gone, so print the week when you like it.</p>
+<p class="ws-examples"><span>Start with a made-up example:</span>
+<button type="button" class="ws-link" data-example="three">Three children, five days</button>
+<button type="button" class="ws-link" data-example="hour">One child, one hour a week</button></p>
+
+<div id="ws-errors" class="ws-errors" role="alert" tabindex="-1" hidden></div>
+
+<fieldset class="ws-step" id="ws-children"><legend>1. Children</legend>
+<p class="ws-help">First names or nicknames. You can leave them blank.</p>
+<div id="ws-child-rows"></div>
+<button type="button" class="ws-btn" id="ws-add-child">Add a child</button>
+</fieldset>
+
+<fieldset class="ws-step" id="ws-days"><legend>2. Teaching days and times</legend>
+<div class="ws-line">
+<label>Usual start <input type="time" id="ws-start" step="300" value="09:00"></label>
+<label>Usual finish <input type="time" id="ws-end" step="300" value="13:00"></label>
+</div>
+<p class="ws-help">Tick the days you teach. For a day with less time, pick "Different hours".</p>
+<div id="ws-day-rows"></div>
+<div class="ws-line ws-rest">
+<label class="ws-check"><input type="checkbox" id="ws-rest" checked> Keep a break clear every day</label>
+<span id="ws-rest-more" class="ws-line"><label>Break starts <input type="time" id="ws-rest-start" step="300" value="12:00"></label>
+<label>Minutes <input type="number" id="ws-rest-minutes" inputmode="numeric" min="5" max="240" step="5" value="30"></label></span>
+</div>
+</fieldset>
+
+<fieldset class="ws-step" id="ws-subjects"><legend>3. Subjects</legend>
+<p class="ws-help">The subjects and minutes filled in here are placeholders, not advice. "On their own" means you are free to teach someone else at that time.</p>
+<div id="ws-subject-rows"></div>
+<button type="button" class="ws-btn" id="ws-add-subject">Add a subject</button>
+</fieldset>
+
+<p class="ws-go"><button type="submit" class="copybtn ws-build">Build my week</button></p>
+</form>
+
+<section id="ws-result" hidden aria-labelledby="ws-result-title">
+<h2 class="big" id="ws-result-title" tabindex="-1">Your week</h2>
+<p id="ws-stale" class="ws-note" hidden>You changed the details above. <button type="button" class="ws-link" id="ws-rebuild">Build the week again</button> to use them.</p>
+<div id="ws-verdict"></div>
+<p id="ws-status" class="ws-status" role="status"></p>
+<p class="ws-tools"><button type="button" class="copybtn" id="ws-print">Print the week</button>
+<button type="button" class="ws-btn" id="ws-unlock-all" hidden>Unlock every block</button>
+<button type="button" class="ws-btn" id="ws-edit">Change the details</button></p>
+<p class="ws-help" id="ws-print-help">Prints sideways on US Letter or A4.</p>
+<ul class="ws-key"><li><span class="ws-chip k-each"></span>With you, one child</li><li><span class="ws-chip k-together"></span>With you, together</li><li><span class="ws-chip k-own"></span>On their own</li></ul>
+<p class="ws-help">Choose any lesson to move it or lock it in place.</p>
+<div id="ws-week" class="ws-week"></div>
+</section>
+
+<dialog id="ws-dialog" aria-labelledby="ws-dialog-title">
+<form method="dialog" id="ws-move">
+<h2 id="ws-dialog-title"></h2>
+<p id="ws-dialog-now"></p>
+<div class="ws-line"><label>Day <select id="ws-move-day"></select></label>
+<label>Start <select id="ws-move-start"></select></label></div>
+<p id="ws-dialog-none" class="ws-help" hidden>Nothing is open that day. A locked block, the break or a short day is in the way.</p>
+<p class="ws-help">The block is locked at the time you pick, and the rest of the week is fitted around it.</p>
+<div class="ws-buttons">
+<button type="submit" class="copybtn" value="move" id="ws-do-move">Put it here and lock it</button>
+<button type="submit" class="ws-btn" value="unlock" id="ws-do-unlock">Unlock it</button>
+<button type="submit" class="ws-btn" value="cancel" formnovalidate>Cancel</button></div>
+</form>
+</dialog>
+
+<section class="prose ws-about">
+<h2>How the week is made</h2>
+<ul>
+<li>You are never in two lessons at once. Children working on their own can overlap with your teaching.</li>
+<li>A subject taught several times a week is spread over as many days as it can be, with gaps between them where there is room.</li>
+<li>Lessons stay out of the break and inside the hours you gave for each day.</li>
+<li>The same details give the same week every time. It tries many arrangements, but not every possible one.</li>
+<li>If the week does not fit, it says so, with the minutes, and lists what was left out.</li>
+</ul>
+<p>Lessons run back to back unless you make them longer to allow for changing over. This page does not know your state's homeschool rules, so check those yourself for required subjects, days or hours.</p>
+<h2>If you would rather plan on paper</h2>
+<p>The <a href="../../printables/homeschool-weekly-planner.html">Homeschool Weekly Planner 2026-27</a> is a week on two pages, with room for every child and a Friday look-back. It is an 8-page US Letter PDF with empty write-in fields, so you can print as many copies as you need. It costs $8.99 on Etsy.</p>
+<p>Not sure what level to begin a subject at? The <a href="../../placement-checks.html">free placement checks</a> need no sign-up. Changing plans in January? Read the <a href="../../blog/homeschool-second-semester-reset/">second semester reset</a>.</p>
+</section>
+</main>
+<div id="ws-sheet" class="ws-sheet" aria-hidden="true"></div>
+<footer class="foot"><div class="wrap">
+<div><h3>Sold only on Etsy</h3>
+<p>Every guide is an instant download from our Etsy shop, HomeschoolAITutor. The guides are
+written with AI help, and you run them with an AI tutor of your choice.</p>
+<p><a href="https://homeschoolaitutor.etsy.com">Visit the Etsy shop</a></p>
+<p><a href="../../blog/index.html">Blog</a></p>
+<p>Questions: <a href="mailto:hello@homeschoolaitutor.com">hello@homeschoolaitutor.com</a></p>
+<p><a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div>
+<div><form class="subscribe" action="https://app.kit.com/forms/9983977/subscriptions" method="POST"><h3>Stay in the loop</h3><p>New guides and updates by email. Unsubscribe any time.</p><label class="sr" for="em">Email</label><input id="em" type="email" name="email_address" placeholder="you@example.com" required><button type="submit">Sign me up</button></form></div>
+<p class="subjects-all">Browse by subject: <a href='../../subjects/math.html'>Math</a> &middot; <a href='../../subjects/science.html'>Science</a> &middot; <a href='../../subjects/reading-and-writing.html'>Reading and writing</a> &middot; <a href='../../subjects/coding-and-media.html'>Coding and media</a> &middot; <a href='../../subjects/arts-and-making.html'>Arts and making</a> &middot; <a href='../../subjects/people-and-life.html'>People and life</a> &middot; <a href='../../subjects/history-and-the-world.html'>History and the world</a> &middot; <a href='../../subjects/work-and-career.html'>Work and career</a> &middot; <a href='../../subjects/home-and-hands.html'>Home and hands</a> &middot; <a href='../../subjects/food-and-drink.html'>Food and drink</a> &middot; <a href='../../subjects/mind-and-body.html'>Mind and body</a> &middot; <a href='../../subjects/music-and-art.html'>Music and art</a> &middot; <a href='../../subjects/ideas-and-science.html'>Ideas and science</a> &middot; <a href='../../subjects/college-admissions.html'>College admissions</a> &middot; <a href='../../subjects/ap-exams.html'>AP exams</a> &middot; <a href='../../subjects/graduate-school.html'>Graduate school</a> &middot; <a href='../../subjects/english-exams.html'>English exams</a> &middot; <a href='../../subjects/diplomas-credit-and-life.html'>Diplomas, credit and life</a></p>
+</div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7422966addd54beead21aba5c8c03657"}'></script>
+<script src="../../assets/site.js" defer></script>
+<script src="schedule.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>

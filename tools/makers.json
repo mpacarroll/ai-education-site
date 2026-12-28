@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "math-sheet",
+    "today": "Practice math facts",
+    "name": "Math sheet maker",
+    "makes": "math sheets",
+    "get": "A printed sheet of 20 to 60 problems, with the answer key on its own page. Add, subtract, multiply, divide or mix them.",
+    "suits": "A child who needs practice with certain facts, such as the 7s and 8s, or with a number range you set.",
+    "time": "About a minute. A sheet is ready when the page opens. Print it, or change it first.",
+    "alt": "A printed sheet titled Multiplication: 7s and 8s, with a name line, a date line and two columns of problems to answer."
+  },
+  {
+    "slug": "copywork",
+    "today": "Practice handwriting or spelling",
+    "name": "Copywork sheet maker",
+    "makes": "copywork sheets",
+    "get": "A ruled sheet to trace and copy, made from a short classic passage, your own words or a spelling list.",
+    "suits": "A child learning print letters, in one of three letter heights. Spelling lists have a left-handed layout.",
+    "time": "About a minute with a passage from the list. A little longer if you type your own words.",
+    "alt": "A ruled sheet with the first lines of a Robert Louis Stevenson poem in gray print letters to trace, and an empty line under each to copy it."
+  },
+  {
+    "slug": "reading-bingo",
+    "today": "Give a reader something new to try",
+    "name": "Reading bingo card maker",
+    "makes": "reading bingo cards",
+    "get": "A printed bingo card with a reading idea in each square. You can change any square but the free one.",
+    "suits": "Pre-readers with a grown-up, early readers, middle grades and teens. A co-op can print up to 30 cards, each with its own mix.",
+    "time": "About a minute. A card is ready when the page opens. Playing it takes as long as your family likes.",
+    "alt": "The top of a card titled Winter Reading Bingo. Squares say things like Read a joke and tell it to someone, around a gold free square."
+  },
+  {
+    "slug": "tutor-prompt",
+    "today": "Get help from an AI chat with today's lesson",
+    "name": "Tutor prompt builder",
+    "makes": "tutor prompts",
+    "get": "A prompt to paste into ChatGPT, Claude, Gemini or Copilot. It tells the AI to ask your child questions instead of giving answers.",
+    "suits": "A parent who has an account with one of those and will stay nearby. The finished prompt has not been through our test sessions, and an AI can still slip or be wrong.",
+    "time": "About 3 minutes to make the prompt. You choose a session of 10 minutes to an hour.",
+    "alt": "The start of a finished prompt, headed Rules for you as my tutor. The first rule is to ask before you tell and wait for my answer."
+  },
+  {
+    "slug": "weekly-schedule",
+    "today": "Plan the week",
+    "name": "Weekly schedule maker",
+    "makes": "weekly schedules",
+    "get": "A filled-in week on one printed page that never puts you in two lessons at once. You can move or lock any lesson.",
+    "suits": "A parent teaching one child or several, with some lessons together and some on their own.",
+    "time": "About 10 minutes to enter children, days and subjects. Two made-up examples show a finished week right away.",
+    "alt": "Part of a printed page titled Our week. Monday to Wednesday show timed lessons for a parent and for two of three made-up children, Ana and Ben."
+  }
+]

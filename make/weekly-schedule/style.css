@@ -1,0 +1,112 @@
+/* Weekly schedule maker. Colors come from ../../assets/site.css. */
+.ws{padding-bottom:20px;--good:#2E6B4F}
+.ws [hidden]{display:none}
+.ws button,.ws input,.ws select{font:inherit;color:inherit}
+.ws-help{font-size:15px;color:var(--muted);margin:0 0 12px;max-width:70ch}
+.ws-note{background:var(--sheet);border:1px solid var(--line);border-left:5px solid var(--pencil);border-radius:6px;padding:12px 16px;margin:0 0 16px;max-width:75ch}
+.ws-examples{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0 0 18px}
+.ws-link{background:none;border:0;padding:8px 0;color:var(--ink)!important;font-weight:700!important;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.ws-step{border:1px solid var(--line);border-radius:8px;background:var(--sheet);padding:6px 20px 20px;margin:0 0 20px;min-width:0}
+.ws-step legend{font-family:var(--display);font-weight:800;font-size:22px;color:var(--ink);padding:0 8px;margin-left:-8px}
+.ws input[type=text],.ws input[type=number],.ws input[type=time],.ws select{background:var(--paper);border:1px solid var(--muted);border-radius:5px;padding:9px 10px;min-height:44px;max-width:100%}
+.ws input[type=number]{width:84px}
+.ws input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--ink);flex:none}
+.ws [aria-invalid=true]{border:2px solid var(--margin)!important}
+.ws label{font-size:15px}
+.ws-line{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:0 0 14px}
+.ws-line label:not(.ws-check){display:grid;gap:4px}
+.ws-check{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:16px!important}
+.ws-rest{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.ws-rest .ws-line{margin:0}
+.ws-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:0 0 12px}
+.ws-row>label{display:grid;gap:4px}
+.ws-row input[type=text]{width:min(260px,64vw)}
+.ws-day{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;min-height:52px;border-top:1px solid var(--line);padding:4px 0}
+.ws-day .ws-check{width:130px}
+.ws-day .ws-line{margin:4px 0 6px}
+.ws-subject{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 6px;min-width:0}
+.ws-subject legend{float:left;width:100%;font-weight:700;padding:0;margin:0 0 6px}
+.ws-subject legend+*{clear:both}
+.ws-who{display:flex;flex-wrap:wrap;gap:0 18px;border:0;padding:0;margin:0 0 8px;min-width:0;align-items:center}
+.ws-who legend{float:left;font-size:15px;padding:0;margin-right:4px}
+.ws-btn{background:none;border:2px solid var(--ink);color:var(--ink)!important;border-radius:6px;padding:8px 14px;min-height:44px;font-weight:700!important;cursor:pointer}
+.ws-btn:disabled,.copybtn:disabled{opacity:.55;cursor:default}
+.ws-remove{border:0;background:none;padding:8px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:var(--muted)!important;cursor:pointer}
+.ws .copybtn{color:var(--pencil-ink);font-family:var(--display);font-weight:700;font-size:18px;min-height:48px}
+.ws-build{font-size:20px!important;padding:13px 26px!important}
+.ws-go{margin:0 0 34px}
+.ws-errors{border:2px solid var(--margin);border-radius:8px;background:var(--sheet);padding:14px 18px;margin:0 0 20px}
+.ws-errors p{font-weight:700;margin:0 0 6px}
+.ws-errors ul{margin:0;padding-left:20px}
+.ws-errors li{margin:4px 0}
+
+#ws-result{border-top:1px solid var(--line);padding-top:28px;scroll-margin-top:10px}
+#ws-result h2:focus{outline:none}
+.ws-verdict{border-left:5px solid var(--good);background:var(--sheet);padding:12px 16px;margin:0 0 12px;border-radius:6px;max-width:80ch}
+.ws-verdict.no{border-left-color:var(--margin)}
+.ws-verdict p{margin:0 0 8px}
+.ws-verdict p:last-child{margin:0}
+.ws-verdict ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ws-verdict strong{font-family:var(--display);font-size:19px}
+.ws-status{min-height:1.55em;margin:0 0 10px;font-weight:700}
+.ws-tools{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.ws-key{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;padding:0;margin:0 0 8px;font-size:15px}
+.ws-key li{display:flex;align-items:center;gap:8px}
+.ws-chip{width:8px;height:22px;border-radius:2px}
+.ws .k-each{--k:var(--pencil)}.ws .k-together{--k:var(--ink)}.ws .k-own{--k:#7FA08D}
+.ws-chip{background:var(--k)}
+
+.ws-week{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:24px 10px;margin:14px 0 30px}
+.ws-dayplan{display:grid;grid-row:span var(--rows,3);grid-template-rows:subgrid;row-gap:10px;align-content:start;min-width:0}
+.ws-dayplan h3{font-family:var(--display);font-weight:800;font-size:20px;color:var(--ink);margin:0;border-bottom:3px solid var(--ink);padding-bottom:4px}
+.ws-dayplan:only-child{max-width:460px}
+.ws-person h4{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ws-person h4 span{font-weight:400;color:var(--muted)}
+.ws-person{min-width:0}
+.ws-person ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ws-you{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:8px 9px;font-size:14.5px;line-height:1.35}
+.ws-you ul{gap:3px}
+.ws-gap{font-size:14px;color:var(--muted);padding:1px 9px}
+.ws-block{display:block;width:100%;text-align:left;background:var(--sheet);border:1px solid var(--line);border-left:6px solid var(--k);border-radius:5px;padding:6px 8px;min-height:44px;cursor:pointer;line-height:1.3;overflow-wrap:anywhere}
+.ws-block:hover{border-color:var(--ink);border-left-color:var(--k)}
+.ws-block b{display:block;font-size:16px}
+.ws-block small{display:block;font-size:14px;color:var(--muted)}
+.ws-block.locked{border-style:solid;border-color:var(--ink);border-left-color:var(--k);box-shadow:inset 0 0 0 1px var(--ink)}
+.ws-block .lock{color:var(--ink);font-weight:700}
+.ws-about{border-top:1px solid var(--line);margin-top:10px}
+
+.ws dialog{border:2px solid var(--ink);border-radius:10px;background:var(--sheet);color:var(--graphite);padding:22px;width:min(480px,calc(100vw - 24px))}
+.ws dialog::backdrop{background:rgba(10,20,15,.55)}
+.ws dialog h2{font-family:var(--display);font-size:24px;margin:0 0 4px;color:var(--ink);line-height:1.15;overflow-wrap:anywhere}
+.ws-buttons{display:flex;flex-wrap:wrap;gap:10px}
+
+@media (prefers-color-scheme:dark){.ws{--good:#7FC4A0}}
+@media (max-width:640px){
+  .ws-week{grid-template-columns:minmax(0,1fr);gap:30px}
+  .ws-dayplan{display:block}
+  .ws-person{margin-top:12px}
+  .ws-block{display:flex;flex-wrap:wrap;column-gap:10px;align-items:baseline}
+  .ws-block>span{min-width:2.9em}
+  .ws-step{padding-inline:14px}
+  .ws-day .ws-check{width:auto;flex:1 1 40%}
+}
+
+/* The printed page. It is laid out off screen at paper size so app.js can
+   measure it and pick the largest type that fits US Letter and A4 alike. */
+.ws-sheet{position:absolute;left:-9999px;top:0;width:10in;background:#fff;color:#000;font-size:11pt;line-height:1.28;visibility:hidden}
+.ws-sheet h2{font-family:var(--display);font-size:1.5em;line-height:1.1;margin:0 0 .3em;color:#000}
+.ws-sheet table{border-collapse:collapse;width:100%;table-layout:fixed}
+.ws-sheet th,.ws-sheet td{border:1px solid #555;padding:.25em .4em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.ws-sheet thead th{background:#E9EDE6;font-family:var(--display)}
+.ws-sheet tbody th{width:7.5em}
+.ws-sheet th:first-child{width:7.5em}
+.ws-sheet tr{break-inside:avoid}
+.ws-sheet p{margin:0;padding-left:3.1em;text-indent:-3.1em}
+.ws-sheet p span{display:inline-block;width:3.1em;text-indent:0;font-weight:700}
+.ws-sheet .foot-line{padding:0;text-indent:0;margin-top:.5em;font-size:.9em}
+@media print{
+  @page{size:landscape;margin:.4in}
+  body.ws-ready{background:#fff}
+  body.ws-ready>*:not(.ws-sheet){display:none}
+  body.ws-ready>.ws-sheet{position:static;margin:0 auto;visibility:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
