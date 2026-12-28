@@ -106,7 +106,7 @@ Yes, with one job in particular. A chat assistant is a tireless quiz partner. Yo
 
 It is less good at knowing whether your child is really learning, and it will happily do the work if asked. So the rule comes first: ask, do not tell. You can [copy our rules](/blog/how-to-let-your-homeschooler-use-chatgpt/) for free.
 
-Our course is called [How to Study](https://www.etsy.com/listing/4587754576), for about ages 11 to 15. It covers these five skills and several more, such as reading a textbook and asking for help well, in twelve weekly hours. It ends with your child writing and running a study plan of their own. It works alongside whatever else you teach, because the practice material is your child's real work.
+Our course is called [How to Study](https://homeschoolaitutor.etsy.com/listing/4587754576), for about ages 11 to 15. It covers these five skills and several more, such as reading a textbook and asking for help well, in twelve weekly hours. It ends with your child writing and running a study plan of their own. It works alongside whatever else you teach, because the practice material is your child's real work.
 
 ## Start this week
 

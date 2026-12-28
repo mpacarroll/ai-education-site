@@ -97,7 +97,7 @@ Sit beside them while they do it. If the assistant slips and offers a better ver
 
 At the end, read week 1 and week 4 side by side. Let your child find the difference before you say anything.
 
-If you would like the next step planned for you, our course is [Write Like You Mean It](https://www.etsy.com/listing/4585370955): twelve weeks for about ages 10 to 16, one hour a week. It goes from sentences to stories, persuasion and one finished piece, with the same rule about AI. If your child is younger, or if spelling and punctuation are what stop them, [the grammar course](https://www.etsy.com/listing/4585383204) is for about ages 8 to 12.
+If you would like the next step planned for you, our course is [Write Like You Mean It](https://homeschoolaitutor.etsy.com/listing/4585370955): twelve weeks for about ages 10 to 16, one hour a week. It goes from sentences to stories, persuasion and one finished piece, with the same rule about AI. If your child is younger, or if spelling and punctuation are what stop them, [the grammar course](https://homeschoolaitutor.etsy.com/listing/4585383204) is for about ages 8 to 12.
 
 ## When it is more than reluctance
 
