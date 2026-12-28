@@ -18,11 +18,13 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools" / "free")]
 import build_blog  # noqa: E402
+import build_ap  # noqa: E402
 import build_free  # noqa: E402
 import make_pdfs  # noqa: E402
 
 FREE = ROOT / "free"
 SLUGS = [p["slug"] for p in build_free.PRINTABLES]
+AP = build_ap.META["slug"]
 MARGIN = 0.4  # inches
 
 
@@ -44,7 +46,7 @@ class Page(HTMLParser):
 
 
 def pages() -> dict[str, Path]:
-    return {"": FREE / "index.html", **{slug: FREE / slug / "index.html" for slug in SLUGS}}
+    return {"": FREE / "index.html", **{slug: FREE / slug / "index.html" for slug in [*SLUGS, AP]}}
 
 
 def run(*args: str) -> str:
@@ -53,7 +55,7 @@ def run(*args: str) -> str:
 
 def snapshot() -> dict[str, bytes]:
     files = [p for p in FREE.rglob("*") if p.is_file()]
-    return {str(p.relative_to(ROOT)): p.read_bytes() for p in [*files, ROOT / "sitemap.xml", ROOT / "printables/index.html"]}
+    return {str(p.relative_to(ROOT)): p.read_bytes() for p in [*files, ROOT / "sitemap.xml", ROOT / "printables/index.html", ROOT / "subjects/ap-exams.html"]}
 
 
 class FreePagesTest(unittest.TestCase):
@@ -63,13 +65,15 @@ class FreePagesTest(unittest.TestCase):
         self.assertEqual(snapshot(), before)
 
     def test_blog_build_restores_everything_after_a_catalog_publish(self):
-        # A publish deletes free/ and replaces sitemap.xml and printables/index.html.
+        # A publish deletes free/ and replaces sitemap.xml, printables/index.html and subjects/ap-exams.html.
         before = snapshot()
         shutil.rmtree(FREE)
         sitemap = ROOT / "sitemap.xml"
         sitemap.write_text("".join(x for x in before["sitemap.xml"].decode().splitlines(True) if "/free/" not in x), encoding="utf-8")
         index = ROOT / "printables" / "index.html"
         index.write_text(before["printables/index.html"].decode().replace(build_free.INDEX_LINK, ""), encoding="utf-8")
+        subject = ROOT / "subjects" / "ap-exams.html"
+        subject.write_text(before["subjects/ap-exams.html"].decode().replace(build_ap.SUBJECT_LINK, ""), encoding="utf-8")
         try:
             build_blog.build()
             self.assertEqual(snapshot(), before)
@@ -95,7 +99,7 @@ class FreePagesTest(unittest.TestCase):
             self.assertEqual(page.meta("og:title"), title)
             self.assertEqual(page.meta("og:description"), description)
             self.assertTrue(page.meta("og:image"))
-        self.assertEqual((len(titles), len(descriptions)), (4, 4))
+        self.assertEqual((len(titles), len(descriptions)), (5, 5))
 
     def test_every_link_and_file_resolves_inside_the_site(self):
         for slug, path in pages().items():
@@ -143,9 +147,12 @@ class FreePagesTest(unittest.TestCase):
             main, crumbs = json.loads(raw[0])["@graph"]
             self.assertEqual(main["url"], build_free.url(slug))
             self.assertNotRegex(raw[0], r"[Rr]ating|[Rr]eview|Offer")
-            for work in [main] if slug else main["hasPart"]:
+            for work in main.get("hasPart", [main]):
+                if work["@type"] == "CollectionPage":
+                    self.assertEqual(work["url"], build_free.url(AP))
+                    continue
                 self.assertIs(work["isAccessibleForFree"], True)
-                for link in (work["image"], work["encoding"]["contentUrl"]):
+                for link in filter(None, (work.get("image"), work["encoding"]["contentUrl"])):
                     self.assertTrue((ROOT / urlsplit(link).path.lstrip("/")).is_file(), link)
             for n, crumb in enumerate(crumbs["itemListElement"], 1):
                 self.assertEqual(crumb["position"], n)
@@ -155,7 +162,7 @@ class FreePagesTest(unittest.TestCase):
         locs = re.findall(r"<loc>(.*?)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         for slug in pages():
             self.assertEqual(locs.count(build_free.url(slug)), 1, slug)
-        self.assertEqual(sum("/free/" in loc for loc in locs), 4)
+        self.assertEqual(sum("/free/" in loc for loc in locs), 5)
         index = (ROOT / "printables" / "index.html").read_text(encoding="utf-8")
         self.assertEqual(index.count(build_free.INDEX_LINK), 1)
 
