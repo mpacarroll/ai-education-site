@@ -242,6 +242,14 @@ test('typed words: accents, marks, two words, lists pasted with numbers', () => 
   assert.equal(W.build({ text: 'x'.repeat(5000), size: 'large', level: 'easy', number: 1 }).out[0].why, 'long');
 });
 
+test('spelling words typed on one line are not joined without a word (hq#2949)', () => {
+  const said = (text) => W.together(W.build({ text, size: 'medium', level: 'easy', number: 5 }).words);
+  assert.match(said('cat dog fish\nsnail'), /^In the grid as one word: cat dog fish is CATDOGFISH\. If you meant separate words, put a comma/);
+  assert.match(said('ice cream'), /ice cream is ICECREAM/);
+  assert.equal(said("cat, dog, don't, well-known"), '');
+  assert.match(fs.readFileSync(path.join(HERE, 'page.js'), 'utf8'), /W\.together\(p\.words\)/);
+});
+
 test('the blocked list is long enough to matter and is not readable in any page file', () => {
   assert.ok(RUDE.length > 100);
   for (const w of RUDE) assert.match(w, /^[A-Z]{3,}$/);

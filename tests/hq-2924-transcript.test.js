@@ -11,6 +11,7 @@ const read = (f) => fs.readFileSync(path.join(folder, f), 'utf8');
 
 function made(rows, over) {
   const s = T.blank();
+  s.student.name = 'Test Student';
   s.years = [{ label: '9th grade', span: '', courses: rows.map(([credit, grade, kind, subject], i) => ({ title: 'Course ' + i, subject: subject || 'Math', credit: String(credit), grade: String(grade), kind: kind || 'regular' })) }];
   return Object.assign(s, over);
 }
