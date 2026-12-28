@@ -10,6 +10,16 @@
     "alt": "A printed sheet titled Multiplication: 7s and 8s, with a name line, a date line and two columns of problems to answer."
   },
   {
+    "slug": "flash-cards",
+    "today": "Learn a list by heart",
+    "name": "Flash card maker",
+    "makes": "flash cards",
+    "get": "Cards to cut out, with the front and back you type, or a times table. Backs are laid out to land behind their fronts, or beside them to fold over.",
+    "suits": "A child learning words, facts or a times table. It works with two-sided printers and with ones that print one side.",
+    "time": "About 2 minutes to paste a list. An example set is ready when the page opens. Cutting takes longer.",
+    "alt": "The top of a printed sheet of cards with gray cut lines. The cards say aqua, terra, luna and stella in large bold letters."
+  },
+  {
     "slug": "copywork",
     "today": "Practice handwriting or spelling",
     "name": "Copywork sheet maker",
