@@ -53,7 +53,7 @@ PRINTABLES = [
             "<strong>A tracker with 14 rows and 31 days.</strong> Write a subject, a habit or a child's name on each row and check off the days. Weekends are shaded, and the last column is for a total.",
         ],
         "use": "Print the month page and put it where everyone passes it. Write in appointments and days off first, then the school days that are left. Keep the tracker in a folder and fill it in at the end of each day.",
-        "paid": [("Spring 2027 Term Planner", "4616709395"), ("Attendance and Hours Log", "4616719958")],
+        "paid": [("Spring 2027 Term Planner (March to June)", "4616709395"), ("Attendance and Hours Log", "4616719958")],
     },
     {
         "slug": "homeschool-weekly-planner",

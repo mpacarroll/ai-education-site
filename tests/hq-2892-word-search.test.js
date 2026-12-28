@@ -252,8 +252,8 @@ test('the blocked list is long enough to matter and is not readable in any page 
 test('what the page says about the printable matches its own page, and links and ids exist', () => {
   const page = fs.readFileSync(path.join(HERE, 'index.html'), 'utf8');
   const shop = fs.readFileSync(path.join(HERE, '../../printables/word-study-practice-pages.html'), 'utf8');
-  assert.ok(page.includes('sort, build and write pages for spelling patterns, with a words-I-own list and a weekly check. A 10-page US Letter PDF, $7.00 on Etsy.'));
-  for (const said of ['<p>Sort, build and write pages for spelling patterns, with a words-I-own list and a weekly check.</p>', 'A 10-page PDF', 'US Letter PDF', '>$7.00<', 'Buy on Etsy']) assert.ok(shop.includes(said), said);
+  assert.ok(page.includes('weekly word lists, a word sort, dictation, a personal word collection and a review check. You choose the words. A 10-page US Letter PDF, $7.00 on Etsy.'));
+  for (const said of ['<p>Weekly word lists, a word study sheet, a word sort, dictation, a personal word collection, a review check and a term review. You choose the words.</p>', 'A 10-page PDF', 'US Letter PDF', '>$7.00<', 'Buy on Etsy']) assert.ok(shop.includes(said), said);
   assert.equal(page.split('word-study-practice-pages').length, 2);
   for (const [, link] of page.matchAll(/(?:href|src)=["']([^"'#:]+)["'#]/g)) assert.ok(fs.existsSync(path.join(HERE, link)), link);
   const ids = [...page.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1]);
