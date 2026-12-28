@@ -8,6 +8,10 @@ and published by its `tools/publish_site.sh`. No paid course content is here.
 
 Not affiliated with any employer.
 
+## Free makers
+
+`make/index.html` lists the makers whose folder is in the repo, and does not exist while there are none. After adding or removing one, run `python3 tools/build_make.py` and commit the result. The words are in `tools/makers.json`, the pictures in `make/pictures/`. A catalog publish must keep `make/`: check that `tools/publish_site.sh` in the private repo does.
+
 ## Blog
 
 Posts are Markdown files in `posts/`. This site is static HTML on GitHub Pages, so the blog is compiled into `blog/` and committed.
