@@ -104,7 +104,7 @@ class BlogBuildTest(unittest.TestCase):
             sitemap.count("<loc>https://homeschoolaitutor.com/blog/how-to-let-your-homeschooler-use-chatgpt/</loc>"),
             1,
         )
-        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 4)
+        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 9)
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="blog/index.html">Blog</a>', home)
         nested = (ROOT / "packs" / "psat-prep-12wk.html").read_text(encoding="utf-8")
@@ -143,7 +143,28 @@ class BlogBuildTest(unittest.TestCase):
         build_blog.build()
         self.assertEqual(POST.read_text(encoding="utf-8"), before)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sitemap.count("/blog/"), 4)
+        self.assertEqual(sitemap.count("/blog/"), 9)
+
+    def test_january_posts_link_real_pages_and_recorded_listings(self):
+        # hq#2573. Every internal link opens a page that exists, and each post offers a next step.
+        listings = set()
+        for page in [*ROOT.glob("packs/*.html"), *ROOT.glob("subjects/*.html"), ROOT / "index.html"]:
+            listings |= set(re.findall(r"etsy\.com/listing/(\d+)", page.read_text(encoding="utf-8")))
+        for slug in (
+            "homeschool-second-semester-reset",
+            "start-homeschooling-mid-year",
+            "ap-exam-study-plan-january-to-may",
+            "catch-up-in-math-second-semester",
+            "teach-middle-schooler-how-to-study",
+        ):
+            src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
+            for path in re.findall(r"(?:\]\(|href=\")(/[^)\"]*)", src):
+                target = ROOT / path.strip("/")
+                target = target / "index.html" if path.endswith("/") else target
+                self.assertTrue(target.is_file(), f"{slug}: {path}")
+            for listing in re.findall(r"etsy\.com/listing/(\d+)", src):
+                self.assertIn(listing, listings, slug)
+            self.assertIn('class="cta"', src, slug)
 
     def test_chatgpt_rules_post_links(self):
         page = (ROOT / "blog" / "how-to-let-your-homeschooler-use-chatgpt" / "index.html").read_text(
