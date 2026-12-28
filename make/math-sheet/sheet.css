@@ -1,0 +1,86 @@
+/* Math sheet maker (hq#2823). Site colors and type come from assets/site.css.
+   A sheet is drawn in units of --u: 1/96 inch on paper, and a share of the
+   preview width on screen, so the preview is a true miniature of the page. */
+.ms-intro{padding-block:36px 6px}
+.ms-intro h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
+.ms-lede{font-size:19px;margin:0 0 14px;color:var(--muted)}
+.ms-tool{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:36px;align-items:start;padding-bottom:30px}
+.ms-form fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 14px;min-width:0}
+.ms-form legend{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);float:left;width:100%;padding:0;margin:0 0 10px}
+.ms-form legend+*{clear:both}
+.ms-form [hidden],.ms-error[hidden]{display:none}
+.ms-label{display:block;font-weight:700;font-size:16px;margin:0 0 6px}
+.ms-help{font-size:15px;color:var(--muted);margin:6px 0 12px}
+.ms-error{color:#A8281C;font-weight:700;font-size:16px;margin:8px 0}
+.ms-error:empty{display:none}
+.ms-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ms-chip{position:relative;display:inline-flex}
+.ms-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ms-chip span{min-width:44px;min-height:44px;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--muted);border-radius:6px;background:var(--sheet)}
+.ms-wide span{padding-inline:15px}
+.ms-chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
+.ms-chip input:focus-visible+span{outline:3px solid var(--pencil);outline-offset:2px}
+.ms-range{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 12px}
+.ms-range .ms-label{margin:0}
+.ms-pair{display:flex;align-items:center;gap:8px}
+.ms-range input,.ms-coderow input{font:inherit;color:var(--graphite);background:var(--sheet);border:2px solid var(--muted);border-radius:6px;padding:8px 10px;min-height:44px}
+.ms-range input{width:78px}
+.ms-range input[aria-invalid="true"],.ms-coderow input[aria-invalid="true"]{border-color:#C0392B}
+.ms-check{display:flex;align-items:center;gap:10px;min-height:44px}
+.ms-check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--ink)}
+.ms-actions{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
+.ms-actions .copybtn{font-size:18px;padding:12px 30px;min-height:48px}
+.ms-second{font-family:var(--display);font-weight:700;font-size:16px;min-height:48px;padding:10px 18px;border-radius:6px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.ms-side h2,.ms-code h2{font-family:var(--display);color:var(--ink);font-size:26px;margin:0 0 6px}
+.ms-status{margin:0 0 12px;min-height:1.55em;color:var(--muted)}
+.ms-more{border-top:1px solid var(--line);padding-top:28px}
+.ms-code{max-width:46rem}
+.ms-coderow{display:flex;flex-wrap:wrap;gap:10px}
+.ms-coderow input{flex:1 1 260px;min-width:0;font-family:var(--mono);font-size:16px}
+@media (prefers-color-scheme:dark){.ms-error{color:#FF9C8F}.ms-range input[aria-invalid="true"],.ms-coderow input[aria-invalid="true"]{border-color:#FF9C8F}}
+@media (max-width:520px){.ms-range{gap:6px}.ms-range input{width:68px}.ms-pair{gap:6px}}
+@media (max-width:900px){.ms-tool{grid-template-columns:minmax(0,1fr)}}
+
+/* The paper. 698 units is the narrower printable width (A4, half inch margins). */
+.ms-pages{display:grid;gap:22px;max-width:794px}
+.ms-frame{container-type:inline-size;background:#FFF;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.ms-page{--u:calc(100cqw / 794);display:flex;flex-direction:column;padding:calc(48 * var(--u));aspect-ratio:794/1080;color:#000;background:#FFF;font-size:calc(16 * var(--u));line-height:1.25;overflow:hidden}
+.ms-head{height:calc(100 * var(--u));flex:none}
+.ms-title{font-family:var(--display);font-weight:700;font-size:calc(22 * var(--u));margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.ms-title small{font-family:var(--body);font-weight:400;font-size:calc(13 * var(--u))}
+.ms-lines{display:flex;gap:calc(24 * var(--u));margin:calc(16 * var(--u)) 0 0;font-size:calc(16 * var(--u))}
+.ms-lines span{display:flex;align-items:flex-end;gap:calc(8 * var(--u));flex:3}
+.ms-lines span+span{flex:2}
+.ms-lines span::after{content:"";flex:1;border-bottom:calc(1.2 * var(--u)) solid #000}
+.ms-note{margin:calc(8 * var(--u)) 0 0;font-size:calc(14 * var(--u))}
+/* Arial here because the site font draws a slash through zero, which a child can misread. */
+.ms-list{font-family:Arial,Helvetica,"Liberation Sans",sans-serif;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:calc(var(--row) * var(--u));column-gap:calc(20 * var(--u))}
+.ms-list li{display:flex;align-items:flex-start;break-inside:avoid;font-size:calc(var(--size) * var(--u));white-space:nowrap;min-width:0}
+.ms-num{flex:none;width:2.6em;font-size:.68em;line-height:1.84;color:#444}
+.ms-tight{column-gap:calc(12 * var(--u))}
+.ms-tight .ms-num{width:1.75em}
+.ms-blank{flex:1;max-width:8em;align-self:flex-start;height:1.2em;margin-left:.4em;border-bottom:calc(1.2 * var(--u)) solid #000}
+.ms-stack{display:inline-block;text-align:right;min-width:3.2em}
+.ms-stack span{display:block}
+.ms-stack .ms-low{display:flex;justify-content:space-between;gap:.5em;border-bottom:calc(1.6 * var(--u)) solid #000}
+.ms-long{display:inline-flex;align-items:baseline;padding-top:.15em}
+.ms-house{position:relative;margin-left:.18em;padding:.05em .3em 0 .5em;border-top:calc(1.6 * var(--u)) solid #000}
+.ms-house::before{content:"";position:absolute;left:0;top:calc(-1.6 * var(--u));bottom:-.05em;width:.3em;border-right:calc(1.6 * var(--u)) solid #000;border-radius:0 100% 100% 0/0 50% 50% 0}
+.ms-answer{font-weight:700}
+.ms-foot{margin:auto 0 0;padding-top:calc(6 * var(--u));display:flex;justify-content:space-between;font-size:calc(11 * var(--u));color:#333}
+.ms-foot b{font-family:var(--mono);font-weight:400;font-size:calc(12 * var(--u));color:#000}
+.ms-paperonly{display:none}
+
+@page{margin:.5in}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#FFF;margin:0;padding:0}
+  .top,.foot,.ms-intro,.ms-form,.ms-more,.ms-side>h2,.ms-status,noscript,.sr{display:none}
+  main,.ms-tool,.ms-side,.ms-pages{display:block;margin:0;padding:0;max-width:none}
+  .ms-frame{container-type:normal;border:0;box-shadow:none;break-after:page;break-inside:avoid}
+  .ms-frame:last-child{break-after:auto}
+  .ms-page{--u:1px;padding:0;aspect-ratio:auto;height:930px;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .ms-nokey .ms-iskey{display:none}
+  .ms-paperonly{display:block;color:#000}
+}
+.ms-nokey .ms-iskey{display:none}
