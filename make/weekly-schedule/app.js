@@ -70,7 +70,7 @@
   }
   function removeChild(c, i) {
     children.splice(i, 1);
-    subjects.forEach(function (s) { s.who = s.who.filter(function (id) { return id !== c.id; }); });
+    W.whoAfter(subjects, children).forEach(function (who, n) { subjects[n].who = who; });
     changed(); drawChildren(); drawSubjects();
     $('ws-child-' + children[Math.min(i, children.length - 1)].id).focus();
   }

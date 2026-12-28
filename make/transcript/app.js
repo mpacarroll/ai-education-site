@@ -428,6 +428,10 @@
     dirty = false;
     say('Your browser is saving ' + name + '. Check that it is in your downloads before you close this page.');
   }
+  /* Undo goes away at the next key press, so typing that was never saved is asked about first. */
+  function mayReplace(what) {
+    return !(dirty && anything()) || window.confirm(what + ' takes the place of what you typed. Go on?');
+  }
   function replace(next, words) {
     if (anything()) remember();
     state = next; asked = false;
@@ -441,6 +445,7 @@
     file.text().then(function (text) {
       var got = T.fromFile(text);
       if (got.error) { no(got.error); return; }
+      if (!mayReplace('The saved file')) return;
       replace(got.state, 'Your saved transcript is open.');
       dirty = false;
     }, function () { no('Your browser could not read that file. Try choosing it again.'); });
@@ -453,7 +458,7 @@
   document.querySelectorAll('[data-save]').forEach(function (b) { b.addEventListener('click', save); });
   $('tr-open').addEventListener('click', function () { $('tr-file').click(); });
   $('tr-file').addEventListener('change', function () { var f = this.files[0]; this.value = ''; if (f) openFile(f); });
-  $('tr-example').addEventListener('click', function () { replace(T.example(), 'This is a made-up student.'); dirty = false; });
+  $('tr-example').addEventListener('click', function () { if (!mayReplace('The example')) return; replace(T.example(), 'This is a made-up student.'); dirty = false; });
   $('tr-clear').addEventListener('click', function () { replace(T.blank(), 'Everything was cleared.'); dirty = before.length > 0; });
   $('tr-undo').addEventListener('click', function () {
     if (!before.length) return;

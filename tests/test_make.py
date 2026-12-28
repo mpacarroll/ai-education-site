@@ -84,6 +84,12 @@ class MakeTest(unittest.TestCase):
                 target = target / "index.html" if target.is_dir() else target
                 self.assertTrue(target.is_file(), f"{rel} links to {url}, which is not in the repo")
 
+    def test_every_maker_names_the_seller_as_publisher(self):
+        """A catalog publish does not rebuild these pages, so an old name here would stay."""
+        for path in sorted((ROOT / "make").rglob("index.html")):
+            names = re.findall(r'"@type": ?"Organization", ?"name": ?"([^"]*)"', path.read_text(encoding="utf-8"))
+            self.assertEqual(set(names), {"MC AI Studio LLC"}, path.parent.name)
+
     def test_every_test_file_has_a_name_the_workflow_runs(self):
         """unittest passes over a Python file with any other kind of name, without a word."""
         for path in (ROOT / "tests").rglob("*.py"):

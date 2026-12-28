@@ -55,6 +55,15 @@
     return errors;
   }
 
+  /* Who takes each subject once a child is gone. With one child left the page has no "Who"
+     boxes, so that child takes every subject. An empty list there could not be put right. */
+  function whoAfter(subjects, children) {
+    var left = children.map(function (c) { return c.id; });
+    return subjects.map(function (s) {
+      return left.length === 1 ? left.slice() : s.who.filter(function (id) { return left.indexOf(id) >= 0; });
+    });
+  }
+
   /* One session per lesson: a subject taught to each child gives each child a set. */
   function expand(input) {
     var bit = {}, groups = [], sessions = [];
@@ -345,5 +354,5 @@
     return starts;
   }
 
-  return { build: build, validate: validate, openStarts: openStarts, childName: childName, DAY_NAMES: DAY_NAMES, LIMITS: LIMITS, STEP: STEP };
+  return { build: build, validate: validate, openStarts: openStarts, whoAfter: whoAfter, childName: childName, DAY_NAMES: DAY_NAMES, LIMITS: LIMITS, STEP: STEP };
 });

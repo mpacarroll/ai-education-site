@@ -213,6 +213,12 @@ test('bad input is refused in plain words', () => {
   assert.match(messages({ subjects: [{ id: 'm', name: ' ', who: [], how: 'each', times: 0, minutes: 33 }] }), /needs a name.*check who.*1 to 14.*5 to 240/);
 });
 
+test('removing children never leaves a subject nobody takes and no box to fix it', () => {
+  const subjects = [{ who: ['a', 'b'] }, { who: ['a'] }, { who: ['a', 'b', 'c'] }];
+  assert.deepEqual(W.whoAfter(subjects, [{ id: 'b' }, { id: 'c' }]), [['b'], [], ['b', 'c']]);
+  assert.deepEqual(W.whoAfter([{ who: ['b'] }, { who: [] }, { who: ['b', 'c'] }], [{ id: 'c' }]), [['c'], ['c'], ['c']]);
+});
+
 test('nothing on the page sends or stores what a parent types', () => {
   const code = ['app.js', 'schedule.js'].map((f) => fs.readFileSync(path.join(folder, f), 'utf8')).join('\n');
   for (const word of ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'localStorage', 'sessionStorage', 'indexedDB', 'document.cookie', 'innerHTML', 'Date.now', 'Math.random']) {

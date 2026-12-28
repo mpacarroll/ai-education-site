@@ -284,7 +284,7 @@
   $('sd-add').addEventListener('click', function () { addBreak(D.blankBreak()).querySelector('input').focus(); });
   $('sd-example').addEventListener('click', function () {
     read();
-    var used = JSON.stringify(state) !== JSON.stringify(D.blank(state.today)) && state.title !== D.example().title;
+    var now = JSON.stringify(state), used = now !== JSON.stringify(D.blank(state.today)) && now !== JSON.stringify(D.example());
     if (used && !window.confirm('The example takes the place of what you typed. Go on?')) return;
     reset(D.example(), '');
     submit();
