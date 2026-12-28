@@ -291,7 +291,7 @@
   }
   function used(test) { return result.courses.some(test); }
   function end() {
-    var e = el('div', 'end'), sums = el('div', 'sums'), t = result.totals, a = el('div'), b = el('div'), dl = el('dl'), ds = el('dl', result.subjects.length > 4 ? 'two' : '');
+    var e = el('div', 'end'), sums = el('div', 'sums'), t = result.totals, a = el('div'), b = el('div'), dl = el('dl'), ds = el('dl', result.subjects.length > 4 && !result.subjects.some(function (s) { return s.progress; }) ? 'two' : '');
     function line(d, name, value, math) { var x = el('div'); x.append(el('dt', '', name), el('dd', '', value)); if (math) x.append(el('dd', 'math', math)); d.append(x); }
     a.append(el('h4', '', 'Summary'));
     line(dl, 'Credits earned', credits(t.earned));
