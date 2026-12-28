@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Word Search Maker for Spelling Words</title><meta name='description' content='Turn a spelling list of up to 20 words into a word search with an answer page, then print it on Letter or A4. Free, no sign-up.'><link rel='canonical' href='https://homeschoolaitutor.com/make/word-search/'><meta property='og:url' content='https://homeschoolaitutor.com/make/word-search/'><meta property='og:type' content='website'><meta property='og:title' content='Free Word Search Maker for Spelling Words'><meta property='og:description' content='Turn a spelling list of up to 20 words into a word search with an answer page, then print it on Letter or A4. Free, no sign-up.'><meta property='og:site_name' content='HomeschoolAITutor'><meta property='og:image' content='https://homeschoolaitutor.com/og.png'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'><meta name='twitter:card' content='summary_large_image'><meta name='twitter:title' content='Free Word Search Maker for Spelling Words'><meta name='twitter:description' content='Turn a spelling list of up to 20 words into a word search with an answer page, then print it on Letter or A4. Free, no sign-up.'><meta name='twitter:image' content='https://homeschoolaitutor.com/og.png'><script type='application/ld+json'>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word search maker", "url": "https://homeschoolaitutor.com/make/word-search/", "description": "Turn a spelling list of up to 20 words into a word search with an answer page, then print it on Letter or A4. Free, no sign-up.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "The 12-Week AI-Tutor Guides", "url": "https://homeschoolaitutor.com/"}}</script><meta name='p:domain_verify' content='b7b54350f8a1e7ab78636dd2a79082ac'>
+<link rel="preload" href="../../fonts/BricolageGrotesque-normal-500-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="search.css" id="ws-css"></head><body>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../index.html">Homeschool<span>AI</span>Tutor</a>
+<nav class="nav" aria-label="Main"><a href="../../index.html#shop">Guides</a>
+<a href="../../placement-checks.html">Free placement checks</a>
+<a href="../../learn/index.html">Learn</a>
+<a href="../../blog/index.html">Blog</a>
+<a href="../../printables/index.html">Printables</a>
+<a href="../../start-here.html">Never used AI? Start here</a></nav></div></header>
+<main>
+<div class="wrap ws-intro"><h1>Word search maker</h1>
+<p class="ws-lede">Turn this week's spelling list into a word search with an answer page, then print it. Free, with no sign-up.</p></div>
+<noscript><div class="wrap"><p class="ws-error">This maker needs JavaScript, which is turned off in your browser. Turn it on and reload the page.</p></div></noscript>
+<div class="wrap ws-tool">
+<form class="ws-form" id="ws-form" novalidate autocomplete="off">
+<fieldset><legend>Words</legend>
+<label class="ws-label" for="ws-words">Up to 20 words</label>
+<textarea id="ws-words" rows="10" spellcheck="true" aria-describedby="ws-words-help">snail
+paint
+chain
+braid
+waist
+faith
+trail
+claim
+grain
+afraid</textarea>
+<p class="ws-help" id="ws-words-help">One word to a line, or commas between them. These ten are an example, so type over them or paste your own.</p>
+<button class="ws-second" type="button" id="ws-clear">Clear the words</button>
+<div id="ws-out" role="status"></div></fieldset>
+<fieldset><legend>Grid size</legend>
+<label class="ws-opt"><input type="radio" name="size" value="small"><span>Small, 10 by 10</span></label>
+<label class="ws-opt"><input type="radio" name="size" value="medium" checked><span>Medium, 14 by 14</span></label>
+<label class="ws-opt"><input type="radio" name="size" value="large"><span>Large, 18 by 18</span></label></fieldset>
+<fieldset><legend>Directions</legend>
+<label class="ws-opt"><input type="radio" name="level" value="easy" checked><span>Easy: across and down</span></label>
+<label class="ws-opt"><input type="radio" name="level" value="hard"><span>Hard: all eight, with diagonal and backward</span></label></fieldset>
+<fieldset><legend>Page</legend>
+<label class="ws-label" for="ws-title">Title</label><input id="ws-title" type="text" maxlength="40" value="Word Search">
+<div class="ws-gap"><label class="ws-opt"><input type="radio" name="paper" value="letter" checked><span>US Letter</span></label>
+<label class="ws-opt"><input type="radio" name="paper" value="a4"><span>A4</span></label></div>
+<label class="ws-opt"><input type="checkbox" id="ws-key" checked><span>Print the answers, on their own page</span></label></fieldset>
+<fieldset><legend>Puzzle number</legend>
+<label class="ws-label" for="ws-number">1 to 9999</label><input id="ws-number" type="number" inputmode="numeric" min="1" max="9999" step="1" aria-describedby="ws-number-help">
+<p class="ws-error" id="ws-number-error" role="alert"></p>
+<p class="ws-help" id="ws-number-help">The number is printed at the bottom of the page. The same words, size, directions and number make the same puzzle again.</p></fieldset>
+<div class="ws-actions"><button class="copybtn" type="submit" id="ws-print">Print</button>
+<button class="ws-second" type="button" id="ws-again">New puzzle</button></div>
+<p class="ws-help">In the print window, choose the same paper and 100 percent scale. You can also save it as a PDF there.</p>
+</form>
+<section class="ws-side" aria-labelledby="ws-preview"><h2 id="ws-preview">Preview</h2>
+<p class="ws-status" id="ws-status" role="status"></p>
+<div id="ws-pages" class="ws-pages"></div></section>
+</div>
+<div class="wrap ws-more"><div class="prose">
+<h2>How words go in the grid</h2>
+<ul><li>Each listed word is in the grid exactly once, counting every direction. The other letters never spell a listed word a second time.</li>
+<li>When one word is inside another, such as cat in catch, the child finds cat inside catch. It does not get a second place.</li>
+<li>If that would put a word in the grid twice, or backward in an easy puzzle, the word is left out and the page tells you which one and why.</li>
+<li>The grid leaves out spaces, hyphens, apostrophes and accents: ice cream is ICECREAM and caf&eacute; is CAFE. The Spanish &ntilde; stays, because it is its own letter. The word list keeps your spelling.</li>
+<li>The other letters are checked against a list of rude words, mostly English, so they do not spell one in any direction. No list is complete, so look the page over before you hand it out. Words you type yourself are not checked.</li></ul>
+<h2>What this page keeps</h2>
+<p>Your browser makes the puzzle. Your words are not sent to us or saved, so keep the list and the puzzle number if you want the same page again. Like the rest of this site, the page has a cookieless visit counter, described in the <a href="../../privacy/">privacy policy</a>.</p>
+<h2>More for spelling</h2>
+<p><a href="../../printables/word-study-practice-pages.html">Word Study Practice Pages</a>: sort, build and write pages for spelling patterns, with a words-I-own list and a weekly check. A 10-page US Letter PDF, $7.00 on Etsy.</p>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div><h3>Sold only on Etsy</h3>
+<p>Every guide is an instant download from our Etsy shop, HomeschoolAITutor. The guides are
+written with AI help, and you run them with an AI tutor of your choice.</p>
+<p><a href="https://homeschoolaitutor.etsy.com">Visit the Etsy shop</a></p>
+<p><a href="../../blog/index.html">Blog</a></p>
+<p>Questions: <a href="mailto:hello@homeschoolaitutor.com">hello@homeschoolaitutor.com</a></p>
+<p><a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div>
+<div><form class="subscribe" action="https://app.kit.com/forms/9983977/subscriptions" method="POST"><h3>Stay in the loop</h3><p>New guides and updates by email. Unsubscribe any time.</p><label class="sr" for="em">Email</label><input id="em" type="email" name="email_address" placeholder="you@example.com" required><button type="submit">Sign me up</button></form></div>
+<p class="subjects-all">Browse by subject: <a href='../../subjects/math.html'>Math</a> &middot; <a href='../../subjects/science.html'>Science</a> &middot; <a href='../../subjects/reading-and-writing.html'>Reading and writing</a> &middot; <a href='../../subjects/coding-and-media.html'>Coding and media</a> &middot; <a href='../../subjects/arts-and-making.html'>Arts and making</a> &middot; <a href='../../subjects/people-and-life.html'>People and life</a> &middot; <a href='../../subjects/history-and-the-world.html'>History and the world</a> &middot; <a href='../../subjects/work-and-career.html'>Work and career</a> &middot; <a href='../../subjects/home-and-hands.html'>Home and hands</a> &middot; <a href='../../subjects/food-and-drink.html'>Food and drink</a> &middot; <a href='../../subjects/mind-and-body.html'>Mind and body</a> &middot; <a href='../../subjects/music-and-art.html'>Music and art</a> &middot; <a href='../../subjects/ideas-and-science.html'>Ideas and science</a> &middot; <a href='../../subjects/college-admissions.html'>College admissions</a> &middot; <a href='../../subjects/ap-exams.html'>AP exams</a> &middot; <a href='../../subjects/graduate-school.html'>Graduate school</a> &middot; <a href='../../subjects/english-exams.html'>English exams</a> &middot; <a href='../../subjects/diplomas-credit-and-life.html'>Diplomas, credit and life</a></p>
+</div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7422966addd54beead21aba5c8c03657"}'></script>
+<script src="../../assets/site.js" defer></script>
+<script src="core.js" defer></script>
+<script src="page.js" defer></script></body></html>

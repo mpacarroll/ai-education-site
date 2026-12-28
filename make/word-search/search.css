@@ -1,0 +1,71 @@
+/* Word search maker (hq#2892). Site colors and type come from assets/site.css.
+   A page is drawn in units of --u: 1/96 inch on paper, and a share of the preview
+   width on screen, so the preview is a true miniature of the page. */
+.ws-intro{padding-block:36px 6px}
+.ws-intro h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
+.ws-lede{font-size:19px;margin:0 0 14px;color:var(--muted)}
+.ws-tool{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:36px;align-items:start;padding-bottom:30px}
+.ws-form fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 14px;min-width:0}
+.ws-form legend{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);float:left;width:100%;padding:0;margin:0 0 10px}
+.ws-form legend+*{clear:both}
+.ws-label{display:block;font-weight:700;font-size:16px;margin:0 0 6px}
+.ws-help{font-size:15px;color:var(--muted);margin:6px 0 12px;overflow-wrap:anywhere}
+.ws-error{color:#A8281C;font-weight:700;font-size:16px;margin:12px 0 6px}
+.ws-error:empty{display:none}
+.ws-reasons{font-size:15px;margin:0 0 12px;padding-left:20px;overflow-wrap:anywhere}
+.ws-reasons li{margin:0 0 6px}
+.ws-form textarea,.ws-form input[type="text"],.ws-form input[type="number"]{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:18px;color:var(--graphite);background:var(--sheet);border:2px solid var(--muted);border-radius:6px;padding:9px 12px;min-height:44px}
+.ws-form textarea{resize:vertical}
+.ws-form input[type="number"]{width:120px}
+.ws-form input[aria-invalid="true"]{border-color:#C0392B}
+.ws-opt{display:flex;align-items:center;gap:10px;min-height:44px}
+.ws-opt input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--ink)}
+.ws-gap{margin-top:12px}
+.ws-actions{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
+.ws-actions .copybtn{font-size:18px;padding:12px 30px;min-height:48px}
+.ws-second{font-family:var(--display);font-weight:700;font-size:16px;min-height:44px;padding:8px 18px;border-radius:6px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.ws-side h2{font-family:var(--display);color:var(--ink);font-size:26px;margin:0 0 6px}
+.ws-status{margin:0 0 12px;min-height:1.55em;color:var(--muted)}
+.ws-more{border-top:1px solid var(--line);padding-top:28px}
+@media (prefers-color-scheme:dark){.ws-error{color:#FF9C8F}.ws-form input[aria-invalid="true"]{border-color:#FF9C8F}}
+@media (max-width:900px){.ws-tool{grid-template-columns:minmax(0,1fr)}}
+
+/* The paper. Everything fits 698 by 940 units: A4 is the narrower page and Letter the
+   shorter one, both inside half inch margins. */
+.ws-pages{display:grid;gap:22px;max-width:794px}
+.ws-frame{container-type:inline-size;background:#FFF;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.ws-page{--u:calc(100cqw / 816);box-sizing:border-box;aspect-ratio:816/1056;padding:calc(48 * var(--u));display:flex;flex-direction:column;color:#000;background:#FFF;line-height:1.25;overflow:hidden}
+.ws-on-a4 .ws-page{--u:calc(100cqw / 794);aspect-ratio:794/1123}
+.ws-title{font-family:var(--display);font-weight:700;font-size:calc(26 * var(--u));margin:0;text-align:center;overflow-wrap:anywhere}
+.ws-lines{display:flex;gap:calc(24 * var(--u));margin:calc(10 * var(--u)) 0 0;font-size:calc(16 * var(--u))}
+.ws-lines span{display:flex;align-items:flex-end;gap:calc(8 * var(--u));flex:3}
+.ws-lines span+span{flex:2}
+.ws-lines span::after{content:"";flex:1;border-bottom:calc(1.2 * var(--u)) solid #000}
+.ws-tip{font-size:calc(14 * var(--u));margin:calc(10 * var(--u)) 0 0;text-align:center;overflow-wrap:anywhere}
+.ws-grid{display:block;flex:none;width:calc(630 * var(--u));height:calc(630 * var(--u));margin:calc(12 * var(--u)) auto 0}
+.ws-iskey .ws-grid{width:calc(560 * var(--u));height:calc(560 * var(--u))}
+.ws-box{fill:none;stroke:#000;stroke-width:1.5}
+.ws-letter{font:700 13px var(--body);text-anchor:middle;fill:#000}
+.ws-other{font-weight:400;fill:#777}
+.ws-edge{font:400 8px var(--body);text-anchor:middle;fill:#444}
+.ws-ring{fill:none;stroke:#000;stroke-width:1.1}
+.ws-list{list-style:none;margin:calc(14 * var(--u)) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(4 * var(--u)) calc(14 * var(--u));font-size:calc(17 * var(--u))}
+.ws-long{grid-template-columns:repeat(3,minmax(0,1fr));font-size:calc(15 * var(--u))}
+.ws-iskey .ws-list{grid-template-columns:repeat(2,minmax(0,1fr));font-size:calc(13.5 * var(--u))}
+.ws-list li{overflow-wrap:anywhere}
+.ws-iskey li{font-weight:700}
+.ws-iskey li span{font-weight:400}
+.ws-foot{margin:auto 0 0;padding-top:calc(6 * var(--u));display:flex;justify-content:space-between;font-size:calc(12 * var(--u));color:#333}
+.ws-paperonly{display:none}
+
+@page{size:letter portrait;margin:.5in}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#FFF;margin:0;padding:0}
+  .top,.foot,.ws-intro,.ws-form,.ws-more,.ws-side>h2,.ws-status,noscript{display:none}
+  main,.ws-tool,.ws-side,.ws-pages{display:block;margin:0;padding:0;max-width:none}
+  .ws-frame{container-type:normal;border:0;box-shadow:none;break-after:page;break-inside:avoid}
+  .ws-frame:last-child{break-after:auto}
+  .ws-frame .ws-page{--u:1px;padding:0;aspect-ratio:auto;height:940px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .ws-paperonly{display:block;color:#000}
+}

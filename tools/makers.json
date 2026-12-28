@@ -20,6 +20,16 @@
     "alt": "A ruled sheet with the first lines of a Robert Louis Stevenson poem in gray print letters to trace, and an empty line under each to copy it."
   },
   {
+    "slug": "word-search",
+    "today": "Give the spelling list another use",
+    "name": "Word search maker",
+    "makes": "word searches",
+    "get": "A printed word search made from up to 20 of your own words, with the answers on a second page. If a word cannot go in, the page names it and says why.",
+    "suits": "A child who can read the words on the list. Easy puzzles go across and down. Hard ones add diagonal and backward words.",
+    "time": "About 2 minutes to type or paste a list. An example puzzle is ready when the page opens.",
+    "alt": "The top of a printed page titled Word Search, with a name line, a date line and a grid of capital letters."
+  },
+  {
     "slug": "reading-bingo",
     "today": "Give a reader something new to try",
     "name": "Reading bingo card maker",
@@ -48,5 +58,15 @@
     "suits": "A parent teaching one child or several, with some lessons together and some on their own.",
     "time": "About 10 minutes to enter children, days and subjects. Two made-up examples show a finished week right away.",
     "alt": "Part of a printed page titled Our week. Monday to Wednesday show timed lessons for a parent and for two of three made-up children, Ana and Ben."
+  },
+  {
+    "slug": "transcript",
+    "today": "Make a high school transcript",
+    "name": "High school transcript maker",
+    "makes": "high school transcripts",
+    "get": "A transcript to print and sign, with courses, credits, grades and the math behind both averages. Save a file to finish it later.",
+    "suits": "A parent of a teenager who is applying to a college or a job. It is a record you make, not accreditation, and each college sets its own rules.",
+    "time": "About 30 minutes for four years, if your list of courses and grades is ready. A made-up example shows a finished one right away.",
+    "alt": "The top of a printed page titled High School Transcript for a made-up student, Ana Example, with courses, credits and grades listed year by year."
   }
 ]

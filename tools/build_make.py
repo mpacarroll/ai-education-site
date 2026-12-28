@@ -78,7 +78,7 @@ def render(root: Path = ROOT) -> str | None:
 <p class="crumbs"><a href="../index.html">Home</a></p>
 <h1>What do you need today?</h1>
 <p class="lede">Make your own {listed}. Every maker here is free, with no sign-up.</p>
-<p class="mk-note">What you type on a maker's page stays in your browser. It is not sent to us or saved. The times are our guesses for a first try, before printing.</p>
+<p class="mk-note">What you type on a maker's page stays in your browser. It is not sent to us, and we do not keep it. The times are our guesses for a first try, before printing.</p>
 <ul class="mk-list">
 {items}
 </ul>
