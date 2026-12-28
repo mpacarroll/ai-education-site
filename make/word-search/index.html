@@ -32,7 +32,7 @@ grain
 afraid</textarea>
 <p class="ws-help" id="ws-words-help">One word to a line, or commas between them. These ten are an example, so type over them or paste your own.</p>
 <button class="ws-second" type="button" id="ws-clear">Clear the words</button>
-<div id="ws-out" role="status"></div></fieldset>
+<div id="ws-out"></div></fieldset>
 <fieldset><legend>Grid size</legend>
 <label class="ws-opt"><input type="radio" name="size" value="small"><span>Small, 10 by 10</span></label>
 <label class="ws-opt"><input type="radio" name="size" value="medium" checked><span>Medium, 14 by 14</span></label>
@@ -46,7 +46,7 @@ afraid</textarea>
 <label class="ws-opt"><input type="radio" name="paper" value="a4"><span>A4</span></label></div>
 <label class="ws-opt"><input type="checkbox" id="ws-key" checked><span>Print the answers, on their own page</span></label></fieldset>
 <fieldset><legend>Puzzle number</legend>
-<label class="ws-label" for="ws-number">1 to 9999</label><input id="ws-number" type="number" inputmode="numeric" min="1" max="9999" step="1" aria-describedby="ws-number-help">
+<label class="ws-label" for="ws-number">1 to 9999</label><input id="ws-number" type="number" inputmode="numeric" min="1" max="9999" step="1" aria-describedby="ws-number-help ws-number-error">
 <p class="ws-error" id="ws-number-error" role="alert"></p>
 <p class="ws-help" id="ws-number-help">The number is printed at the bottom of the page. The same words, size, directions and number make the same puzzle again.</p></fieldset>
 <div class="ws-actions"><button class="copybtn" type="submit" id="ws-print">Print</button>

@@ -9,7 +9,7 @@
 .chip span{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;border:2px solid var(--line);background:var(--sheet);border-radius:6px;padding:9px 12px;min-height:44px}
 .chip small{font-size:14px;color:var(--muted)}
 .chip input:checked+span{border-color:var(--ink);box-shadow:inset 5px 0 0 var(--pencil);padding-left:16px}
-.chip input:focus-visible+span{outline:3px solid var(--pencil);outline-offset:2px}
+.chip input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 .hint2{font-size:15px;color:var(--muted);margin:6px 0 0}
 .field{margin:0 0 16px}
 .field input,.field select,.tool textarea,dialog textarea{width:100%;font:inherit;font-size:17px;padding:10px 12px;border-radius:6px;border:2px solid var(--muted);background:var(--sheet);color:var(--graphite)}

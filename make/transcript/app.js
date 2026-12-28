@@ -95,7 +95,7 @@
       if (yi) {
         var up = el('button', 'tr-remove', 'Move up');
         up.type = 'button';
-        up.setAttribute('aria-label', 'Move ' + (y.label || 'year ' + (yi + 1)) + ' up');
+        up.setAttribute('aria-label', 'Move up ' + (y.label || 'year ' + (yi + 1)));
         up.addEventListener('click', function () {
           remember();
           state.years.splice(yi, 1); state.years.splice(yi - 1, 0, y);
@@ -106,7 +106,7 @@
       if (state.years.length > 1) {
         var gone = el('button', 'tr-remove', 'Remove year');
         gone.type = 'button';
-        gone.setAttribute('aria-label', 'Remove ' + (y.label || 'year ' + (yi + 1)) + ' and its courses');
+        gone.setAttribute('aria-label', 'Remove year: ' + (y.label || 'year ' + (yi + 1)) + ' and its courses');
         gone.addEventListener('click', function () {
           remember();
           state.years.splice(yi, 1);
@@ -166,7 +166,9 @@
     $('tr-gpa-weighted').textContent = t.gpaWeighted || 'None yet';
     $('tr-earned').textContent = credits(t.earned);
     $('tr-progress').textContent = credits(t.progress);
-    $('tr-ssn').textContent = T.ssnIn(state) ? 'Something you typed looks like a social security number. Please take it off.' : '';
+    // Written only when it changes, or a screen reader would hear it again on every key.
+    var ssn = T.ssnIn(state) ? 'Something you typed looks like a social security number. Please take it off.' : '';
+    if ($('tr-ssn').textContent !== ssn) $('tr-ssn').textContent = ssn;
     marks();
     problems();
     if (some) working();

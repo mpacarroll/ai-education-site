@@ -27,6 +27,8 @@
     if (text) el.textContent = text;
     return el;
   }
+  // Typing redraws the sheet, and a screen reader reads these lines out, so only a new line is written.
+  function say(el, text) { if (el.textContent !== text) el.textContent = text; }
   function round(n) { return Math.round(n * 1000) / 1000; }
 
   ['One line', 'A few lines', 'Longer'].forEach(function (label, i) {
@@ -128,11 +130,15 @@
     };
     var result = core.layout(options);
     out.textContent = '';
-    error.textContent = result.error;
+    say(error, result.error);
     error.hidden = !result.error;
+    ['cw-text', 'cw-words'].forEach(function (id) {
+      var bad = !!result.error && !$(id).closest('[hidden]');
+      if (bad) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
+      $(id).setAttribute('aria-describedby', id + '-help' + (bad ? ' cw-error' : ''));
+    });
     printBtn.disabled = !!result.error;
-    note.textContent = '';
-    if (result.error) { status.textContent = 'No sheet to print yet.'; return; }
+    if (result.error) { say(note, ''); say(status, 'No sheet to print yet.'); return; }
     setPaper(options.paper);
     var credit = '';
     if (source === 'passage') credit = (p.author === 'Traditional' ? '' : p.author + ', ') + p.work + ', ' + p.year;
@@ -140,8 +146,8 @@
       out.appendChild(drawPage(result, rows, i, options, credit));
     });
     var n = result.pages.length;
-    status.textContent = (n === 1 ? '1 page' : n + ' pages') + ', ' + (options.paper === 'a4' ? 'A4' : 'US Letter') + '.' +
-      (result.empty ? ' Nothing is typed yet, so this is a blank lined sheet.' : '');
+    say(status, (n === 1 ? '1 page' : n + ' pages') + ', ' + (options.paper === 'a4' ? 'A4' : 'US Letter') + '.' +
+      (result.empty ? ' Nothing is typed yet, so this is a blank lined sheet.' : ''));
     var notes = [];
     if (result.shrunk) {
       notes.push('"' + result.widest + '" does not fit on one line at the size you chose, so this sheet uses the ' + result.size + ' size.');
@@ -150,7 +156,7 @@
       notes.push('The practice lettering has no ' + result.missing.slice(0, 8).join(' ') + ' so your browser drew ' +
         (result.missing.length === 1 ? 'it' : 'them') + ' in another font. Check that part of the sheet.');
     }
-    note.textContent = notes.join(' ');
+    say(note, notes.join(' '));
   }
 
   form.addEventListener('submit', function (e) {

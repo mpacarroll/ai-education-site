@@ -117,6 +117,7 @@
     $('dname').textContent = 'Change square ' + B.squareName(state.band, i);
     $('mine').value = squaresNow()[i];
     $('derr').textContent = '';
+    mark('mine', false);
     $('back').hidden = !(i in state.edits);
     count();
     $('dialog').showModal();
@@ -140,7 +141,8 @@
     var b = e.target.closest('button');
     if (b) edit(+b.dataset.i);
   });
-  $('mine').addEventListener('input', function () { count(); $('derr').textContent = ''; });
+  function mark(id, wrong) { if (wrong) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); }
+  $('mine').addEventListener('input', function () { count(); $('derr').textContent = ''; mark('mine', false); });
   $('mine').addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('dform').requestSubmit(); }
   });
@@ -162,7 +164,7 @@
   $('dform').addEventListener('submit', function (e) {
     e.preventDefault();
     var text = B.tidy($('mine').value), wrong = B.checkText(squaresNow(), open, text);
-    if (wrong) { $('derr').textContent = wrong; $('mine').focus(); return; }
+    if (wrong) { $('derr').textContent = wrong; mark('mine', true); $('mine').focus(); return; }
     if (text === squaresNow()[open]) { closeDialog(); return; }
     setSquare(open, text);
   });
@@ -205,6 +207,7 @@
     e.preventDefault();
     var got = B.readText($('paste').value);
     $('perr').textContent = got.error || '';
+    mark('paste', !!got.error);
     if (got.error) { $('paste').focus(); return; }
     $('paste').value = '';
     changeCard(got, 'Opened card ' + B.code(got) + '.', true);

@@ -19,7 +19,7 @@
 .ms-chip span{min-width:44px;min-height:44px;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--muted);border-radius:6px;background:var(--sheet)}
 .ms-wide span{padding-inline:15px}
 .ms-chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
-.ms-chip input:focus-visible+span{outline:3px solid var(--pencil);outline-offset:2px}
+.ms-chip input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 .ms-range{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 12px}
 .ms-range .ms-label{margin:0}
 .ms-pair{display:flex;align-items:center;gap:8px}
