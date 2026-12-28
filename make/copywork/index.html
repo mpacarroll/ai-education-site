@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Copywork and Handwriting Sheet Maker</title><meta name='description' content='Make a handwriting sheet from a short classic passage, your own words or a spelling list. Pick the line size, then print. Free, no sign-up.'><link rel='canonical' href='https://homeschoolaitutor.com/make/copywork/'><meta property='og:url' content='https://homeschoolaitutor.com/make/copywork/'><meta property='og:type' content='website'><meta property='og:title' content='Free Copywork and Handwriting Sheet Maker'><meta property='og:description' content='Make a handwriting sheet from a short classic passage, your own words or a spelling list. Pick the line size, then print. Free, no sign-up.'><meta property='og:site_name' content='HomeschoolAITutor'><meta property='og:image' content='https://homeschoolaitutor.com/og.png'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'><meta name='twitter:card' content='summary_large_image'><meta name='twitter:title' content='Free Copywork and Handwriting Sheet Maker'><meta name='twitter:description' content='Make a handwriting sheet from a short classic passage, your own words or a spelling list. Pick the line size, then print. Free, no sign-up.'><meta name='twitter:image' content='https://homeschoolaitutor.com/og.png'><script type='application/ld+json'>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Copywork sheet maker", "url": "https://homeschoolaitutor.com/make/copywork/", "description": "Make a handwriting sheet from a short classic passage, your own words or a spelling list. Pick the line size, then print. Free, no sign-up.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "The 12-Week AI-Tutor Guides", "url": "https://homeschoolaitutor.com/"}}</script><meta name='p:domain_verify' content='b7b54350f8a1e7ab78636dd2a79082ac'>
+<link rel="preload" href="../../fonts/BricolageGrotesque-normal-500-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="copywork.css" id="cw-css"></head><body>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../index.html">Homeschool<span>AI</span>Tutor</a>
+<nav class="nav" aria-label="Main"><a href="../../index.html#shop">Guides</a>
+<a href="../../placement-checks.html">Free placement checks</a>
+<a href="../../learn/index.html">Learn</a>
+<a href="../../blog/index.html">Blog</a>
+<a href="../../printables/index.html">Printables</a>
+<a href="../../start-here.html">Never used AI? Start here</a></nav></div></header>
+<main>
+<div class="wrap cw-intro"><h1>Copywork sheet maker</h1>
+<p class="cw-lede">Turn a short classic passage, your own words or this week's spelling list into a handwriting sheet, then print it. Free, with no sign-up.</p></div>
+<noscript><div class="wrap"><p class="cw-error">This maker needs JavaScript, which is turned off in your browser. Turn it on and reload the page.</p></div></noscript>
+<div class="wrap cw-tool">
+<form class="cw-form" id="cw-form" novalidate autocomplete="off">
+<fieldset><legend>What to write</legend>
+<label class="cw-opt"><input type="radio" name="source" value="passage" checked><span>A short passage</span></label>
+<label class="cw-opt"><input type="radio" name="source" value="own"><span>My own words</span></label>
+<label class="cw-opt"><input type="radio" name="source" value="spelling"><span>A spelling list</span></label>
+<div id="cw-passage-box"><label class="cw-label" for="cw-passage">Passage</label><select id="cw-passage"></select>
+<p class="cw-help" id="cw-source"></p></div>
+<div id="cw-own-box" hidden><label class="cw-label" for="cw-text">Your words</label><textarea id="cw-text" spellcheck="true" aria-describedby="cw-text-help"></textarea>
+<p class="cw-help" id="cw-text-help">A name, a sentence or a few paragraphs. Press Enter to start a new line on the sheet.</p></div>
+<div id="cw-spelling-box" hidden><label class="cw-label" for="cw-words">Spelling words</label><textarea id="cw-words" spellcheck="true" aria-describedby="cw-words-help"></textarea>
+<p class="cw-help" id="cw-words-help">One word to a line, or commas between them. Each word gets three boxes: trace it, copy it, then cover it and write it.</p></div>
+</fieldset>
+<fieldset id="cw-mode-box"><legend>How to practice</legend>
+<label class="cw-opt"><input type="radio" name="mode" value="tracecopy" checked><span>Trace each line, then copy it below</span></label>
+<label class="cw-opt"><input type="radio" name="mode" value="copy"><span>Copy each line below it</span></label>
+<label class="cw-opt"><input type="radio" name="mode" value="trace"><span>Trace only</span></label>
+<label class="cw-opt"><input type="radio" name="mode" value="after"><span>Whole passage first, blank lines after</span></label>
+<p class="cw-help">The line to copy is always above the writing line, so neither hand covers it.</p></fieldset>
+<fieldset id="cw-left-box" hidden><legend>Writing hand</legend>
+<label class="cw-opt"><input type="checkbox" id="cw-left"><span>Left-handed: put the word on the right</span></label></fieldset>
+<fieldset><legend>Letter height</legend>
+<label class="cw-opt"><input type="radio" name="size" value="large"><span>Large, 3/4 inch (19 mm)</span></label>
+<label class="cw-opt"><input type="radio" name="size" value="medium" checked><span>Medium, 1/2 inch (13 mm)</span></label>
+<label class="cw-opt"><input type="radio" name="size" value="small"><span>Small, 3/8 inch (10 mm)</span></label></fieldset>
+<fieldset><legend>Paper</legend>
+<label class="cw-opt"><input type="radio" name="paper" value="letter" checked><span>US Letter</span></label>
+<label class="cw-opt"><input type="radio" name="paper" value="a4"><span>A4</span></label>
+<label class="cw-opt"><input type="checkbox" id="cw-name" checked><span>Add a name and date line</span></label></fieldset>
+<div class="cw-actions"><button type="submit" class="copybtn" id="cw-print">Print the sheet</button>
+<p class="cw-help">In the print window, choose the same paper and 100% scale. You can also save it as a PDF there.</p>
+<p class="cw-help">What you type stays on this page. It is not sent or saved.</p></div>
+</form>
+<section class="cw-side" aria-labelledby="cw-side-h"><h2 id="cw-side-h">Your sheet</h2>
+<p class="cw-status" id="cw-status" role="status">Loading the lettering.</p>
+<p class="cw-error" id="cw-error" role="alert" hidden></p>
+<p class="cw-note" id="cw-note" role="status"></p>
+<div class="cw-pages" id="cw-pages"></div></section>
+</div>
+<section class="wrap cw-more"><h2>About the letters</h2>
+<p>The letters are plain, upright print that does not join. The font is <a href="https://github.com/google/fonts/tree/main/ofl/playwritedegrund">Playwrite DE Grund</a> by TypeTogether, based on Grundschrift, a style taught in some German schools (font notes read on December 28, 2026). It is not Zaner-Bloser, D'Nealian or another American program, so a few shapes, such as the 1 and the 7, may differ from what your child is learning. The font is free to use under the <a href="fonts/OFL.txt">SIL Open Font License</a>.</p>
+<h2>About the passages</h2>
+<p>All 28 are in the public domain in the United States. Each was checked word for word on December 28, 2026 against a copy of the Project Gutenberg text, so some spellings are old or British.</p>
+<p>Prefer ready-made pages? The <a href="../../printables/handwriting-practice-pages.html">Handwriting Practice Pages Kit</a> has letter, word and sentence pages in three line sizes.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><h3>Sold only on Etsy</h3>
+<p>Every guide is an instant download from our Etsy shop, HomeschoolAITutor. The guides are
+written with AI help, and you run them with an AI tutor of your choice.</p>
+<p><a href="https://homeschoolaitutor.etsy.com">Visit the Etsy shop</a></p>
+<p><a href="../../blog/index.html">Blog</a></p>
+<p>Questions: <a href="mailto:hello@homeschoolaitutor.com">hello@homeschoolaitutor.com</a></p>
+<p><a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div>
+<div><form class="subscribe" action="https://app.kit.com/forms/9983977/subscriptions" method="POST"><h3>Stay in the loop</h3><p>New guides and updates by email. Unsubscribe any time.</p><label class="sr" for="em">Email</label><input id="em" type="email" name="email_address" placeholder="you@example.com" required><button type="submit">Sign me up</button></form></div>
+<p class="subjects-all">Browse by subject: <a href='../../subjects/math.html'>Math</a> &middot; <a href='../../subjects/science.html'>Science</a> &middot; <a href='../../subjects/reading-and-writing.html'>Reading and writing</a> &middot; <a href='../../subjects/coding-and-media.html'>Coding and media</a> &middot; <a href='../../subjects/arts-and-making.html'>Arts and making</a> &middot; <a href='../../subjects/people-and-life.html'>People and life</a> &middot; <a href='../../subjects/history-and-the-world.html'>History and the world</a> &middot; <a href='../../subjects/work-and-career.html'>Work and career</a> &middot; <a href='../../subjects/home-and-hands.html'>Home and hands</a> &middot; <a href='../../subjects/food-and-drink.html'>Food and drink</a> &middot; <a href='../../subjects/mind-and-body.html'>Mind and body</a> &middot; <a href='../../subjects/music-and-art.html'>Music and art</a> &middot; <a href='../../subjects/ideas-and-science.html'>Ideas and science</a> &middot; <a href='../../subjects/college-admissions.html'>College admissions</a> &middot; <a href='../../subjects/ap-exams.html'>AP exams</a> &middot; <a href='../../subjects/graduate-school.html'>Graduate school</a> &middot; <a href='../../subjects/english-exams.html'>English exams</a> &middot; <a href='../../subjects/diplomas-credit-and-life.html'>Diplomas, credit and life</a></p>
+</div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7422966addd54beead21aba5c8c03657"}'></script>
+<script src="../../assets/site.js" defer></script>
+<script src="passages.js" defer></script>
+<script src="core.js" defer></script>
+<script src="page.js" defer></script></body></html>
