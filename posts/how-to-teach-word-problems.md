@@ -24,13 +24,13 @@ Try this one: *There are 20 cats at the shelter. There are 12 more cats than dog
 
 "More" says add, so out comes 32. But there are more cats than dogs, so there must be fewer than 20 dogs. The answer is 8.
 
-Nobody who had pictured the shelter would say 32. That is the skill: get a picture first, and then choose the sum.
+Nobody who had pictured the shelter would say 32. That is the skill: get a picture first, and then choose the operation.
 
 ## Five questions to ask instead
 
 Ask them in this order. Ask them aloud at first, and let your child take over one at a time.
 
-**What is going on?** They tell you the story with no numbers in it. "There's a shelter. It's got more cats than dogs." If they cannot do this, stop here. No sum will rescue it.
+**What is going on?** They tell you the story with no numbers in it. "There's a shelter. It's got more cats than dogs." If they cannot do this, stop here. No calculation will rescue it.
 
 **What does it want?** They finish the sentence "The answer will be a number of ___." Dogs. Packs. Dollars. Minutes. It sounds too simple to help. Try it on the cats.
 
@@ -94,21 +94,21 @@ You never said "wrong." You asked what would be silly, and the answer fell over 
 
 It needs two of those numbers: 65 times 3 is $195. The rest is scenery. Children who believe that every number must be used will find a home for the 14.
 
-Ask them to cross out what does not matter and say why. Then turn it round. Give them a problem with something missing, such as the muffins without the price, and ask what they would need to know. Spotting that a problem cannot be done is real mathematics.
+Ask them to cross out what does not matter and say why. Then turn it around. Give them a problem with something missing, such as the muffins without the price, and ask what they would need to know. Spotting that a problem cannot be done is real mathematics.
 
 ## Three ways to practice that are not a worksheet
 
 **Take the numbers out.** Read a problem aloud and say "some" in place of every number. "Some cats, and some more cats than dogs." They tell you what they would do, and why. Nobody calculates. You can do four of these in the car.
 
-**Write one for me.** Give a sum, such as 30 divided by 8, and ask for a story where the answer is 4 and another where it is 3. This is harder than it looks, and nothing shows understanding faster.
+**Write one for me.** Give a calculation, such as 30 divided by 8, and ask for a story where the answer is 4 and another where it is 3. This is harder than it looks, and nothing shows understanding faster.
 
-**One good one a day.** One problem talked right through beats ten done in silence. Keep it to ten minutes. If they are tired, do the first three questions only and leave the sum for tomorrow.
+**One good one a day.** One problem talked right through beats ten done in silence. Keep it to ten minutes. If they are tired, do the first three questions only and leave the calculation for tomorrow.
 
 ## When they are still stuck
 
 **They cannot tell the story.** The reading may be the trouble. Read the problem to them. If they can do it by ear, the math is fine and the page is what needs work.
 
-**They know what to do and get the sum wrong.** That is arithmetic, and it is good news. Practice that fact or that method on its own, away from stories.
+**They know what to do and get the arithmetic wrong.** That is a skill gap, and it is good news. Practice that fact or that method on its own, away from stories.
 
 **They freeze.** Swap in tiny numbers. "Suppose there were 3 cats, and one more cat than dogs." Once the small one makes sense, put the real numbers back and do exactly the same thing.
 
@@ -116,7 +116,7 @@ Ask them to cross out what does not matter and say why. Then turn it round. Give
 
 ## If a school entrance test is coming
 
-Most families need nothing more than this: a few good problems and somebody who asks. If your child will sit a private-school entrance exam, though, the same thinking has to happen against a clock.
+Most families need nothing more than this: a few good problems and somebody who asks. If your child will take a private-school entrance exam, though, the same thinking has to happen against a clock.
 
 That is what our course [Ace the ISEE and SSAT](https://homeschoolaitutor.etsy.com/listing/4587947086) is for. It runs for twelve weeks, a session of about an hour each week and longer when full practice tests begin. One week is given to this kind of math reasoning, estimating included, and one to the core math skills. The others cover vocabulary, reading, the essay and timed practice. The student does the work with an AI chat assistant, and an adult leads for younger ones. It is not connected to the test makers, contains no official questions, and promises no score. You will need the official practice materials as well.
 

@@ -8,7 +8,7 @@ summary: A timeline is a map, and it needs a scale. Start with your own family o
 
 Ask a child which came first, the pyramids or the knights, and you will get a thoughtful look and a guess. They may know a great deal about both. What they do not have is anywhere to *put* them.
 
-That is what a timeline is for. It is a map of when. And like any map, it only works if it has a scale. A row of pictures pegged on a string in the right order is a nice thing to have, but it hides the best part, which is how long the gaps were.
+That is what a timeline is for. It is a map of when. And like any map, it only works if it has a scale. A row of pictures clipped to a string in the right order is a nice thing to have, but it hides the best part, which is how long the gaps were.
 
 Here is how to make a proper one, starting with the history your child already cares about.
 
@@ -80,7 +80,7 @@ A few rules keep it alive.
 
 **Write down where you got it.** Just the title of the book, very small. When two books give different dates, and they will, you have something interesting to talk about.
 
-**Leave gaps.** Your child will be adding to this in three years' time.
+**Leave gaps.** Your child will be adding to this in three years.
 
 **Keep an index at the back.** Name, year, page. It takes ten seconds for each entry, and without it nobody can find anything by spring.
 
@@ -90,7 +90,7 @@ Around 8 is a good age to start, with you doing the measuring. A 12-year-old can
 
 Suppose you have been reading about the Declaration of Independence. The date on it is July 4, 1776.
 
-Your child turns to the 1700s. They count along: 76 out of 100, so about three quarters of the way across the page. They make a tick and write *1776, Declaration of Independence.* They draw a quill.
+Your child turns to the 1700s. They count along: 76 out of 100, so about three quarters of the way across the page. They make a mark and write *1776, Declaration of Independence.* They draw a quill.
 
 Then you ask one more question. "Who was already on this page?"
 

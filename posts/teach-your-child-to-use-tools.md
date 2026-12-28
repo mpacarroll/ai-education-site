@@ -42,7 +42,7 @@ Buy real tools in a small size and not toys. A toy screwdriver slips, and a chil
 
 ## The first hour
 
-You need a tape measure, a pencil, a screwdriver, a few screws that match it, and a thick piece of soft scrap wood. Hardware stores often have a bin of offcuts. Before you begin, drill three small starter holes yourself. They should be narrower than the screws.
+You need a tape measure, a pencil, a screwdriver, a few screws that match it, and a thick piece of soft scrap wood. Hardware stores often have a bin of scrap pieces. Before you begin, drill three small starter holes yourself. They should be narrower than the screws.
 
 1. **Match the tip.** Lay out the screws and let your child find the driver that fits without wobbling. A wrong tip slips and chews the screw.
 2. **Start it straight.** Look from the front. Then look from the side. Crooked at the start is crooked forever.
