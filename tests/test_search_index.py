@@ -87,6 +87,8 @@ class SearchIndexTest(unittest.TestCase):
         cls.pages = {page.url: page for page in map(Page, found)}
         cls.indexed = {url: page for url, page in cls.pages.items() if not page.noindex}
         cls.posts = build_blog.load_posts()
+        # Posts marked `shelf: no` are on /blog/ but not on the home page.
+        cls.on_shelf = [post for post in cls.posts if post.get("shelf", "").lower() != "no"]
 
     def test_robots_and_sitemap_cover_every_page_once(self):
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
@@ -151,7 +153,8 @@ class SearchIndexTest(unittest.TestCase):
 
     def test_home_links_the_newest_posts(self):
         links = self.pages[SITE].targets()
-        for post in self.posts[: build_search.SHELF_SIZE]:
+        self.assertGreaterEqual(len(self.on_shelf), build_search.SHELF_SIZE)
+        for post in self.on_shelf[: build_search.SHELF_SIZE]:
             self.assertIn(f"{SITE}blog/{post['slug']}/", links)
 
     def test_llms_txt_lists_live_pages(self):
@@ -177,7 +180,7 @@ class SearchIndexTest(unittest.TestCase):
         twice = build_search.add_blog_shelf(build_search.fix_index_page("index.html", once), self.posts)
         self.assertEqual(once, twice)
         self.assertIn("href='https://homeschoolaitutor.com/'", once)
-        self.assertIn(f"blog/{self.posts[0]['slug']}/", once)
+        self.assertIn(f"blog/{self.on_shelf[0]['slug']}/", once)
         graph = json.loads(re.search(r"json'>(.*?)</script>", once).group(1))["@graph"]
         self.assertEqual([n["@type"] for n in graph], ["Organization", "WebSite", "CollectionPage"])
         self.assertEqual(graph[2]["name"], "The 12-Week AI-Tutor Guides")
