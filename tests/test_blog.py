@@ -9,6 +9,7 @@ import re
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,8 +46,23 @@ LISTING_POSTS = {
     "make-a-short-film-with-kids": ("filmmaking-for-kids", "4587759521"),
 }
 
+# hq#3033: a study plan for each exam whose guide is on sale: (free check, listing).
+EXAM_POSTS = {
+    "ged-study-plan-12-weeks": ("ged", "4587931304"),
+    "asvab-study-plan-for-the-afqt": ("asvab", "4587918446"),
+    "act-study-plan-for-the-april-2027-test": ("act", "4587909671"),
+    "how-to-study-for-the-accuplacer": ("accuplacer", "4587912670"),
+    "isee-or-ssat-which-test-and-how-to-prepare": ("isee-ssat", "4587947086"),
+    "clep-college-composition-study-plan": ("clep-college-composition", "4587924484"),
+    "us-citizenship-test-study-plan": ("citizenship", "4587921576"),
+}
+
 # Listings whose own page is not packs/<check name>-12wk.html.
 LISTING_PAGES = {
+    "4587931304": "packs/ged-prep-12wk.html",
+    "4587918446": "packs/asvab-prep-12wk.html",
+    "4587909671": "packs/act-prep-12wk.html",
+    "4587921576": "packs/citizenship-test-12wk.html",
     "4587947086": "packs/isee-ssat-prep-12wk.html",
     "4616714770": "printables/history-timeline-and-century-book.html",
 }
@@ -134,7 +150,7 @@ class BlogBuildTest(unittest.TestCase):
             sitemap.count("<loc>https://homeschoolaitutor.com/blog/how-to-let-your-homeschooler-use-chatgpt/</loc>"),
             1,
         )
-        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 30)
+        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 37)
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="blog/index.html">Blog</a>', home)
         nested = (ROOT / "packs" / "psat-prep-12wk.html").read_text(encoding="utf-8")
@@ -173,7 +189,7 @@ class BlogBuildTest(unittest.TestCase):
         build_blog.build()
         self.assertEqual(POST.read_text(encoding="utf-8"), before)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sitemap.count("/blog/"), 30)
+        self.assertEqual(sitemap.count("/blog/"), 37)
 
     def test_january_posts_link_real_pages_and_recorded_listings(self):
         # hq#2573. Every internal link opens a page that exists, and each post offers a next step.
@@ -193,6 +209,7 @@ class BlogBuildTest(unittest.TestCase):
             "teach-your-child-to-edit-their-own-writing",
             "why-your-coffee-tastes-sour-or-bitter",
             *LISTING_POSTS,
+            *EXAM_POSTS,
         ):
             src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
             for path in re.findall(r"(?:\]\(|href=\")(/[^)\"]*)", src):
@@ -204,7 +221,7 @@ class BlogBuildTest(unittest.TestCase):
             self.assertIn('class="cta"', src, slug)
 
     def test_listing_posts_help_first_and_link_one_listing(self):
-        for slug, (pack, listing) in LISTING_POSTS.items():
+        for slug, (pack, listing) in {**LISTING_POSTS, **EXAM_POSTS}.items():
             src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
             link = f"https://homeschoolaitutor.etsy.com/listing/{listing}"
             self.assertEqual(re.findall(r"https?://[a-z.]*etsy\.com[^)\"]*", src), [link], slug)
@@ -219,8 +236,35 @@ class BlogBuildTest(unittest.TestCase):
         rows = listing_coverage.coverage()
         self.assertTrue(all(row["id"] for row in rows))
         reached = {row["id"] for row in rows if row["articles"]}
-        for slug, (_, listing) in LISTING_POSTS.items():
+        for slug, (_, listing) in {**LISTING_POSTS, **EXAM_POSTS}.items():
             self.assertIn(listing, reached, slug)
+
+    def test_exam_posts_say_what_was_read_and_promise_nothing(self):
+        for slug in EXAM_POSTS:
+            src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
+            note = src.strip().splitlines()[-1]
+            self.assertIn("not affiliated", note, slug)
+            self.assertIn("read on", note, slug)
+            self.assertIn("December 29, 2026", note, slug)
+            self.assertRegex(src, r"promises? (no|a pass|a score|a placement)", slug)
+            self.assertNotRegex(src.lower(), r"guaranteed|you will pass|real test questions", slug)
+
+    def test_exam_posts_leave_the_home_shelf_to_family_posts(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        index = (ROOT / "blog" / "index.html").read_text(encoding="utf-8")
+        for slug in EXAM_POSTS:
+            self.assertNotIn(f"blog/{slug}/", home, slug)
+            self.assertIn(f"{slug}/", index, slug)
+        self.assertIn("blog/start-homeschooling-mid-year/", home)
+
+    def test_act_plan_weeks_end_on_the_test(self):
+        # Test dates as listed on act.org, read December 29, 2026. Week 12 ends on the test Saturday.
+        src = (ROOT / "posts" / "act-study-plan-for-the-april-2027-test.md").read_text(encoding="utf-8")
+        for test, start in (((4, 10), (1, 18)), ((6, 12), (3, 22)), ((7, 10), (4, 19))):
+            day, first = date(2027, *test), date(2027, *start)
+            self.assertEqual((first.weekday(), (day - first).days), (0, 82))
+            row = next(line for line in src.splitlines() if line.startswith(f"| {day:%B} {day.day}, 2027 |"))
+            self.assertTrue(row.endswith(f"| {first:%B} {first.day} |"), row)
 
     def test_pin_text_for_the_listing_posts(self):
         with (ROOT / "tools" / "pins" / "listing-posts.csv").open(encoding="utf-8", newline="") as handle:

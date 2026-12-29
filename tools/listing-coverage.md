@@ -5,17 +5,15 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 
 | Kind | Listings | With no article |
 | --- | --- | --- |
-| course | 138 | 62 |
+| course | 138 | 58 |
 | bundle | 3 | 0 |
 | printable kit | 40 | 17 |
-| all | 181 | 79 |
+| all | 181 | 75 |
 
-## No article: course (62)
+## No article: course (58)
 
-- Ace the ACCUPLACER, listing 4587912670, `packs/accuplacer-12wk.html`
 - Ace AP Spanish Language, listing 4587981378, `packs/ap-spanish-language-12wk.html`
 - Ace AP U.S. Government, listing 4587983027, `packs/ap-us-government-12wk.html`
-- Ace the ASVAB, listing 4587918446, `packs/asvab-prep-12wk.html`
 - Fix Your Bike, listing 4588000998, `packs/bike-repair-12wk.html`
 - Build a Better Memory, listing 4588054497, `packs/build-a-better-memory-12wk.html`
 - Write to Get Things Done, listing 4588082506, `packs/business-writing-12wk.html`
@@ -23,7 +21,6 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 - The Chemistry of Clean, listing 4588000785, `packs/chemistry-of-clean-12wk.html`
 - The Chemistry of Cooking, listing 4588094955, `packs/chemistry-of-cooking-12wk.html`
 - Learn Chess Properly, listing 4588101344, `packs/chess-fundamentals-12wk.html`
-- Pass the U.S. Citizenship Test, listing 4587921576, `packs/citizenship-test-12wk.html`
 - Cook Without a Recipe, listing 4588011338, `packs/cooking-fundamentals-12wk.html`
 - Make It Better, listing 4587733111, `packs/design-thinking-12wk.html`
 - Sell Without Being Sleazy, listing 4588084370, `packs/ethical-selling-12wk.html`
@@ -31,7 +28,6 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 - Handle an Emergency, listing 4588060810, `packs/first-aid-basics-12wk.html`
 - Fix Anything, listing 4588017892, `packs/fix-anything-12wk.html`
 - Grow Something, listing 4588014809, `packs/gardening-12wk.html`
-- Pass the GED, listing 4587931304, `packs/ged-prep-12wk.html`
 - Ace the GRE, listing 4587933800, `packs/gre-prep-12wk.html`
 - The Art of Handwriting, listing 4588040574, `packs/handwriting-12wk.html`
 - The Hard Conversation, listing 4588081665, `packs/hard-conversations-12wk.html`
@@ -103,7 +99,8 @@ None.
 
 | Listing | Page | Articles |
 | --- | --- | --- |
-| Ace the ACT (4587909671) | `packs/act-prep-12wk.html` | learn/sat-prep-for-homeschoolers.html, learn/sat-prep-with-a-free-ai-tutor.html |
+| Ace the ACCUPLACER (4587912670) | `packs/accuplacer-12wk.html` | blog/how-to-study-for-the-accuplacer |
+| Ace the ACT (4587909671) | `packs/act-prep-12wk.html` | learn/sat-prep-for-homeschoolers.html, learn/sat-prep-with-a-free-ai-tutor.html, blog/act-study-plan-for-the-april-2027-test |
 | Work With AI (4588075879) | `packs/ai-at-work-12wk.html` | learn/ai-at-work-basics-for-teens.html, learn/homeschool-record-keeping-with-ai.html |
 | Algebra Made Clear (4584638124) | `packs/algebra-foundations-12wk.html` | learn/ai-tutor-prompts-that-dont-give-answers.html, learn/find-your-childs-starting-level.html, learn/free-homeschool-math-placement-test.html, learn/homeschool-algebra-curriculum.html, learn/homeschool-math-with-ai-for-math-anxious-parents.html, blog/catch-up-in-math-second-semester, blog/how-to-let-your-homeschooler-use-chatgpt |
 | Ace AP Biology (4587958326) | `packs/ap-biology-12wk.html` | learn/ap-exam-prep-with-ai.html, learn/self-study-ap-classes-at-home.html, blog/ap-exam-study-plan-january-to-may |
@@ -118,6 +115,7 @@ None.
 | Ace AP Statistics (4587985816) | `packs/ap-statistics-12wk.html` | blog/ap-exam-study-plan-january-to-may |
 | Ace AP U.S. History (4587992330) | `packs/ap-us-history-12wk.html` | learn/ap-exam-prep-with-ai.html, learn/homeschool-history-curriculum-high-school.html, learn/how-we-test.html, learn/self-study-ap-classes-at-home.html, blog/ap-exam-study-plan-january-to-may |
 | Ace AP World History (4587995950) | `packs/ap-world-history-12wk.html` | learn/homeschool-history-curriculum-high-school.html |
+| Ace the ASVAB (4587918446) | `packs/asvab-prep-12wk.html` | blog/asvab-study-plan-for-the-afqt |
 | Life Science (4585385567) | `packs/biology-for-kids-12wk.html` | learn/homeschool-science-curriculum-middle-school.html, learn/homeschool-science-with-ai.html |
 | The Core Subjects Shelf (4587789790) | `packs/bundle-core12.html` | learn/ai-homeschool-curriculum.html, learn/homeschool-curriculum-bundles.html, learn/homeschool-placement-test.html, blog/homeschool-second-semester-reset |
 | The Language Arts Shelf (4587787721) | `packs/bundle-langarts4.html` | learn/homeschool-curriculum-bundles.html |
@@ -125,8 +123,9 @@ None.
 | Make Friends and Speak Up (4587730006) | `packs/carnegie-for-kids-12wk.html` | learn/teaching-manners-with-an-ai-role-play.html |
 | Intro to Chemistry (4585402692) | `packs/chemistry-for-kids-12wk.html` | learn/homeschool-high-school-chemistry.html, learn/homeschool-science-curriculum-middle-school.html, learn/homeschool-science-with-ai.html |
 | Learn Chess (4587757084) | `packs/chess-for-kids-12wk.html` | learn/gifts-that-teach-a-skill.html |
+| Pass the U.S. Citizenship Test (4587921576) | `packs/citizenship-test-12wk.html` | blog/us-citizenship-test-study-plan |
 | How Government Works (4587706713) | `packs/civics-for-kids-12wk.html` | learn/homeschool-civics-curriculum.html |
-| Pass CLEP College Composition (4587924484) | `packs/clep-college-composition-12wk.html` | blog/how-to-teach-paraphrasing |
+| Pass CLEP College Composition (4587924484) | `packs/clep-college-composition-12wk.html` | blog/clep-college-composition-study-plan, blog/how-to-teach-paraphrasing |
 | Coding as Literacy (4584484645) | `packs/coding-literacy-12wk.html` | learn/ai-at-work-basics-for-teens.html, learn/best-free-ai-for-homeschool.html, learn/gifts-that-teach-a-skill.html, learn/homeschool-coding-with-ai.html, learn/how-we-test.html, learn/is-ai-safe-for-kids-homeschool-setup.html, learn/use-chatgpt-as-a-homeschool-tutor.html, blog/how-to-let-your-homeschooler-use-chatgpt |
 | Dial In Your Coffee (4588003257) | `packs/coffee-craft-12wk.html` | blog/why-your-coffee-tastes-sour-or-bitter |
 | Master the Computer (4587727313) | `packs/computer-skills-for-kids-12wk.html` | learn/homeschool-coding-with-ai.html, learn/is-ai-safe-for-kids-homeschool-setup.html, learn/screen-time-rules-for-ai-tutoring.html |
@@ -139,6 +138,7 @@ None.
 | The Physics of Everyday Things (4588103328) | `packs/everyday-physics-12wk.html` | blog/answer-your-childs-science-questions |
 | Make Movies (4587759521) | `packs/filmmaking-for-kids-12wk.html` | blog/make-a-short-film-with-kids |
 | Grow a Garden (4587768090) | `packs/gardening-for-kids-12wk.html` | blog/gardening-with-kids-in-winter |
+| Pass the GED (4587931304) | `packs/ged-prep-12wk.html` | blog/ged-study-plan-12-weeks |
 | Mapping the World (4587709963) | `packs/geography-for-kids-12wk.html` | learn/homeschool-geography-curriculum.html |
 | Geometry You Can See (4585379474) | `packs/geometry-foundations-12wk.html` | learn/free-homeschool-math-placement-test.html, learn/homeschool-algebra-curriculum.html, learn/homeschool-math-with-ai-for-math-anxious-parents.html |
 | Grammar and Spelling That Stick (4585383204) | `packs/grammar-and-spelling-12wk.html` | learn/ai-tutor-prompts-that-dont-give-answers.html, learn/homeschool-grammar-curriculum.html, learn/homeschool-reading-level-check.html, learn/homeschool-writing-curriculum-middle-school.html, blog/help-a-reluctant-writer-at-home, blog/teach-your-child-to-edit-their-own-writing |
@@ -147,7 +147,7 @@ None.
 | History Is an Argument (4585412690) | `packs/history-inquiry-12wk.html` | learn/homeschool-critical-thinking-curriculum.html, learn/homeschool-history-curriculum-high-school.html, learn/socratic-method-with-ai.html |
 | How to Do Honors-Level Work (4587711665) | `packs/honors-research-methods-12wk.html` | learn/ai-at-work-basics-for-teens.html |
 | How Sentences Actually Work (4588102021) | `packs/how-sentences-work-12wk.html` | blog/how-to-teach-sentence-structure |
-| Ace the ISEE and SSAT (4587947086) | `packs/isee-ssat-prep-12wk.html` | blog/how-to-teach-word-problems |
+| Ace the ISEE and SSAT (4587947086) | `packs/isee-ssat-prep-12wk.html` | blog/how-to-teach-word-problems, blog/isee-or-ssat-which-test-and-how-to-prepare |
 | Learn to Knit and Crochet (4588023873) | `packs/knitting-and-crochet-12wk.html` | learn/gifts-that-teach-a-skill.html |
 | Speak First (4587720924) | `packs/language-immersion-12wk.html` | blog/teach-a-foreign-language-you-dont-speak |
 | Big Kid Skills (4587736807) | `packs/life-skills-for-kids-12wk.html` | learn/one-hour-a-week-homeschool-with-ai.html, learn/screen-time-rules-for-ai-tutoring.html |

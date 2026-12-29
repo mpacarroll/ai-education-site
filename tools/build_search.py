@@ -86,6 +86,8 @@ def fix_index_page(rel: str, text: str) -> str:
 
 
 def blog_shelf(posts: list[dict]) -> str:
+    # `shelf: no` in a post's front matter keeps it off the home page. It is still on /blog/.
+    posts = [post for post in posts if post.get("shelf", "").lower() != "no"]
     items = "\n".join(
         f"<li><h3 style='margin:0'><a href='blog/{post['slug']}/'>{html.escape(post['title'], quote=False)}</a></h3></li>"
         for post in posts[:SHELF_SIZE]
