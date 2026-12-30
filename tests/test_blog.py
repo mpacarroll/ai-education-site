@@ -73,6 +73,14 @@ JANUARY_COURSE_POSTS = {
     "declutter-your-homeschool-room": ("home-organizing", "4588022154"),
     "life-skills-checklist-for-homeschool-teens": ("life-skills", "4588107121"),
 }
+# hq#3053: high school paperwork. No course goes with these, so each leads to a free page and names one printable.
+RECORDS_POSTS = {
+    "homeschool-high-school-credits": "4616712994",
+    "homeschool-course-descriptions-for-college": "4616712994",
+    "homeschool-counselor-letter-and-school-profile": "4616712994",
+    "fafsa-for-homeschoolers-2027-28": "4616712994",
+    "homeschool-year-end-portfolio": "4616708768",
+}
 ONE_LISTING_POSTS = {**LISTING_POSTS, **EXAM_POSTS, **JANUARY_COURSE_POSTS}
 
 # Listings whose own page is not packs/<check name>-12wk.html.
@@ -173,7 +181,7 @@ class BlogBuildTest(unittest.TestCase):
             sitemap.count("<loc>https://homeschoolaitutor.com/blog/how-to-let-your-homeschooler-use-chatgpt/</loc>"),
             1,
         )
-        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 49)
+        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 54)
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="blog/index.html">Blog</a>', home)
         nested = (ROOT / "packs" / "psat-prep-12wk.html").read_text(encoding="utf-8")
@@ -212,7 +220,7 @@ class BlogBuildTest(unittest.TestCase):
         build_blog.build()
         self.assertEqual(POST.read_text(encoding="utf-8"), before)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sitemap.count("/blog/"), 49)
+        self.assertEqual(sitemap.count("/blog/"), 54)
 
     def test_january_posts_link_real_pages_and_recorded_listings(self):
         # hq#2573. Every internal link opens a page that exists, and each post offers a next step.
@@ -234,6 +242,7 @@ class BlogBuildTest(unittest.TestCase):
             *LISTING_POSTS,
             *EXAM_POSTS,
             *JANUARY_COURSE_POSTS,
+            *RECORDS_POSTS,
         ):
             src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
             for path in re.findall(r"(?:\]\(|href=\")(/[^)\"]*)", src):
@@ -254,6 +263,20 @@ class BlogBuildTest(unittest.TestCase):
             page = LISTING_PAGES.get(listing, f"packs/{pack}-12wk.html")
             self.assertIn(listing, (ROOT / page).read_text(encoding="utf-8"))
             self.assertGreater(src.index(link) / len(src), 0.75, slug)
+
+    def test_records_posts_help_first_and_date_what_they_quote(self):
+        for slug, listing in RECORDS_POSTS.items():
+            src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
+            link = f"https://homeschoolaitutor.etsy.com/listing/{listing}"
+            self.assertEqual(re.findall(r"https?://[a-z.]*etsy\.com[^)\"]*", src), [link], slug)
+            self.assertGreater(src.index(link) / len(src), 0.75, slug)
+            # A page that quotes an official source says when it was read.
+            official = re.findall(r"\]\((https://[^)]*\.(?:gov|edu)/[^)]*)\)", src)
+            if official:
+                self.assertIn("December 30, 2026", src, slug)
+            # Each post links to another in the set, so a reader can go on.
+            others = [s for s in RECORDS_POSTS if s != slug and f"/blog/{s}/" in src]
+            self.assertTrue(others, slug)
 
     def test_listing_coverage_finds_the_posts(self):
         # The report is a dated list, not a gate: `listing_coverage.py --check` says if it is stale.
