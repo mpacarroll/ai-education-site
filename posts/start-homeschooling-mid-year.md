@@ -95,7 +95,7 @@ If a gap in math is the main worry, [Math That Makes Sense](https://homeschoolai
 
 ## Keep simple records from the first day
 
-Even if your state asks for nothing, keep a page a week: the date, what you did, and one line on how it went. Put a few pieces of work in a folder each month. If you move, go back to school, or need a transcript later, you will be glad of it.
+Even if your state asks for nothing, keep a page a week: the date, what you did, and one line on how it went. Put a few pieces of work in a folder each month. If you move, go back to school, or need a transcript later, you will be glad of it. There is more on this in [what to keep in a portfolio](/blog/homeschool-year-end-portfolio/) and, for teenagers, [how to count high school credits](/blog/homeschool-high-school-credits/).
 
 A notebook is fine. If you like something printed, we have an [attendance and hours log](/printables/attendance-and-hours-log.html) and a [record keeping kit](/printables/homeschool-record-keeping-kit.html), and there is a [free record keeping template](/learn/homeschool-record-keeping-template.html) to copy.
 
