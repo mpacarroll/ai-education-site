@@ -85,7 +85,7 @@ If your children are learning civics, study together. They can be the officer. O
 
 You get a second chance. USCIS schedules another appointment 60 to 90 days later, and you are tested again only on the part you missed. If you passed civics and reading but missed writing, you only do writing.
 
-If you do not pass that second time, the application is denied, so use those weeks well. Local libraries and adult schools often run free citizenship classes.
+If you do not pass that second time, the application is denied, so use those weeks well. A denial still leaves you a next step: you can ask USCIS for a hearing, but the request has to be filed [within 30 days after you receive the denial notice](https://www.uscis.gov/policy-manual/volume-12-part-b-chapter-6). Talk to an immigration attorney or an accredited representative that same week. Local libraries and adult schools often run free citizenship classes.
 
 ## Using an AI tutor for practice
 
@@ -106,4 +106,4 @@ If you want a longer plan with the practice prompts written for you, our guide [
 <a class="cta" href="/diagnostics/citizenship-placement-diagnostic.html">Take the free citizenship placement check</a>
 </div>
 
-*This site is not affiliated with USCIS or any government agency, and nothing here is legal advice. The test rules were read on uscis.gov on December 29, 2026. Rules can change, so check uscis.gov before your interview.*
+*This site is not affiliated with USCIS or any government agency, and nothing here is legal advice. The test rules were read on uscis.gov on December 29, 2026, and the hearing rule on December 30. Rules can change, so check uscis.gov before your interview.*
