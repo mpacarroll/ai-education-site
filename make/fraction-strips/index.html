@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Fraction Strip and Number Line Maker to Print</title><meta name='description' content='Print fraction strips from wholes to twelfths, or number lines with your own start, end and step. Letter or A4. Free, no sign-up.'><link rel='canonical' href='https://homeschoolaitutor.com/make/fraction-strips/'><meta property='og:url' content='https://homeschoolaitutor.com/make/fraction-strips/'><meta property='og:type' content='website'><meta property='og:title' content='Free Fraction Strip and Number Line Maker to Print'><meta property='og:description' content='Print fraction strips from wholes to twelfths, or number lines with your own start, end and step. Letter or A4. Free, no sign-up.'><meta property='og:site_name' content='HomeschoolAITutor'><meta property='og:image' content='https://homeschoolaitutor.com/og.png'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'><meta name='twitter:card' content='summary_large_image'><meta name='twitter:title' content='Free Fraction Strip and Number Line Maker to Print'><meta name='twitter:description' content='Print fraction strips from wholes to twelfths, or number lines with your own start, end and step. Letter or A4. Free, no sign-up.'><meta name='twitter:image' content='https://homeschoolaitutor.com/og.png'><script type='application/ld+json'>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fraction strip and number line maker", "url": "https://homeschoolaitutor.com/make/fraction-strips/", "description": "Print fraction strips from wholes to twelfths, or number lines with your own start, end and step. Letter or A4. Free, no sign-up.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "MC AI Studio LLC", "url": "https://homeschoolaitutor.com/"}}</script><meta name='p:domain_verify' content='b7b54350f8a1e7ab78636dd2a79082ac'>
+<link rel="preload" href="../../fonts/BricolageGrotesque-normal-500-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="strips.css" id="fs-css"></head><body>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../index.html">Homeschool<span>AI</span>Tutor</a>
+<nav class="nav" aria-label="Main"><a href="../../index.html#shop">Guides</a>
+<a href="../../placement-checks.html">Free placement checks</a>
+<a href="../../learn/index.html">Learn</a>
+<a href="../../blog/index.html">Blog</a>
+<a href="../../printables/index.html">Printables</a>
+<a href="../../start-here.html">Never used AI? Start here</a></nav></div></header>
+<main>
+<div class="wrap fs-intro"><h1>Fraction strip and number line maker</h1>
+<p class="fs-lede">Pick the fractions or the numbers your lesson needs, then print one clear page. Free, with no sign-up.</p></div>
+<noscript><div class="wrap"><p class="fs-error">This maker needs JavaScript, which is turned off in your browser. Turn it on and reload the page.</p></div></noscript>
+<div class="wrap fs-tool">
+<form class="fs-form" id="fs-form" novalidate autocomplete="off">
+<fieldset><legend>What to make</legend>
+<label class="fs-opt"><input type="radio" name="make" value="strips" checked><span>Fraction strips to cut out</span></label>
+<label class="fs-opt"><input type="radio" name="make" value="lines"><span>Number lines</span></label></fieldset>
+<div id="fs-strips">
+<fieldset><legend>Which strips</legend>
+<div class="fs-parts"><label class="fs-opt"><input type="checkbox" name="part" value="1" checked aria-describedby="fs-part-error"><span>Wholes (1)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="2" checked aria-describedby="fs-part-error"><span>Halves (2)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="3" checked aria-describedby="fs-part-error"><span>Thirds (3)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="4" checked aria-describedby="fs-part-error"><span>Fourths (4)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="5" checked aria-describedby="fs-part-error"><span>Fifths (5)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="6" checked aria-describedby="fs-part-error"><span>Sixths (6)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="7" aria-describedby="fs-part-error"><span>Sevenths (7)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="8" checked aria-describedby="fs-part-error"><span>Eighths (8)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="9" aria-describedby="fs-part-error"><span>Ninths (9)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="10" checked aria-describedby="fs-part-error"><span>Tenths (10)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="11" aria-describedby="fs-part-error"><span>Elevenths (11)</span></label>
+<label class="fs-opt"><input type="checkbox" name="part" value="12" checked aria-describedby="fs-part-error"><span>Twelfths (12)</span></label></div>
+<p class="fs-error" id="fs-part-error" role="alert"></p>
+<div class="fs-row"><button class="fs-second" type="button" id="fs-all">Check all</button><button class="fs-second" type="button" id="fs-none">Clear all</button></div></fieldset>
+<fieldset><legend>Labels on the strips</legend>
+<label class="fs-opt"><input type="radio" name="words" value="labeled" checked><span>A fraction on every part</span></label>
+<label class="fs-opt"><input type="radio" name="words" value="blank"><span>Blank, for your child to label</span></label></fieldset>
+</div>
+<div id="fs-lines" hidden>
+<fieldset><legend>The numbers</legend>
+<div class="fs-three"><div><label class="fs-label" for="fs-start">Start</label><input type="text" id="fs-start" value="0" maxlength="24" autocapitalize="off" spellcheck="false" aria-describedby="fs-line-help fs-line-error"></div><div><label class="fs-label" for="fs-end">End</label><input type="text" id="fs-end" value="2" maxlength="24" autocapitalize="off" spellcheck="false" aria-describedby="fs-line-help fs-line-error"></div><div><label class="fs-label" for="fs-step">Step</label><input type="text" id="fs-step" value="1/4" maxlength="24" autocapitalize="off" spellcheck="false" aria-describedby="fs-line-help fs-line-error"></div></div>
+<p class="fs-error" id="fs-line-error" role="alert"></p>
+<p class="fs-help" id="fs-line-help">Type them like 5, -10, 0.25, 3/4 or 1 1/2.</p>
+<div id="fs-style-row"><label class="fs-label" for="fs-style">How to write the fractions</label>
+<select id="fs-style"><option value="simple" selected>Simplest form: 1/2, 1 1/2</option><option value="same">Same bottom number: 2/4, 1 2/4</option><option value="over">No whole numbers: 2/4, 6/4</option></select></div></fieldset>
+<fieldset><legend>Numbers under the marks</legend>
+<label class="fs-opt"><input type="radio" name="labels" value="all" checked><span>Under every mark</span></label>
+<label class="fs-opt"><input type="radio" name="labels" value="some"><span>Under some marks</span></label>
+<div id="fs-every-row" hidden><label class="fs-label" for="fs-every">Marks from one number to the next</label>
+<input type="text" inputmode="numeric" id="fs-every" value="2" maxlength="4" aria-describedby="fs-every-error">
+<p class="fs-error" id="fs-every-error" role="alert"></p></div>
+<label class="fs-opt"><input type="radio" name="labels" value="ends"><span>First and last only, with blanks to fill in</span></label>
+<label class="fs-opt"><input type="radio" name="labels" value="none"><span>No numbers, only marks</span></label></fieldset>
+<fieldset><legend>Lines on the page</legend>
+<label class="fs-label" for="fs-count">How many, all the same</label>
+<select id="fs-count"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></fieldset>
+</div>
+<fieldset><legend>Paper</legend>
+<label class="fs-opt"><input type="radio" name="paper" value="letter" checked><span>US Letter</span></label>
+<label class="fs-opt"><input type="radio" name="paper" value="a4"><span>A4</span></label></fieldset>
+<div class="fs-actions"><button class="copybtn" type="submit" id="fs-print">Print the page</button></div>
+<p class="fs-help" id="fs-how"></p>
+</form>
+<section class="fs-side" aria-labelledby="fs-preview"><h2 id="fs-preview">Preview</h2>
+<p class="fs-status" id="fs-status" role="status"></p>
+<div id="fs-pages"></div></section>
+</div>
+<div class="wrap fs-more"><div class="prose">
+<h2>Why the strips match</h2>
+<ul><li>Every strip is 7.5 inches (19.05 cm) long on both paper sizes, so two fourths end exactly where one half ends.</li>
+<li>Print one whole page at one time. If your printer shrinks the page, every strip on it shrinks by the same amount, so they still match each other. Strips from a page printed at another scale will not.</li>
+<li>Cut along the middle of the lines. Heavy paper lasts longer.</li></ul>
+<h2>Making a number line</h2>
+<ul><li>For numbers below zero, start with a minus number, such as -10.</li>
+<li>If any number has a slash, the line is written in fractions. If not, it is written in whole numbers and decimals.</li>
+<li>The steps have to land on the end. If they do not, the page tells you the nearest ends that work.</li>
+<li>A line can have up to 100 steps. For a line from 0 to 100 in ones, print a number at every 10th mark.</li></ul>
+<h2>What to do with them</h2>
+<p>Our blog has <a href="../../blog/teach-fractions-at-home-with-paper-strips/">six short fraction lessons with paper strips</a>. The <a href="../math-sheet/">math sheet maker</a> prints a page of facts with an answer key, and the <a href="../flash-cards/">flash card maker</a> prints facts to learn by heart.</p>
+<h2>What this page keeps</h2>
+<p>Your browser makes the page. What you type is not sent to us or saved. Like the rest of this site, the page has a cookieless visit counter, described in the <a href="../../privacy/">privacy policy</a>.</p>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div><h3>Sold only on Etsy</h3>
+<p>Every guide is an instant download from our Etsy shop, HomeschoolAITutor. The guides are
+written with AI help, and you run them with an AI tutor of your choice.</p>
+<p><a href="https://homeschoolaitutor.etsy.com">Visit the Etsy shop</a></p>
+<p><a href="../../blog/index.html">Blog</a></p>
+<p>Questions: <a href="mailto:hello@homeschoolaitutor.com">hello@homeschoolaitutor.com</a></p>
+<p><a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div>
+<div><form class="subscribe" action="https://app.kit.com/forms/9983977/subscriptions" method="POST"><h3>Stay in the loop</h3><p>New guides and updates by email. Unsubscribe any time.</p><label class="sr" for="em">Email</label><input id="em" type="email" name="email_address" placeholder="you@example.com" required><button type="submit">Sign me up</button></form></div>
+<p class="subjects-all">Browse by subject: <a href='../../subjects/math.html'>Math</a> &middot; <a href='../../subjects/science.html'>Science</a> &middot; <a href='../../subjects/reading-and-writing.html'>Reading and writing</a> &middot; <a href='../../subjects/coding-and-media.html'>Coding and media</a> &middot; <a href='../../subjects/arts-and-making.html'>Arts and making</a> &middot; <a href='../../subjects/people-and-life.html'>People and life</a> &middot; <a href='../../subjects/history-and-the-world.html'>History and the world</a> &middot; <a href='../../subjects/work-and-career.html'>Work and career</a> &middot; <a href='../../subjects/home-and-hands.html'>Home and hands</a> &middot; <a href='../../subjects/food-and-drink.html'>Food and drink</a> &middot; <a href='../../subjects/mind-and-body.html'>Mind and body</a> &middot; <a href='../../subjects/music-and-art.html'>Music and art</a> &middot; <a href='../../subjects/ideas-and-science.html'>Ideas and science</a> &middot; <a href='../../subjects/college-admissions.html'>College admissions</a> &middot; <a href='../../subjects/ap-exams.html'>AP exams</a> &middot; <a href='../../subjects/graduate-school.html'>Graduate school</a> &middot; <a href='../../subjects/english-exams.html'>English exams</a> &middot; <a href='../../subjects/diplomas-credit-and-life.html'>Diplomas, credit and life</a></p>
+</div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7422966addd54beead21aba5c8c03657"}'></script>
+<script src="../../assets/site.js" defer></script>
+<script src="core.js" defer></script>
+<script src="page.js" defer></script></body></html>

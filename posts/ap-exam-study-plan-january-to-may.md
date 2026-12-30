@@ -14,7 +14,7 @@ This plan is for a student working at home, alone or with a parent keeping time.
 
 Settle this before you study a single page. AP exams are given by schools, and a homeschooled student takes them at a school that agrees to host.
 
-College Board's ordering deadlines for most exams fall well before spring, and late orders cost more, when they are accepted at all. If you have not arranged a seat, contact the AP coordinator at nearby schools this week. Ask whether they take outside students, whether they can still add an exam, what they charge, and what they need from you. College Board's [AP Students site](https://apstudents.collegeboard.org/) has the current rules and dates. Follow that site and your coordinator over anything you read here.
+The main ordering deadline for the 2027 exams was November 13, 2026, but a school can still add a homeschooled student until March 12, 2027. Late orders usually cost $40 more per exam. A coordinator can ask College Board's AP Services to waive that for a homeschooled student who could not find a school in time. If you have not arranged a seat, contact the AP coordinator at nearby schools this week. Ask whether they take outside students, whether they can still add an exam, what they charge, and what they need from you. College Board's [AP Students site](https://apstudents.collegeboard.org/) has the current rules and dates. Follow that site and your coordinator over anything you read here.
 
 If you cannot get a seat this year, the plan still works as a way to learn the course. Just do not find out in April.
 
@@ -23,6 +23,8 @@ If you cannot get a seat this year, the plan still works as a way to learn the c
 Most people prepare for an AP exam by rereading. It feels like work, and it is comfortable, because the page looks familiar. Then the exam asks a question in a new way and the familiarity is no help.
 
 This plan spends about a third of the time learning content and two thirds answering questions, checking them, and fixing what went wrong. If you remember one thing from this page, let it be that.
+
+If you know your exam, print its [free dated countdown](/free/ap-exam-2027-countdown/). There is one for each of 14 AP exams, with the twelve weeks counted back from its May 2027 date. Two exams changed this year and have plans of their own: [AP U.S. Government](/blog/ap-us-government-study-plan-may-2027/) and [AP Spanish Language](/blog/ap-spanish-language-study-plan-may-2027/).
 
 Plan on four to five hours a week for one exam: a longer session on the weekend and three shorter ones.
 
@@ -91,17 +93,17 @@ An AI chat assistant is good at some of this. It can quiz you, explain a step a 
 
 So use it for practice, and use College Board's own guidelines for scoring. Start every session by telling it not to give you the answer. There is more on that in [AP exam prep with AI](/learn/ap-exam-prep-with-ai.html), and on arranging the exam in [self-studying AP classes at home](/learn/self-study-ap-classes-at-home.html).
 
-If you want the twelve weeks written out for your subject, with the prompts included, we have a guide for each of these: [U.S. History](https://www.etsy.com/listing/4587992330), [Biology](https://www.etsy.com/listing/4587958326), [Statistics](https://www.etsy.com/listing/4587985816), [Calculus AB](https://www.etsy.com/listing/4587954983), [Chemistry](https://www.etsy.com/listing/4587963068), [Psychology](https://www.etsy.com/listing/4587978948) and [English Language](https://www.etsy.com/listing/4587965402). The others are on the [AP exams page](/subjects/ap-exams.html). None of them promises a score, and neither should anyone else.
+If you want the twelve weeks written out for your subject, with the prompts included, we have a guide for each of these: [U.S. History](https://homeschoolaitutor.etsy.com/listing/4587992330), [Biology](https://homeschoolaitutor.etsy.com/listing/4587958326), [Statistics](https://homeschoolaitutor.etsy.com/listing/4587985816), [Calculus AB](https://homeschoolaitutor.etsy.com/listing/4587954983), [Chemistry](https://homeschoolaitutor.etsy.com/listing/4587963068), [Psychology](https://homeschoolaitutor.etsy.com/listing/4587978948) and [English Language](https://homeschoolaitutor.etsy.com/listing/4587965402). The others are on the [AP exams page](/subjects/ap-exams.html). None of them promises a score, and neither should anyone else.
 
 ## If you are starting late
 
 February is still workable. Cut the learning weeks from six to four, and drop the lightest units, not the practice. A student who knows three quarters of the course well and has done four timed sections will usually be better placed than one who has read all of it once.
 
-In March, be selective. Take the units with the most weight, one free-response question every other day, and two timed sections. Decide early whether the exam is worth it this year. Waiting is a fair choice, and it is kinder to make it in March than on the first of May.
+In March, check first that a school can still add you: orders close on March 12. Then be selective. Take the units with the most weight, one free-response question every other day, and two timed sections. Decide early whether the exam is worth it this year. Waiting is a fair choice, and it is kinder to make it in March than on the first of May.
 
 <div class="ctabox">
 <p>Each AP guide has a free placement check that shows which week to start with. It takes about 15 minutes, and there is no sign-up.</p>
 <a class="cta" href="/subjects/ap-exams.html">See the AP guides and free checks</a>
 </div>
 
-*AP is a trademark registered by the College Board, which is not affiliated with this site and does not endorse it. The exam dates above were read on College Board's site on December 27, 2026.*
+*AP is a trademark registered by the College Board, which is not affiliated with this site and does not endorse it. The exam dates and order deadlines above were read on College Board's published pages on December 28, 2026.*

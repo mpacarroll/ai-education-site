@@ -1,0 +1,91 @@
+/* Flash card maker (hq#2968). Site colors and type come from assets/site.css.
+   A page is drawn in units of --u: 1/96 inch on paper, and a share of the preview
+   width on screen, so the preview is a true miniature of the page. */
+.fc-intro{padding-block:36px 6px}
+.fc-intro h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
+.fc-lede{font-size:19px;margin:0 0 14px;color:var(--muted)}
+.fc-tool{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:36px;align-items:start;padding-bottom:30px}
+.fc-form fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 14px;min-width:0}
+.fc-form legend{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);float:left;width:100%;padding:0;margin:0 0 10px}
+.fc-form legend+*{clear:both}
+.fc-label{display:block;font-weight:700;font-size:16px;margin:0 0 6px}
+.fc-help{font-size:15px;color:var(--muted);margin:6px 0 12px;overflow-wrap:anywhere}
+.fc-error{color:#A8281C;font-weight:700;font-size:16px;margin:12px 0 6px}
+.fc-error:empty{display:none}
+.fc-reasons{font-size:15px;margin:0 0 12px;padding-left:20px;overflow-wrap:anywhere}
+.fc-reasons li{margin:0 0 6px}
+.fc-form textarea,.fc-form select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:18px;color:var(--graphite);background:var(--sheet);border:2px solid var(--muted);border-radius:6px;padding:9px 12px;min-height:44px}
+.fc-form textarea{resize:vertical}
+.fc-form [aria-invalid="true"]{border-color:#C0392B;outline-color:#C0392B}
+.fc-opt{display:flex;align-items:center;gap:10px;min-height:44px}
+.fc-opt input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--ink)}
+.fc-gap{margin-top:16px}
+.fc-actions{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
+.fc-actions .copybtn{font-size:18px;padding:12px 30px;min-height:48px}
+.fc-second{font-family:var(--display);font-weight:700;font-size:16px;min-height:44px;padding:8px 18px;border-radius:6px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.fc-side h2{font-family:var(--display);color:var(--ink);font-size:26px;margin:0 0 6px}
+.fc-status{margin:0 0 12px;min-height:1.55em;color:var(--muted)}
+.fc-more{border-top:1px solid var(--line);padding-top:28px}
+@media (prefers-color-scheme:dark){.fc-error{color:#FF9C8F}.fc-form [aria-invalid="true"]{border-color:#FF9C8F}}
+@media (max-width:900px){.fc-tool{grid-template-columns:minmax(0,1fr)}}
+
+.fc-form [hidden],.fc-side [hidden]{display:none}
+.fc-form :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.fc-tables{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 8px}
+.fc-sub{font-family:var(--display);font-weight:700;font-size:17px;color:var(--ink);margin:18px 0 8px}
+.fc-scroll{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--sheet)}
+.fc-scroll table{border-collapse:collapse;width:100%;font-size:15px;table-layout:fixed}
+.fc-scroll th,.fc-scroll td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere;font-weight:400}
+.fc-scroll thead th{font-weight:700}
+.fc-scroll th:first-child{width:52px;color:var(--muted)}
+.fc-scroll [dir="auto"]{text-align:start}
+.fc-scroll small{display:block;font-size:14px;color:var(--muted)}
+.fc-bad td{border-left:5px solid var(--margin)}
+#fc-ruler{position:absolute;left:0;top:0;height:0;overflow:hidden;visibility:hidden;font:700 16px/1.25 var(--body);word-break:normal}
+
+/* The paper. core.js gives every place in units, measured from the corner of the paper. */
+.fc-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:600px){.fc-pages{grid-template-columns:minmax(0,1fr)}}
+.fc-frame{container-type:inline-size;background:#FFF;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.fc-page{--u:calc(100cqw / 816);position:relative;box-sizing:border-box;aspect-ratio:816/1056;color:#000;background:#FFF;overflow:hidden}
+.fc-on-a4 .fc-page{--u:calc(100cqw / 793.7);aspect-ratio:793.7/1122.52}
+.fc-card{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 calc(15 * var(--u))}
+.fc-turn{transform:rotate(180deg)}
+/* The line sits on the edge itself, so two cards side by side share one line. */
+.fc-cut::before{content:"";position:absolute;inset:calc(-.5 * var(--u));border:calc(1 * var(--u)) solid #A8A8A8}
+.fc-fold-front::before{border-right:0}
+.fc-fold-back::before{border-left:calc(1 * var(--u)) dashed #777}
+.fc-words{margin:0;width:100%;text-align:center;font-weight:700;line-height:1.25;word-break:normal;overflow-wrap:normal;text-wrap:balance}
+.fc-line{white-space:nowrap}
+.fc-broken{overflow-wrap:anywhere;text-wrap:wrap}
+.fc-under{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.fc-foot{position:absolute;left:0;right:0;bottom:calc(27 * var(--u));margin:0;text-align:center;font-size:calc(11 * var(--u));line-height:1.2;color:#555}
+.fc-paperonly{display:none}
+#fc-test{display:none}
+.fc-mark{position:absolute}
+.fc-mark i{position:absolute;display:block}
+.fc-h{left:0;right:0;top:calc(50% - .5 * var(--u));height:calc(1 * var(--u));background:#000}
+.fc-v{top:0;bottom:0;left:calc(50% - .5 * var(--u));width:calc(1 * var(--u));background:#000}
+.fc-ring{left:calc(50% - 11 * var(--u));top:calc(50% - 11 * var(--u));width:calc(22 * var(--u));height:calc(22 * var(--u));border:calc(1 * var(--u)) solid #000;border-radius:50%;box-sizing:border-box}
+.fc-mark b{position:absolute;left:62%;top:0;font-size:calc(30 * var(--u));line-height:1}
+.fc-test-words{position:absolute;left:calc(150 * var(--u));right:calc(150 * var(--u));top:calc(205 * var(--u));font-size:calc(16 * var(--u));line-height:1.35}
+.fc-test-words p{margin:0 0 calc(8 * var(--u))}
+.fc-test-words p:first-child{font:700 calc(24 * var(--u))/1.2 var(--display);text-align:center}
+
+@page{size:letter portrait;margin:0}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#FFF;margin:0;padding:0}
+  .top,.foot,.skip,.fc-intro,.fc-form,.fc-more,.fc-side>h2,.fc-status,noscript,#fc-ruler{display:none}
+  main,.fc-tool,.fc-side,.fc-pages{display:block;margin:0;padding:0;max-width:none}
+  body.fc-testing #fc-pages{display:none}
+  body.fc-testing #fc-test{display:block}
+  /* Centered, so a browser that adds its own equal margins still has fronts and backs in line. */
+  .fc-frame{container-type:normal;width:8.5in;margin:0 auto;border:0;box-shadow:none;break-after:page;break-inside:avoid}
+  .fc-frame.fc-on-a4{width:210mm}
+  .fc-frame:last-child{break-after:auto}
+  /* Two units short of the paper, so rounding cannot add an empty page. */
+  .fc-frame .fc-page{--u:1px;aspect-ratio:auto;height:1054px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .fc-frame.fc-on-a4 .fc-page{--u:1px;height:1120px}
+  .fc-paperonly{display:block;color:#000;padding:.5in}
+}

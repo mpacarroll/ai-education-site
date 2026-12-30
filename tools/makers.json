@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "math-sheet",
+    "today": "Practice math facts",
+    "name": "Math sheet maker",
+    "makes": "math sheets",
+    "get": "A printed sheet of 20 to 60 problems, with the answer key on its own page. Add, subtract, multiply, divide or mix them.",
+    "suits": "A child who needs practice with certain facts, such as the 7s and 8s, or with a number range you set.",
+    "time": "About a minute. A sheet is ready when the page opens. Print it, or change it first.",
+    "alt": "A printed sheet titled Multiplication: 7s and 8s, with a name line, a date line and two columns of problems to answer."
+  },
+  {
+    "slug": "flash-cards",
+    "today": "Learn a list by heart",
+    "name": "Flash card maker",
+    "makes": "flash cards",
+    "get": "Cards to cut out, with the front and back you type, or a times table. Backs are laid out to land behind their fronts, or beside them to fold over.",
+    "suits": "A child learning words, facts or a times table. It works with two-sided printers and with ones that print one side.",
+    "time": "About 2 minutes to paste a list. An example set is ready when the page opens. Cutting takes longer.",
+    "alt": "The top of a printed sheet of cards with gray cut lines. The cards say aqua, terra, luna and stella in large bold letters."
+  },
+  {
+    "slug": "fraction-strips",
+    "today": "See how fractions compare",
+    "name": "Fraction strip and number line maker",
+    "makes": "fraction strips",
+    "get": "A page of fraction strips to cut out, all the same length, or a page of number lines with your own start, end and step.",
+    "suits": "A child learning fractions, decimals or numbers below zero. Blank ones are there for a child who can fill them in.",
+    "time": "About a minute. A page of strips is ready when the page opens. Cutting takes longer.",
+    "alt": "A printed sheet of fraction strips, one above the other. One whole is at the top, then rows from halves down to eighths, with a fraction on each part."
+  },
+  {
+    "slug": "copywork",
+    "today": "Practice handwriting or spelling",
+    "name": "Copywork sheet maker",
+    "makes": "copywork sheets",
+    "get": "A ruled sheet to trace and copy, made from a short classic passage, your own words or a spelling list.",
+    "suits": "A child learning print letters, in one of three letter heights. Spelling lists have a left-handed layout.",
+    "time": "About a minute with a passage from the list. A little longer if you type your own words.",
+    "alt": "A ruled sheet with the first lines of a Robert Louis Stevenson poem in gray print letters to trace, and an empty line under each to copy it."
+  },
+  {
+    "slug": "word-search",
+    "today": "Give the spelling list another use",
+    "name": "Word search maker",
+    "makes": "word searches",
+    "get": "A printed word search made from up to 20 of your own words, with the answers on a second page. If a word cannot go in, the page names it and says why.",
+    "suits": "A child who can read the words on the list. Easy puzzles go across and down. Hard ones add diagonal and backward words.",
+    "time": "About 2 minutes to type or paste a list. An example puzzle is ready when the page opens.",
+    "alt": "The top of a printed page titled Word Search, with a name line, a date line and a grid of capital letters."
+  },
+  {
+    "slug": "reading-bingo",
+    "today": "Give a reader something new to try",
+    "name": "Reading bingo card maker",
+    "makes": "reading bingo cards",
+    "get": "A printed bingo card with a reading idea in each square. You can change any square but the free one.",
+    "suits": "Pre-readers with a grown-up, early readers, middle grades and teens. A co-op can print up to 30 cards, each with its own mix.",
+    "time": "About a minute. A card is ready when the page opens. Playing it takes as long as your family likes.",
+    "alt": "The top of a card titled Winter Reading Bingo. Squares say things like Read a joke and tell it to someone, around a gold free square."
+  },
+  {
+    "slug": "tutor-prompt",
+    "today": "Get help from an AI chat with today's lesson",
+    "name": "Tutor prompt builder",
+    "makes": "tutor prompts",
+    "get": "A prompt to paste into ChatGPT, Claude, Gemini or Copilot. It tells the AI to ask your child questions instead of giving answers.",
+    "suits": "A parent who has an account with one of those and will stay nearby. The finished prompt has not been through our test sessions, and an AI can still slip or be wrong.",
+    "time": "About 3 minutes to make the prompt. You choose a session of 10 minutes to an hour.",
+    "alt": "The start of a finished prompt, headed Rules for you as my tutor. The first rule is to ask before you tell and wait for my answer."
+  },
+  {
+    "slug": "weekly-schedule",
+    "today": "Plan the week",
+    "name": "Weekly schedule maker",
+    "makes": "weekly schedules",
+    "get": "A filled-in week on one printed page that never puts you in two lessons at once. You can move or lock any lesson.",
+    "suits": "A parent teaching one child or several, with some lessons together and some on their own.",
+    "time": "About 10 minutes to enter children, days and subjects. Two made-up examples show a finished week right away.",
+    "alt": "Part of a printed page titled Our week. Monday to Wednesday show timed lessons for a parent and for two of three made-up children, Ana and Ben."
+  },
+  {
+    "slug": "school-days",
+    "today": "Find out when you finish",
+    "name": "School day counter",
+    "makes": "school day tallies",
+    "get": "A finish date, the days you have to spare, and a printed page with a box to cross off for each school day left. Your breaks are marked.",
+    "suits": "A parent who counts school days and knows the number to reach. Rules differ from place to place, so the page asks for your number and does not suggest one.",
+    "time": "About 5 minutes with your calendar in front of you. A made-up example shows a finished one right away.",
+    "alt": "The top of a printed page titled Made-up example. January to April 2027 show a dated box for each school day, with two days off in February shaded."
+  },
+  {
+    "slug": "transcript",
+    "today": "Make a high school transcript",
+    "name": "High school transcript maker",
+    "makes": "high school transcripts",
+    "get": "A transcript to print and sign, with courses, credits, grades and the math behind both averages. Save a file to finish it later.",
+    "suits": "A parent of a teenager who is applying to a college or a job. It is a record you make, not accreditation, and each college sets its own rules.",
+    "time": "About 30 minutes for four years, if your list of courses and grades is ready. A made-up example shows a finished one right away.",
+    "alt": "The top of a printed page titled High School Transcript for a made-up student, Ana Example, with courses, credits and grades listed year by year."
+  }
+]

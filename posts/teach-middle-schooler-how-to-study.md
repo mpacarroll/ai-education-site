@@ -28,7 +28,7 @@ Do this with every subject for two weeks before you add anything.
 
 ## Skill 2: a little, several times
 
-Twenty minutes on four days beats eighty minutes the night before. It is the same amount of work with a much better result, and it is an easy sell to a child who hates long sessions.
+Twenty minutes on four days beats eighty minutes the night before. It is the same amount of work, and more of it is still there weeks later. It is also an easy sell to a child who hates long sessions.
 
 **How to teach it.** Take one real thing they have to learn: vocabulary, a set of dates, the parts of a cell. Put it on cards. Review on day 1, day 2, day 4 and day 8. Cards they get right move to the back. Cards they miss come back tomorrow.
 
@@ -58,7 +58,7 @@ A list of everything due is not a plan. A plan says when.
 
 **How to teach it.** On Sunday, sit down for ten minutes with a week on one page. Write in the fixed things first: practice, dinner, the dentist. Then ask your child to put each piece of work into a real space. Ask how long each will take, and write their guess beside it.
 
-On Friday, write the true time next to the guess. Do not comment. The two numbers do the teaching. Most children guess about half, and within a month they are close.
+On Friday, write the true time next to the guess. Do not comment. The two numbers do the teaching. Many children guess far too low at first, and get closer with practice.
 
 | Work | Guess | Real |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ A child who puts things off is not usually lazy. The task looks big, or unclear,
 
 **How to teach it.** Make the first step tiny and exact. "Work on the essay" is a wall. "Open the document and type the title" can be done by someone in a bad mood. Set a timer for ten minutes with a promise that stopping afterward is allowed. Most of the time they keep going, because starting was the hard part.
 
-Then deal with the phone. Another room works. Face down on the desk does not.
+Then deal with the phone. Put it in another room, not face down on the desk, so that picking it up takes a decision.
 
 **What to say.** "What is the first thing you would actually do with your hands?"
 
@@ -90,7 +90,7 @@ Keep the parent part small. Ten minutes on Sunday, one question midweek, a look 
 
 ## What goes wrong
 
-**"It takes longer this way."** At first, yes. By the third week it takes less, because nothing has to be learned twice.
+**"It takes longer this way."** At first, yes. Later it often takes less, because less has to be learned twice.
 
 **"I already know it."** Good. Close the book and tell me.
 
@@ -106,13 +106,13 @@ Yes, with one job in particular. A chat assistant is a tireless quiz partner. Yo
 
 It is less good at knowing whether your child is really learning, and it will happily do the work if asked. So the rule comes first: ask, do not tell. You can [copy our rules](/blog/how-to-let-your-homeschooler-use-chatgpt/) for free.
 
-Our course is called [How to Study](https://www.etsy.com/listing/4587754576), for about ages 11 to 15. It covers these five skills and several more, such as reading a textbook and asking for help well, in twelve weekly hours. It ends with your child writing and running a study plan of their own. It works alongside whatever else you teach, because the practice material is your child's real work.
+Our course is called [How to Study](https://homeschoolaitutor.etsy.com/listing/4587754576), for about ages 11 to 15. It covers these five skills and several more, such as reading a textbook and asking for help well, in twelve weekly hours. It ends with your child writing and running a study plan of their own. It works alongside whatever else you teach, because the practice material is your child's real work.
 
 ## Start this week
 
 Pick one chapter. Read a page each. Close the books. Say three things.
 
-It takes five minutes, costs nothing, and by the end of it you will both have remembered more than you would have by reading the page twice.
+It takes five minutes and costs nothing. Try the same three things again next week. That is when closing the book tends to beat reading the page twice.
 
 <div class="ctabox">
 <p>Want to know which study skill to begin with? The free study skills check takes about 15 minutes and points to a starting week.</p>

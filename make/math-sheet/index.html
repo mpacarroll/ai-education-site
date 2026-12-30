@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Math Worksheet Maker with Answer Key</title><meta name='description' content='Make a math practice sheet with its answer key. Pick the operation, the number range and how many problems, then print. Free, no sign-up.'><link rel='canonical' href='https://homeschoolaitutor.com/make/math-sheet/'><meta property='og:url' content='https://homeschoolaitutor.com/make/math-sheet/'><meta property='og:type' content='website'><meta property='og:title' content='Free Math Worksheet Maker with Answer Key'><meta property='og:description' content='Make a math practice sheet with its answer key. Pick the operation, the number range and how many problems, then print. Free, no sign-up.'><meta property='og:site_name' content='HomeschoolAITutor'><meta property='og:image' content='https://homeschoolaitutor.com/og.png'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'><meta name='twitter:card' content='summary_large_image'><meta name='twitter:title' content='Free Math Worksheet Maker with Answer Key'><meta name='twitter:description' content='Make a math practice sheet with its answer key. Pick the operation, the number range and how many problems, then print. Free, no sign-up.'><meta name='twitter:image' content='https://homeschoolaitutor.com/og.png'><script type='application/ld+json'>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Math sheet maker", "url": "https://homeschoolaitutor.com/make/math-sheet/", "description": "Make a math practice sheet with its answer key. Pick the operation, the number range and how many problems, then print. Free, no sign-up.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "MC AI Studio LLC", "url": "https://homeschoolaitutor.com/"}}</script><meta name='p:domain_verify' content='b7b54350f8a1e7ab78636dd2a79082ac'>
+<link rel="preload" href="../../fonts/BricolageGrotesque-normal-500-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="sheet.css"></head><body>
+<header class="top"><div class="wrap">
+<a class="mark" href="../../index.html">Homeschool<span>AI</span>Tutor</a>
+<nav class="nav" aria-label="Main"><a href="../../index.html#shop">Guides</a>
+<a href="../../placement-checks.html">Free placement checks</a>
+<a href="../../learn/index.html">Learn</a>
+<a href="../../blog/index.html">Blog</a>
+<a href="../../printables/index.html">Printables</a>
+<a href="../../start-here.html">Never used AI? Start here</a></nav></div></header>
+<main>
+<div class="wrap ms-intro"><h1>Math sheet maker</h1>
+<p class="ms-lede">Make a practice sheet with an answer key, then print it. Free, with no sign-up.</p></div>
+<noscript><div class="wrap"><p class="ms-error">This maker needs JavaScript, which is turned off in your browser. Turn it on and reload the page.</p></div></noscript>
+<div class="wrap ms-tool">
+<form class="ms-form" id="ms-form" novalidate autocomplete="off">
+<fieldset aria-describedby="ops-error"><legend>Operation</legend><div class="ms-chips"><label class="ms-chip ms-wide"><input type="checkbox" name="op" value="add"><span>Add</span></label><label class="ms-chip ms-wide"><input type="checkbox" name="op" value="sub"><span>Subtract</span></label><label class="ms-chip ms-wide"><input type="checkbox" name="op" value="mul" checked><span>Multiply</span></label><label class="ms-chip ms-wide"><input type="checkbox" name="op" value="div"><span>Divide</span></label></div>
+<p class="ms-help">Pick more than one for a mixed sheet.</p>
+<p class="ms-error" id="ops-error" hidden></p></fieldset>
+<fieldset class="ms-op" id="add-set" hidden><legend>Add</legend>
+<div class="ms-range" id="add-a-box" role="group" aria-labelledby="add-a-l">
+<span class="ms-label" id="add-a-l">First number</span>
+<span class="ms-pair"><label for="add-a-from">from</label><input type="number" inputmode="numeric" step="1" min="0" max="999" id="add-a-from" value="0">
+<label for="add-a-to">to</label><input type="number" inputmode="numeric" step="1" min="0" max="999" id="add-a-to" value="10"></span></div><div class="ms-range" id="add-b-box" role="group" aria-labelledby="add-b-l">
+<span class="ms-label" id="add-b-l">Second number</span>
+<span class="ms-pair"><label for="add-b-from">from</label><input type="number" inputmode="numeric" step="1" min="0" max="999" id="add-b-from" value="0">
+<label for="add-b-to">to</label><input type="number" inputmode="numeric" step="1" min="0" max="999" id="add-b-to" value="10"></span></div>
+<p class="ms-error" id="add-error" hidden></p></fieldset>
+<fieldset class="ms-op" id="sub-set" hidden><legend>Subtract</legend>
+<div class="ms-range" id="sub-a-box" role="group" aria-labelledby="sub-a-l">
+<span class="ms-label" id="sub-a-l">First number</span>
+<span class="ms-pair"><label for="sub-a-from">from</label><input type="number" inputmode="numeric" step="1" min="0" max="999" id="sub-a-from" value="0">
+<label for="sub-a-to">to</label><input type="number" inputmode="numeric" step="1" min="0" max="999" id="sub-a-to" value="20"></span></div><div class="ms-range" id="sub-b-box" role="group" aria-labelledby="sub-b-l">
+<span class="ms-label" id="sub-b-l">Take away</span>
+<span class="ms-pair"><label for="sub-b-from">from</label><input type="number" inputmode="numeric" step="1" min="0" max="999" id="sub-b-from" value="0">
+<label for="sub-b-to">to</label><input type="number" inputmode="numeric" step="1" min="0" max="999" id="sub-b-to" value="10"></span></div><label class="ms-check"><input type="checkbox" id="sub-negatives"><span>Allow answers below zero</span></label>
+<p class="ms-error" id="sub-error" hidden></p></fieldset>
+<fieldset class="ms-op" id="mul-set"><legend>Multiply</legend>
+<div role="group" aria-labelledby="mul-facts-l" aria-describedby="mul-facts-h"><span class="ms-label" id="mul-facts-l">Only the facts of</span>
+<div class="ms-chips"><label class="ms-chip"><input type="checkbox" name="mul-fact" value="0"><span>0</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="1"><span>1</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="2"><span>2</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="3"><span>3</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="4"><span>4</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="5"><span>5</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="6"><span>6</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="7"><span>7</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="8"><span>8</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="9"><span>9</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="10"><span>10</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="11"><span>11</span></label><label class="ms-chip"><input type="checkbox" name="mul-fact" value="12"><span>12</span></label></div>
+<p class="ms-help" id="mul-facts-h">Pick 7 and 8 to practice just the 7s and 8s. Leave all of them off to use the first number range.</p></div><div class="ms-range" id="mul-a-box" role="group" aria-labelledby="mul-a-l">
+<span class="ms-label" id="mul-a-l">First number</span>
+<span class="ms-pair"><label for="mul-a-from">from</label><input type="number" inputmode="numeric" step="1" min="0" max="99" id="mul-a-from" value="1">
+<label for="mul-a-to">to</label><input type="number" inputmode="numeric" step="1" min="0" max="99" id="mul-a-to" value="12"></span></div><div class="ms-range" id="mul-b-box" role="group" aria-labelledby="mul-b-l">
+<span class="ms-label" id="mul-b-l">Second number</span>
+<span class="ms-pair"><label for="mul-b-from">from</label><input type="number" inputmode="numeric" step="1" min="0" max="99" id="mul-b-from" value="1">
+<label for="mul-b-to">to</label><input type="number" inputmode="numeric" step="1" min="0" max="99" id="mul-b-to" value="12"></span></div>
+<p class="ms-error" id="mul-error" hidden></p></fieldset>
+<fieldset class="ms-op" id="div-set" hidden><legend>Divide</legend>
+<div role="group" aria-labelledby="div-facts-l" aria-describedby="div-facts-h"><span class="ms-label" id="div-facts-l">Only dividing by</span>
+<div class="ms-chips"><label class="ms-chip"><input type="checkbox" name="div-fact" value="1"><span>1</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="2"><span>2</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="3"><span>3</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="4"><span>4</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="5"><span>5</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="6"><span>6</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="7"><span>7</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="8"><span>8</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="9"><span>9</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="10"><span>10</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="11"><span>11</span></label><label class="ms-chip"><input type="checkbox" name="div-fact" value="12"><span>12</span></label></div>
+<p class="ms-help" id="div-facts-h">Pick 7 and 8 to divide only by 7 and 8. Leave all of them off to use the divide by range.</p></div><div class="ms-range" id="div-a-box" role="group" aria-labelledby="div-a-l">
+<span class="ms-label" id="div-a-l">Divide by</span>
+<span class="ms-pair"><label for="div-a-from">from</label><input type="number" inputmode="numeric" step="1" min="1" max="99" id="div-a-from" value="1">
+<label for="div-a-to">to</label><input type="number" inputmode="numeric" step="1" min="1" max="99" id="div-a-to" value="12"></span></div><div class="ms-range" id="div-b-box" role="group" aria-labelledby="div-b-l">
+<span class="ms-label" id="div-b-l">Answers</span>
+<span class="ms-pair"><label for="div-b-from">from</label><input type="number" inputmode="numeric" step="1" min="0" max="99" id="div-b-from" value="1">
+<label for="div-b-to">to</label><input type="number" inputmode="numeric" step="1" min="0" max="99" id="div-b-to" value="12"></span></div><label class="ms-check"><input type="checkbox" id="div-remainders"><span>Include problems with remainders</span></label>
+<p class="ms-error" id="div-error" hidden></p></fieldset>
+<fieldset><legend>Sheet</legend>
+<div class="ms-range"><label class="ms-label" for="count">Problems, 20 to 60</label><input type="number" inputmode="numeric" id="count" min="20" max="60" step="1" value="30"></div>
+<p class="ms-error" id="count-error" hidden></p>
+<div role="radiogroup" aria-labelledby="layout-l"><span class="ms-label" id="layout-l">Layout</span>
+<div class="ms-chips"><label class="ms-chip ms-wide"><input type="radio" name="layout" value="across" checked><span>Across</span></label><label class="ms-chip ms-wide"><input type="radio" name="layout" value="stacked"><span>Stacked</span></label></div>
+<p class="ms-help">Stacked puts one number above the other, and draws division with the long division sign.</p></div>
+<label class="ms-check"><input type="checkbox" id="large"><span>Large print, 20 problems to a page</span></label>
+<label class="ms-check"><input type="checkbox" id="key" checked><span>Print the answer key, on its own page</span></label></fieldset>
+<div class="ms-actions"><button class="copybtn" type="submit">Print</button>
+<button class="ms-second" type="button" id="again">New problems</button></div>
+</form>
+<div class="ms-side">
+<h2 id="preview" tabindex="-1">Preview</h2>
+<p class="ms-status" id="ms-status" role="status"></p>
+<div id="ms-pages" class="ms-pages"></div>
+</div>
+</div>
+<div class="wrap ms-more">
+<form class="ms-code" id="code-form" novalidate><h2>Print a sheet again</h2>
+<p id="code-help">Every sheet has a sheet code in small type at the bottom. Type it here to get the same problems in the same order, with the same settings.</p>
+<label class="ms-label" for="code">Sheet code</label>
+<div class="ms-coderow"><input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-help code-error"><button class="ms-second" type="submit">Open this sheet</button></div>
+<p class="ms-error" id="code-error" role="alert"></p></form>
+<div class="prose">
+<h2>How it picks problems</h2>
+<ul><li>No problem repeats until every problem your settings allow has been used. If your settings make fewer problems than you asked for, the note above the sheet says how many repeat.</li>
+<li>3 + 4 and 4 + 3 count as the same problem. So do 3 &times; 4 and 4 &times; 3.</li>
+<li>Subtraction answers stay at zero or above, and division comes out even, unless you turn those choices on.</li>
+<li>Fewer problems leave more room to work each one out.</li></ul>
+<h2>Printing</h2>
+<p>The sheet fits US Letter and A4 paper in portrait. Leave the scale in your print window at 100 percent. To keep a file instead, choose Save as PDF in the print window if your browser has it.</p>
+<h2>What this page keeps</h2>
+<p>Your browser makes the sheet. Your settings and the problems are not sent to us or saved, so write down the sheet code or keep the sheet if you want it again. Like the rest of this site, the page has a cookieless visit counter, described in the <a href="../../privacy/">privacy policy</a>.</p>
+<h2>Next to the sheets</h2>
+<ul><li><a href="../../printables/math-fluency-and-practice-tracker.html">Math Fluency and Practice Tracker</a>: a 9-page US Letter PDF with a grid to color in for each kind of fact, a practice sheet and a practice log. $6.99 on Etsy. The sheets here work without it.</li>
+<li><a href="../../diagnostics/math-placement-diagnostic.html">Where&#x27;s Your Math?</a>: a free placement check of about fifteen minutes that you run with an AI chat assistant. It gives a score out of 100 for understanding, such as fractions, ratios and word problems. It is not a speed test of math facts.</li></ul>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div><h3>Sold only on Etsy</h3>
+<p>Every guide is an instant download from our Etsy shop, HomeschoolAITutor. The guides are
+written with AI help, and you run them with an AI tutor of your choice.</p>
+<p><a href="https://homeschoolaitutor.etsy.com">Visit the Etsy shop</a></p>
+<p><a href="../../blog/index.html">Blog</a></p>
+<p>Questions: <a href="mailto:hello@homeschoolaitutor.com">hello@homeschoolaitutor.com</a></p>
+<p><a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a></p></div>
+<div><form class="subscribe" action="https://app.kit.com/forms/9983977/subscriptions" method="POST"><h3>Stay in the loop</h3><p>New guides and updates by email. Unsubscribe any time.</p><label class="sr" for="em">Email</label><input id="em" type="email" name="email_address" placeholder="you@example.com" required><button type="submit">Sign me up</button></form></div>
+<p class="subjects-all">Browse by subject: <a href='../../subjects/math.html'>Math</a> &middot; <a href='../../subjects/science.html'>Science</a> &middot; <a href='../../subjects/reading-and-writing.html'>Reading and writing</a> &middot; <a href='../../subjects/coding-and-media.html'>Coding and media</a> &middot; <a href='../../subjects/arts-and-making.html'>Arts and making</a> &middot; <a href='../../subjects/people-and-life.html'>People and life</a> &middot; <a href='../../subjects/history-and-the-world.html'>History and the world</a> &middot; <a href='../../subjects/work-and-career.html'>Work and career</a> &middot; <a href='../../subjects/home-and-hands.html'>Home and hands</a> &middot; <a href='../../subjects/food-and-drink.html'>Food and drink</a> &middot; <a href='../../subjects/mind-and-body.html'>Mind and body</a> &middot; <a href='../../subjects/music-and-art.html'>Music and art</a> &middot; <a href='../../subjects/ideas-and-science.html'>Ideas and science</a> &middot; <a href='../../subjects/college-admissions.html'>College admissions</a> &middot; <a href='../../subjects/ap-exams.html'>AP exams</a> &middot; <a href='../../subjects/graduate-school.html'>Graduate school</a> &middot; <a href='../../subjects/english-exams.html'>English exams</a> &middot; <a href='../../subjects/diplomas-credit-and-life.html'>Diplomas, credit and life</a></p>
+</div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7422966addd54beead21aba5c8c03657"}'></script>
+<script src="../../assets/site.js" defer></script>
+<script src="core.js" defer></script>
+<script src="page.js" defer></script></body></html>

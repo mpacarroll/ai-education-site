@@ -45,3 +45,11 @@ In-flight task state is separate: it lives in `.claude/state/handoff.md`, writte
 ## Blog
 
 The public site is static HTML (GitHub Pages, `CNAME` `homeschoolaitutor.com`, `.nojekyll`). Blog posts are Markdown in `posts/` and compiled by `python3 tools/build_blog.py` into `blog/index.html` and `blog/<slug>/index.html`. The same command inserts the Blog nav and footer link and the sitemap URLs. Commit the generated HTML. A catalog publish from the private repo's `tools/publish_site.sh` overwrites nav edits, so re-run the blog build afterward and keep `posts/`, `blog/`, and `tools/build_blog.py`.
+
+## Free printables
+
+`free/` (three PDFs, a page for each, the AP countdowns and an index) is generated. Words, links and page markup are in `tools/build_free.py`; the PDFs are drawn from HTML and CSS by `tools/free/make_pdfs.py`, which needs Playwright's Chromium, poppler and Pillow, and are committed with their preview images in `tools/free/files/`. After changing a design run `python3 tools/free/make_pdfs.py`, then `python3 tools/build_blog.py`, then `python3 tests/test_free.py`, and commit `tools/free/files/` and `free/` together.
+
+`tools/build_blog.py` runs `build_free.py`. A catalog publish deletes `free/` but keeps `tools/`, then runs `build_blog.py`, which puts back the folder, its sitemap lines and the link on `printables/index.html` without needing a browser. The AP exam countdowns (`free/ap-exam-2027-countdown/`, 14 PDFs and one page) work the same way: exam dates, section times and weekly text are in `tools/free/ap_countdown.py`, the page is in `tools/build_ap.py`, and `tests/test_ap_countdown.py` checks them. The dates are for May 2027 and came from College Board; read them again before making a set for another year. Never edit `free/` by hand: every build deletes it first. Keep `.html` files out of `tools/`, because the blog build and its test read every page in the repo.
+
+Pins for the posts are in `tools/pins/` (text in three CSV files, words on each picture in `pictures.json`, drawn by `draw_pins.py`; hq#3046, hq#3047). `tests/test_pin_pictures.py` ties every line on a picture to its article, so editing a pinned article may need a redraw. All 70 are on hold until their articles are live.

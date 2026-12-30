@@ -47,7 +47,7 @@ Now look only at sentences. Put a finger on each period and read back to the one
 1. Who or what is this about?
 2. What do they do, or what are they?
 
-If there is no answer to one of them, it is a piece of a sentence. *Because the dog was wet.* What about it?
+If there is no answer to one of them, it is a piece of a sentence. *Ran into the lake.* Who did? Watch for words like *because* and *when* as well. *Because the dog was wet* answers both questions and still leaves you waiting. What about it?
 
 If there are two or three complete answers with no period between them, it is a run-on. *We went to the lake it was cold my brother fell in.* Three sentences. Let your child choose where to break it.
 
@@ -122,9 +122,9 @@ It will sometimes count wrong, and it will sometimes call a perfectly good sente
 
 ## How long does it take?
 
-Expect the first few times to be slow and a bit grumpy. By the fourth or fifth piece, passes 1 and 3 should need no reminders. Periods in the right place take longer, often a couple of months, because it is a matter of hearing where a thought ends. Reading aloud every day, anything at all, does more for that than exercises do.
+Expect the first few times to be slow and a bit grumpy. By the fourth or fifth piece, passes 1 and 3 should need no reminders. Periods in the right place take longer, often a couple of months, because it is a matter of hearing where a thought ends. Reading aloud every day, anything at all, helps with that.
 
-If you would like the lessons that go under this routine, our course is [Grammar and Spelling That Stick](https://www.etsy.com/listing/4585383204): twelve weeks for about ages 8 to 12, one hour a week. It uses your child's own sentences, and it ends with a paragraph they have edited themselves. If the trouble is getting words onto the page at all, begin with [how to help a reluctant writer](/blog/help-a-reluctant-writer-at-home/).
+If you would like the lessons that go under this routine, our course is [Grammar and Spelling That Stick](https://homeschoolaitutor.etsy.com/listing/4585383204): twelve weeks for about ages 8 to 12, one hour a week. It uses your child's own sentences, and it ends with a paragraph they have edited themselves. If the trouble is getting words onto the page at all, begin with [how to help a reluctant writer](/blog/help-a-reluctant-writer-at-home/).
 
 If spelling stays very hard after a year or more of steady teaching, and above all if reading is slow as well, ask your pediatrician or a reading specialist about it. Some children need a different kind of teaching, and it works better when it starts early.
 

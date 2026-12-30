@@ -6,7 +6,7 @@ slug: catch-up-in-math-second-semester
 summary: Find the last place math was easy, repair from there, and spend twelve weeks on the few ideas that everything after them needs.
 ---
 
-A child who is behind in math is almost never behind in all of it. Usually one or two ideas went by too fast, and everything built on top of them has been shaky since. Find those, repair them, and the rest moves quicker than you would expect.
+A child who is behind in math is often not behind in all of it. Many times one or two ideas went by too fast, and everything built on top of them has been shaky since. Find those, repair them, and the rest moves quicker than you would expect.
 
 That is good news in January. You do not have time to repeat two years of math before summer. You do have time to fix two or three ideas.
 
@@ -85,7 +85,7 @@ You do not have to be the expert. You need to keep the time, stay calm, and ask 
 
 This is where an AI chat assistant can help, if you set it up properly. It does not get tired, and it will explain the same idea five ways. The risk is that it will also just give the answer if asked. Tell it first that it may not, and that your child must explain each step. The [tutor rules we use](/blog/how-to-let-your-homeschooler-use-chatgpt/) are free to copy, and there is a page for [math-anxious parents](/learn/homeschool-math-with-ai-for-math-anxious-parents.html).
 
-Our course for this is [Math That Makes Sense](https://www.etsy.com/listing/4584501192/homeschool-math-curriculum-12-week-ai): twelve weeks in the order of the table above, one hour a week, for about ages 9 to 14, with what to say written out. If the check shows your child is ready for more, [Algebra Made Clear](https://www.etsy.com/listing/4584638124/homeschool-algebra-curriculum-12-week-ai) is for about ages 12 to 16.
+Our course for this is [Math That Makes Sense](https://homeschoolaitutor.etsy.com/listing/4584501192/homeschool-math-curriculum-12-week-ai): twelve weeks in the order of the table above, one hour a week, for about ages 9 to 14, with what to say written out. If the check shows your child is ready for more, [Algebra Made Clear](https://homeschoolaitutor.etsy.com/listing/4584638124/homeschool-algebra-curriculum-12-week-ai) is for about ages 12 to 16.
 
 ## How to tell it is working
 
