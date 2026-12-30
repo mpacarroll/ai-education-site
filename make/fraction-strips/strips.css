@@ -1,0 +1,49 @@
+/* Fraction strip and number line maker (hq#2974). Site colors and type come from assets/site.css. */
+.fs-intro{padding-block:36px 6px}
+.fs-intro h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
+.fs-lede{font-size:19px;margin:0 0 14px;color:var(--muted)}
+.fs-tool{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:36px;align-items:start;padding-bottom:30px}
+.fs-form fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 14px;min-width:0}
+.fs-form legend{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);float:left;width:100%;padding:0;margin:0 0 10px}
+.fs-form legend+*{clear:both}
+.fs-label{display:block;font-weight:700;font-size:16px;margin:0 0 6px}
+.fs-help{font-size:15px;color:var(--muted);margin:6px 0 12px;overflow-wrap:anywhere}
+.fs-error{color:#A8281C;font-weight:700;font-size:16px;margin:12px 0 6px}
+.fs-error:empty{display:none}
+.fs-form input[type="text"],.fs-form select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:18px;color:var(--graphite);background:var(--sheet);border:2px solid var(--muted);border-radius:6px;padding:9px 12px;min-height:44px}
+.fs-form input[aria-invalid="true"]{border-color:#C0392B;outline-color:#C0392B}
+.fs-opt{display:flex;align-items:center;gap:10px;min-height:44px}
+.fs-opt input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--ink)}
+.fs-actions{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
+.fs-actions .copybtn{font-size:18px;padding:12px 30px;min-height:48px}
+.fs-second{font-family:var(--display);font-weight:700;font-size:16px;min-height:44px;padding:8px 18px;border-radius:6px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.fs-side h2{font-family:var(--display);color:var(--ink);font-size:26px;margin:0 0 6px}
+.fs-status{margin:0 0 12px;min-height:1.55em;color:var(--muted)}
+.fs-more{border-top:1px solid var(--line);padding-top:28px}
+@media (prefers-color-scheme:dark){.fs-error{color:#FF9C8F}.fs-form input[aria-invalid="true"]{border-color:#FF9C8F}}
+@media (max-width:900px){.fs-tool{grid-template-columns:minmax(0,1fr)}}
+
+.fs-form [hidden],.fs-side [hidden]{display:none}
+.fs-form :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.fs-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.fs-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fs-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+
+/* The paper. core.js gives every place in units of 1/96 inch from the corner of the paper. */
+.fs-frame{max-width:640px;background:#FFF;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.fs-frame svg{display:block;width:100%;height:auto}
+.fs-frame line{stroke:#000;fill:none}
+.fs-frame text{fill:#000;font-family:var(--body);font-weight:700}
+.fs-frame .fs-head{stroke-linecap:round}
+.fs-paperonly{display:none}
+
+@page{size:letter portrait;margin:0}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#FFF;margin:0;padding:0}
+  .top,.foot,.skip,.fs-intro,.fs-form,.fs-more,.fs-side>h2,.fs-status,noscript{display:none}
+  main,.fs-tool,.fs-side{display:block;margin:0;padding:0;max-width:none}
+  .fs-frame{width:8.5in;max-width:none;margin:0 auto;border:0;box-shadow:none;break-inside:avoid}
+  .fs-frame.fs-on-a4{width:210mm}
+  .fs-paperonly{display:block;color:#000;padding:.5in}
+}

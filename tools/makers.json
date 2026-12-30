@@ -20,6 +20,16 @@
     "alt": "The top of a printed sheet of cards with gray cut lines. The cards say aqua, terra, luna and stella in large bold letters."
   },
   {
+    "slug": "fraction-strips",
+    "today": "See how fractions compare",
+    "name": "Fraction strip and number line maker",
+    "makes": "fraction strips",
+    "get": "A page of fraction strips to cut out, all the same length, or a page of number lines with your own start, end and step.",
+    "suits": "A child learning fractions, decimals or numbers below zero. Blank ones are there for a child who can fill them in.",
+    "time": "About a minute. A page of strips is ready when the page opens. Cutting takes longer.",
+    "alt": "A printed sheet of fraction strips, one above the other. One whole is at the top, then rows from halves down to eighths, with a fraction on each part."
+  },
+  {
     "slug": "copywork",
     "today": "Practice handwriting or spelling",
     "name": "Copywork sheet maker",

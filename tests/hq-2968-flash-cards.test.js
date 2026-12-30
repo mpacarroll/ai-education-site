@@ -142,6 +142,24 @@ test('the kinds of divider', () => {
   assert.equal(one('a = b').note, '');
 });
 
+test('messy lists: a phone\'s curly quotes, a comma inside a number, and signs with = in them (hq#2973)', () => {
+  for (const [line, want] of [
+    ['\u201cParis, France\u201d,\u201ccapital city\u201d', ['Paris, France', 'capital city']],
+    ['\u201eParis, France\u201c, \u201ecapital, city\u201c', ['Paris, France', 'capital, city']],
+    ['Paris,\u201ca city, in France\u201d', ['Paris', 'a city, in France']],
+    ['\u201cHi,\u201d she said = greeting', ['\u201cHi,\u201d she said', 'greeting']],
+    ['1,000, one thousand', ['1,000', 'one thousand']],
+    ['one thousand, 1,000', ['one thousand', '1,000']],
+    ['1,234,567, a big number', ['1,234,567', 'a big number']],
+    ['10,100', ['10', '100']],
+    ['x >= 5, at least five', ['x >= 5', 'at least five']],
+    ['x <= 5 = at most five', ['x <= 5', 'at most five']],
+    ['aqua => water', ['aqua', 'water']],
+    ['sol == sun', ['sol', 'sun']],
+  ]) assert.deepEqual(pair(line), want, line);
+  assert.equal(one('1,000, one thousand').note, '');
+});
+
 test('no line is dropped without a word', () => {
   const got = F.read('a = b\r\n\r\njust words\n= c\nd =\n=\n\u2028e,f');
   assert.deepEqual(got.rows.map((r) => [r.line, !!r.why]), [[1, false], [3, true], [4, true], [5, true], [6, true], [8, false]]);
@@ -153,7 +171,7 @@ test('no line is dropped without a word', () => {
   assert.equal(many.rows.filter((r) => !r.why).length, F.MAX_CARDS);
   assert.ok(many.rows.slice(150).every((r) => /limit of 150/.test(r.why)));
   /* Any junk: each line that is not empty comes back once, with all its letters and digits. */
-  const bits = ['a', '7', '"', '""', ',', '=', ' - ', '\t', ' ', '\u05d0', '<', '&', '\\', "'"];
+  const bits = ['a', '7', '"', '""', '\u201c', '\u201d', '>', ',', '=', ' - ', '\t', ' ', '\u05d0', '<', '&', '\\', "'"];
   let seed = 5;
   const next = (n) => (seed = (seed * 48271) % 2147483647) % n;
   for (let i = 0; i < 20000; i++) {
@@ -168,7 +186,7 @@ test('no line is dropped without a word', () => {
 
 test('a very long line does not hang the page', () => {
   const start = Date.now();
-  F.read('"'.repeat(20000)); F.read('"a'.repeat(20000)); F.read(' '.repeat(20000) + 'x'); F.read(',  '.repeat(20000));
+  F.read('"'.repeat(20000)); F.read('"a'.repeat(20000)); F.read('\u201c'.repeat(20000)); F.read(',\u201ca'.repeat(20000)); F.read('='.repeat(20000)); F.read('1,000'.repeat(20000)); F.read(' '.repeat(20000) + 'x'); F.read(',  '.repeat(20000));
   assert.ok(Date.now() - start < 3000);
 });
 

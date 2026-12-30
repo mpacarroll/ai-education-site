@@ -21,19 +21,31 @@
   /* Reading the list ---------------------------------------------------- */
 
   var NAMES = { tab: 'tab', equals: 'equals sign', dash: 'dash with a space on each side', comma: 'comma' };
-  var FIND = { tab: /\t/g, equals: /=/g, dash: /[ \u00a0][-\u2013\u2014][ \u00a0]/g, comma: /[,\uff0c\u060c\u3001]/g };
+  var FIND = { tab: /\t/g, equals: /=+>?/g, dash: /[ \u00a0][-\u2013\u2014][ \u00a0]/g, comma: /[,\uff0c\u060c\u3001]/g };
+
+  /* Straight quotes, and the curly ones a phone types. */
+  var QUOTED = '"(?:[^"]|"")*"|[\\u201c\\u201e][^\\u201c\\u201d\\u201e]*[\\u201c\\u201d]';
+  var MASK = new RegExp('(^|[\\t=,]|[ ][-\\u2013\\u2014][ ])(\\s*)(' + QUOTED + ')(?=\\s*(?:[\\t=,]|$)|[ ][-\\u2013\\u2014][ ])', 'g');
 
   /* The same line with each quoted part blanked out, so a comma inside quotes is not a divider.
      A quoted part starts a side of the card and ends right before a divider or the line end. */
   function mask(line) {
-    return line.replace(/(^|[\t=,]|[ ][-\u2013\u2014][ ])(\s*)("(?:[^"]|"")*")(?=\s*(?:[\t=,]|$)|[ ][-\u2013\u2014][ ])/g, function (all, before, gap, quoted) {
+    return line.replace(MASK, function (all, before, gap, quoted) {
       return before + gap + quoted.replace(/[^]/g, '\u0001');
     });
   }
   function places(masked, kind) {
     var out = [], hit;
     FIND[kind].lastIndex = 0;
-    while ((hit = FIND[kind].exec(masked))) out.push({ at: hit.index, end: hit.index + hit[0].length });
+    while ((hit = FIND[kind].exec(masked))) {
+      /* The = in >=, <= and != is part of a math sign. */
+      if (kind === 'equals' && /[<>!]/.test(masked.charAt(hit.index - 1))) continue;
+      out.push({ at: hit.index, end: hit.index + hit[0].length });
+    }
+    /* 1,000, one thousand: a comma with a space after it is there, so 1,000 stays whole. */
+    if (kind === 'comma' && out.some(function (p) { return /^\s/.test(masked.slice(p.end, p.end + 1)); })) {
+      out = out.filter(function (p) { return !(/\d/.test(masked.charAt(p.at - 1)) && /^\d{3}(?!\d)/.test(masked.slice(p.end, p.end + 4))); });
+    }
     return out;
   }
   function isMinus(masked, p) {
@@ -41,8 +53,8 @@
   }
   function unquote(text) {
     var t = text.trim();
-    var m = /^"((?:[^"]|"")*)"$/.exec(t);
-    return (m ? m[1].replace(/""/g, '"') : t).replace(/\s+/g, ' ').trim();
+    var m = /^"((?:[^"]|"")*)"$/.exec(t), curly = /^[\u201c\u201e]([^\u201c\u201d\u201e]*)[\u201c\u201d]$/.exec(t);
+    return (m ? m[1].replace(/""/g, '"') : curly ? curly[1] : t).replace(/\s+/g, ' ').trim();
   }
 
   /* One line: {front, back, by, note} or {why}. kind is 'auto' or a divider name. */
