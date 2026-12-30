@@ -5,15 +5,13 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 
 | Kind | Listings | With no article |
 | --- | --- | --- |
-| course | 138 | 58 |
+| course | 138 | 52 |
 | bundle | 3 | 0 |
 | printable kit | 40 | 17 |
-| all | 181 | 75 |
+| all | 181 | 69 |
 
-## No article: course (58)
+## No article: course (52)
 
-- Ace AP Spanish Language, listing 4587981378, `packs/ap-spanish-language-12wk.html`
-- Ace AP U.S. Government, listing 4587983027, `packs/ap-us-government-12wk.html`
 - Fix Your Bike, listing 4588000998, `packs/bike-repair-12wk.html`
 - Build a Better Memory, listing 4588054497, `packs/build-a-better-memory-12wk.html`
 - Write to Get Things Done, listing 4588082506, `packs/business-writing-12wk.html`
@@ -28,7 +26,6 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 - Handle an Emergency, listing 4588060810, `packs/first-aid-basics-12wk.html`
 - Fix Anything, listing 4588017892, `packs/fix-anything-12wk.html`
 - Grow Something, listing 4588014809, `packs/gardening-12wk.html`
-- Ace the GRE, listing 4587933800, `packs/gre-prep-12wk.html`
 - The Art of Handwriting, listing 4588040574, `packs/handwriting-12wk.html`
 - The Hard Conversation, listing 4588081665, `packs/hard-conversations-12wk.html`
 - Declutter and Organize, listing 4588022154, `packs/home-organizing-12wk.html`
@@ -38,13 +35,11 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 - How Your Body Actually Works, listing 4588063174, `packs/how-your-body-works-12wk.html`
 - How Your Senses Work, listing 4588064786, `packs/how-your-senses-work-12wk.html`
 - IB Skills: Theory of Knowledge & the Extended Essay, listing 4587713603, `packs/ib-tok-extended-essay-12wk.html`
-- Ace the IELTS, listing 4587931125, `packs/ielts-prep-12wk.html`
 - Think Fast, Be Funny, listing 4588083879, `packs/improv-and-humor-12wk.html`
 - A Sharp Kitchen, listing 4588026586, `packs/knife-sharpening-12wk.html`
 - Your Language Partner, listing 4588105219, `packs/language-partner-12wk.html`
 - Find Your Voice, listing 4588037993, `packs/learn-to-sing-12wk.html`
 - Things Nobody Taught You, listing 4588107121, `packs/life-skills-12wk.html`
-- Ace the LSAT, listing 4587941914, `packs/lsat-prep-12wk.html`
 - Learn to Meditate, listing 4588066654, `packs/mindfulness-meditation-12wk.html`
 - How to Never Be Lost, listing 4588111099, `packs/natural-navigation-12wk.html`
 - The Physics of a Good Photo, listing 4588046686, `packs/physics-of-photography-12wk.html`
@@ -64,7 +59,6 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 - Get Strong, listing 4588071741, `packs/strength-training-basics-12wk.html`
 - Think in Positions, listing 4588126416, `packs/think-in-positions-12wk.html`
 - Thinking in Bets, listing 4588123163, `packs/thinking-in-bets-12wk.html`
-- Ace the TOEFL, listing 4587956120, `packs/toefl-prep-12wk.html`
 - Train Your Palate, listing 4588073411, `packs/train-your-palate-12wk.html`
 - Tell It in Video, listing 4588054498, `packs/video-editing-12wk.html`
 - Learn Watercolor, listing 4588052517, `packs/watercolor-painting-12wk.html`
@@ -112,7 +106,9 @@ None.
 | Ace AP Human Geography (4587968213) | `packs/ap-human-geography-12wk.html` | learn/homeschool-geography-curriculum.html, learn/self-study-ap-classes-at-home.html |
 | Ace AP Physics 1 (4587976204) | `packs/ap-physics-1-12wk.html` | blog/free-body-diagrams-for-homeschool-physics |
 | Ace AP Psychology (4587978948) | `packs/ap-psychology-12wk.html` | learn/ap-exam-prep-with-ai.html, learn/self-study-ap-classes-at-home.html, blog/ap-exam-study-plan-january-to-may |
+| Ace AP Spanish Language (4587981378) | `packs/ap-spanish-language-12wk.html` | blog/ap-spanish-language-study-plan-may-2027 |
 | Ace AP Statistics (4587985816) | `packs/ap-statistics-12wk.html` | blog/ap-exam-study-plan-january-to-may |
+| Ace AP U.S. Government (4587983027) | `packs/ap-us-government-12wk.html` | blog/ap-us-government-study-plan-may-2027 |
 | Ace AP U.S. History (4587992330) | `packs/ap-us-history-12wk.html` | learn/ap-exam-prep-with-ai.html, learn/homeschool-history-curriculum-high-school.html, learn/how-we-test.html, learn/self-study-ap-classes-at-home.html, blog/ap-exam-study-plan-january-to-may |
 | Ace AP World History (4587995950) | `packs/ap-world-history-12wk.html` | learn/homeschool-history-curriculum-high-school.html |
 | Ace the ASVAB (4587918446) | `packs/asvab-prep-12wk.html` | blog/asvab-study-plan-for-the-afqt |
@@ -142,16 +138,19 @@ None.
 | Mapping the World (4587709963) | `packs/geography-for-kids-12wk.html` | learn/homeschool-geography-curriculum.html |
 | Geometry You Can See (4585379474) | `packs/geometry-foundations-12wk.html` | learn/free-homeschool-math-placement-test.html, learn/homeschool-algebra-curriculum.html, learn/homeschool-math-with-ai-for-math-anxious-parents.html |
 | Grammar and Spelling That Stick (4585383204) | `packs/grammar-and-spelling-12wk.html` | learn/ai-tutor-prompts-that-dont-give-answers.html, learn/homeschool-grammar-curriculum.html, learn/homeschool-reading-level-check.html, learn/homeschool-writing-curriculum-middle-school.html, blog/help-a-reluctant-writer-at-home, blog/teach-your-child-to-edit-their-own-writing |
+| Ace the GRE (4587933800) | `packs/gre-prep-12wk.html` | blog/gre-study-plan-12-weeks |
 | Your First Guitar (4588033921) | `packs/guitar-first-steps-12wk.html` | learn/gifts-that-teach-a-skill.html, learn/guitar-first-steps-at-home.html |
 | The Handy Kid (4587770520) | `packs/handy-kid-12wk.html` | blog/teach-your-child-to-use-tools |
 | History Is an Argument (4585412690) | `packs/history-inquiry-12wk.html` | learn/homeschool-critical-thinking-curriculum.html, learn/homeschool-history-curriculum-high-school.html, learn/socratic-method-with-ai.html |
 | How to Do Honors-Level Work (4587711665) | `packs/honors-research-methods-12wk.html` | learn/ai-at-work-basics-for-teens.html |
 | How Sentences Actually Work (4588102021) | `packs/how-sentences-work-12wk.html` | blog/how-to-teach-sentence-structure |
+| Ace the IELTS (4587931125) | `packs/ielts-prep-12wk.html` | blog/ielts-study-plan-8-weeks |
 | Ace the ISEE and SSAT (4587947086) | `packs/isee-ssat-prep-12wk.html` | blog/how-to-teach-word-problems, blog/isee-or-ssat-which-test-and-how-to-prepare |
 | Learn to Knit and Crochet (4588023873) | `packs/knitting-and-crochet-12wk.html` | learn/gifts-that-teach-a-skill.html |
 | Speak First (4587720924) | `packs/language-immersion-12wk.html` | blog/teach-a-foreign-language-you-dont-speak |
 | Big Kid Skills (4587736807) | `packs/life-skills-for-kids-12wk.html` | learn/one-hour-a-week-homeschool-with-ai.html, learn/screen-time-rules-for-ai-tutoring.html |
 | Think Straight (4588109693) | `packs/logic-and-argument-12wk.html` | learn/socratic-method-with-ai.html |
+| Ace the LSAT (4587941914) | `packs/lsat-prep-12wk.html` | blog/lsat-study-plan-april-or-june-2027 |
 | Good Manners, Real Confidence (4587744032) | `packs/manners-for-kids-12wk.html` | learn/teaching-manners-with-an-ai-role-play.html |
 | Math That Makes Sense (4584501192) | `packs/math-foundations-12wk.html` | learn/ai-homeschool-curriculum.html, learn/ai-tutor-prompts-that-dont-give-answers.html, learn/best-free-ai-for-homeschool.html, learn/find-your-childs-starting-level.html, learn/free-homeschool-math-placement-test.html, learn/homeschool-algebra-curriculum.html, learn/homeschool-math-with-ai-for-math-anxious-parents.html, learn/homeschool-placement-test.html, learn/how-we-test.html, learn/use-chatgpt-as-a-homeschool-tutor.html, blog/catch-up-in-math-second-semester, blog/homeschool-second-semester-reset, blog/how-to-let-your-homeschooler-use-chatgpt, blog/start-homeschooling-mid-year, blog/teach-fractions-at-home-with-paper-strips |
 | Don't Get Fooled (4587745932) | `packs/media-literacy-for-kids-12wk.html` | learn/homeschool-critical-thinking-curriculum.html, learn/is-ai-safe-for-kids-homeschool-setup.html |
@@ -177,6 +176,7 @@ None.
 | Tell a Great Story (4587747213) | `packs/storytelling-for-kids-12wk.html` | learn/one-hour-a-week-homeschool-with-ai.html, learn/public-speaking-practice-for-kids.html, learn/teach-your-child-to-read-with-ai.html |
 | How to Study (4587754576) | `packs/study-skills-for-kids-12wk.html` | learn/sat-prep-with-a-free-ai-tutor.html, learn/screen-time-rules-for-ai-tutoring.html, blog/teach-middle-schooler-how-to-study |
 | Own Your Time (4588098232) | `packs/time-management-12wk.html` | learn/homeschool-record-keeping-with-ai.html |
+| Ace the TOEFL (4587956120) | `packs/toefl-prep-12wk.html` | blog/toefl-study-plan-new-format |
 | Learn Anything (4588124515) | `packs/tutor-for-anything-12wk.html` | learn/ai-homeschool-curriculum.html, learn/best-free-ai-for-homeschool.html, learn/socratic-method-with-ai.html |
 | A Bigger Vocabulary (4587722889) | `packs/vocabulary-for-kids-12wk.html` | learn/homeschool-grammar-curriculum.html, learn/homeschool-reading-level-check.html, learn/homeschool-vocabulary-curriculum.html |
 | Where Words Come From (4588130344) | `packs/where-words-come-from-12wk.html` | learn/homeschool-vocabulary-curriculum.html |

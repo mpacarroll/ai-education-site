@@ -55,6 +55,13 @@ EXAM_POSTS = {
     "isee-or-ssat-which-test-and-how-to-prepare": ("isee-ssat", "4587947086"),
     "clep-college-composition-study-plan": ("clep-college-composition", "4587924484"),
     "us-citizenship-test-study-plan": ("citizenship", "4587921576"),
+    # hq#3039: the last six exam guides that no article led to.
+    "gre-study-plan-12-weeks": ("gre", "4587933800"),
+    "lsat-study-plan-april-or-june-2027": ("lsat", "4587941914"),
+    "toefl-study-plan-new-format": ("toefl", "4587956120"),
+    "ielts-study-plan-8-weeks": ("ielts", "4587931125"),
+    "ap-us-government-study-plan-may-2027": ("ap-us-government", "4587983027"),
+    "ap-spanish-language-study-plan-may-2027": ("ap-spanish-language", "4587981378"),
 }
 
 # Listings whose own page is not packs/<check name>-12wk.html.
@@ -64,6 +71,10 @@ LISTING_PAGES = {
     "4587909671": "packs/act-prep-12wk.html",
     "4587921576": "packs/citizenship-test-12wk.html",
     "4587947086": "packs/isee-ssat-prep-12wk.html",
+    "4587933800": "packs/gre-prep-12wk.html",
+    "4587941914": "packs/lsat-prep-12wk.html",
+    "4587956120": "packs/toefl-prep-12wk.html",
+    "4587931125": "packs/ielts-prep-12wk.html",
     "4616714770": "printables/history-timeline-and-century-book.html",
 }
 
@@ -150,7 +161,7 @@ class BlogBuildTest(unittest.TestCase):
             sitemap.count("<loc>https://homeschoolaitutor.com/blog/how-to-let-your-homeschooler-use-chatgpt/</loc>"),
             1,
         )
-        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 37)
+        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 43)
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="blog/index.html">Blog</a>', home)
         nested = (ROOT / "packs" / "psat-prep-12wk.html").read_text(encoding="utf-8")
@@ -189,7 +200,7 @@ class BlogBuildTest(unittest.TestCase):
         build_blog.build()
         self.assertEqual(POST.read_text(encoding="utf-8"), before)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sitemap.count("/blog/"), 37)
+        self.assertEqual(sitemap.count("/blog/"), 43)
 
     def test_january_posts_link_real_pages_and_recorded_listings(self):
         # hq#2573. Every internal link opens a page that exists, and each post offers a next step.
@@ -265,6 +276,47 @@ class BlogBuildTest(unittest.TestCase):
             self.assertEqual((first.weekday(), (day - first).days), (0, 82))
             row = next(line for line in src.splitlines() if line.startswith(f"| {day:%B} {day.day}, 2027 |"))
             self.assertTrue(row.endswith(f"| {first:%B} {first.day} |"), row)
+
+    def test_lsat_and_ap_plans_fit_their_dates(self):
+        # hq#3039. Dates as listed on lsac.org and College Board, read December 29, 2026.
+        posts = {slug: (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8") for slug in EXAM_POSTS}
+        lsat = posts["lsat-study-plan-april-or-june-2027"]
+        for row, start, last in (
+            ("| April 2027 | April 8 to 10 | February 25 | January 18 | April 28 |", (1, 18), (4, 10)),
+            ("| June 2027 | June 9 to 12 | April 29 | March 22 | June 30 |", (3, 22), (6, 12)),
+        ):
+            self.assertIn(row, lsat)
+            self.assertEqual(date(2027, *start).weekday(), 0)
+            self.assertEqual((date(2027, *last) - date(2027, *start)).days, 82)
+        # Every dated block of weeks starts on a Monday, ends on a Sunday and follows the one before.
+        months = {"January": 1, "February": 2, "March": 3, "April": 4, "May": 5}
+        for slug, first, weeks, exam in (
+            ("ap-us-government-study-plan-may-2027", (2, 1), 12, (5, 4)),
+            ("ap-spanish-language-study-plan-may-2027", (1, 25), 15, (5, 13)),
+        ):
+            expected, done = date(2027, *first), 0
+            blocks = re.findall(
+                r"^## Weeks? (\d+)(?: (?:and|to) (\d+))?:.*\n\n(\w+) (\d+) to (?:(\w+) )?(\d+)\.", posts[slug], re.M
+            )
+            for start, end, month, day, end_month, end_day in blocks:
+                begins = date(2027, months[month], int(day))
+                ends = date(2027, months[end_month or month], int(end_day))
+                self.assertEqual((begins, int(start)), (expected, done + 1), slug)
+                done = int(end or start)
+                self.assertEqual((ends - begins).days + 1, 7 * (done - int(start) + 1), slug)
+                expected = date.fromordinal(ends.toordinal() + 1)
+            self.assertEqual(done, weeks, slug)
+            self.assertLessEqual(expected, date(2027, *exam), slug)
+
+    def test_ap_government_lists_are_complete(self):
+        # Course and exam description for fall 2026: 13 documents, 14 cases.
+        src = (ROOT / "posts" / "ap-us-government-study-plan-may-2027.md").read_text(encoding="utf-8")
+        table = src.split("| What it turns on | Cases |")[1].split("\n\n")[0]
+        self.assertEqual(table.count(" v. "), 14)
+        for name in ("Emancipation Proclamation", "Gettysburg Address", "Federalist No. 39", "The Wealth of Nations"):
+            self.assertIn(name, src.split("**Already on the list:**")[0])
+        points = [int(n) for n in re.findall(r"^\| Question \d: [^|]*, (\d) points", src, re.M)]
+        self.assertEqual(points, [3, 4, 4, 6])
 
     def test_pin_text_for_the_listing_posts(self):
         with (ROOT / "tools" / "pins" / "listing-posts.csv").open(encoding="utf-8", newline="") as handle:

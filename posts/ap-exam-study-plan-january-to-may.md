@@ -24,7 +24,7 @@ Most people prepare for an AP exam by rereading. It feels like work, and it is c
 
 This plan spends about a third of the time learning content and two thirds answering questions, checking them, and fixing what went wrong. If you remember one thing from this page, let it be that.
 
-If you know your exam, print its [free dated countdown](/free/ap-exam-2027-countdown/). There is one for each of 14 AP exams, with the twelve weeks counted back from its May 2027 date.
+If you know your exam, print its [free dated countdown](/free/ap-exam-2027-countdown/). There is one for each of 14 AP exams, with the twelve weeks counted back from its May 2027 date. Two exams changed this year and have plans of their own: [AP U.S. Government](/blog/ap-us-government-study-plan-may-2027/) and [AP Spanish Language](/blog/ap-spanish-language-study-plan-may-2027/).
 
 Plan on four to five hours a week for one exam: a longer session on the weekend and three shorter ones.
 
