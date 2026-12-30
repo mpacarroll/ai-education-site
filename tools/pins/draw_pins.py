@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Draw the pins in listing-posts.csv and january-course-posts.csv (hq#3046): images/<pin_id>.jpg, 1000 by 1500.
+"""Draw the pins in the CSV files named in SETS (hq#3046, hq#3047): images/<pin_id>.jpg, 1000 by 1500.
 
 pictures.json holds the words on each picture. The look is this site's, as in the January and February
 pins. No people, no generated pictures and no price. The script also fills in alt_text and image_file in
-the two CSV files, so the words on a picture and its alt text cannot drift apart.
+those CSV files, so the words on a picture and its alt text cannot drift apart.
 
 Usage: python3 tools/pins/draw_pins.py [pin_id ...]
-       With no ids it draws all of them and the two contact sheets. Needs Pillow and Chromium (CHROME).
+       With no ids it draws all of them and the contact sheets. Needs Pillow and Chromium (CHROME).
 """
 import csv
 import html
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -21,7 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = pathlib.Path(__file__).resolve().parent
 FONTS = HERE.parents[1] / "fonts"
 CHROME = os.environ.get("CHROME", "/opt/pw-browsers/chromium")
-SETS = ("listing-posts.csv", "january-course-posts.csv")
+SETS = ("listing-posts.csv", "january-course-posts.csv", "exam-study-plans.csv")
 BOARD, CHALK, PENCIL, INK, GRAPHITE, RED = "#20392F", "#EEF1EA", "#F2B33D", "#2A2108", "#24282C", "#B23A30"
 # background, text, headline
 THEMES = {
@@ -63,6 +64,11 @@ document.title=over()?'OVERFLOW':'fits '+f+' '+t;});</script>"""
 
 def esc(text):
     return html.escape(text, quote=False)
+
+
+def short(text):
+    """Table text, with "55 minutes" or "April 30" kept on one line."""
+    return re.sub(r"^(\d+|[A-Z][a-z]+) (minutes|percent|\d+)$", "\\1&nbsp;\\2", esc(text))
 
 
 def cell(row):
@@ -142,7 +148,7 @@ def body(pic):
             tag = "th" if i == 0 and pic.get("header") else "td"
             style = " style='width:66%;font-family:B;font-weight:400;line-height:1.25'" if pic.get("wide") else ""
             last = " style='font-family:D;font-weight:800'" if pic.get("wide") else ""
-            out += "<tr>" + "".join(f"<{tag}{style if j == 0 else last}>{esc(c)}</{tag}>" for j, c in enumerate(r)) + "</tr>"
+            out += "<tr>" + "".join(f"<{tag}{style if j == 0 else last}>{short(c)}</{tag}>" for j, c in enumerate(r)) + "</tr>"
         return f"<table>{out}</table>"
     if kind == "compare":
         tone = {"good": "", "bad": " bad", "dark": " dk" if pic["theme"] != "dark" else " hot", "quote": " hot" if pic["theme"] != "pencil" else ""}

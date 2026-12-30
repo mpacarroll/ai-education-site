@@ -1,4 +1,4 @@
-"""The 44 blog post pins (hq#3046): each line on a picture comes from its article."""
+"""The 70 blog post pins (hq#3046, hq#3047): each line on a picture comes from its article."""
 import csv
 import importlib.util
 import json
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PINS = ROOT / "tools" / "pins"
 PICS = json.loads((PINS / "pictures.json").read_text(encoding="utf-8"))
 ROWS = {}
-for name in ("listing-posts.csv", "january-course-posts.csv"):
+for name in ("listing-posts.csv", "january-course-posts.csv", "exam-study-plans.csv"):
     with (PINS / name).open(encoding="utf-8", newline="") as handle:
         ROWS.update({row["pin_id"]: row for row in csv.DictReader(handle)})
 LETTERS = re.compile(r"[^\W_]+")
@@ -52,7 +52,7 @@ class PinPictures(unittest.TestCase):
 
     def test_each_pin_has_a_picture_alt_text_and_is_on_hold(self):
         self.assertEqual(set(PICS), set(ROWS))
-        self.assertEqual(len(PICS), 44)
+        self.assertEqual(len(PICS), 70)
         self.assertEqual({p.stem for p in (PINS / "images").glob("*.jpg")}, set(PICS))
         spec = importlib.util.spec_from_file_location("draw_pins", PINS / "draw_pins.py")
         draw = importlib.util.module_from_spec(spec)
