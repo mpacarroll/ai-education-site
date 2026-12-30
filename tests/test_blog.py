@@ -64,8 +64,20 @@ EXAM_POSTS = {
     "ap-spanish-language-study-plan-may-2027": ("ap-spanish-language", "4587981378"),
 }
 
+# hq#3040: January posts for courses that no article led to: (free check, listing).
+JANUARY_COURSE_POSTS = {
+    "family-habits-that-last-past-january": ("science-of-habit", "4588068161"),
+    "learn-to-run-together-parent-and-teen": ("running-form", "4588064773"),
+    "reset-your-teens-sleep-schedule": ("science-of-sleep", "4588074318"),
+    "first-resume-for-a-homeschooled-teen": ("job-search", "4588090197"),
+    "declutter-your-homeschool-room": ("home-organizing", "4588022154"),
+    "life-skills-checklist-for-homeschool-teens": ("life-skills", "4588107121"),
+}
+ONE_LISTING_POSTS = {**LISTING_POSTS, **EXAM_POSTS, **JANUARY_COURSE_POSTS}
+
 # Listings whose own page is not packs/<check name>-12wk.html.
 LISTING_PAGES = {
+    "4588090197": "packs/resume-and-interview-12wk.html",
     "4587931304": "packs/ged-prep-12wk.html",
     "4587918446": "packs/asvab-prep-12wk.html",
     "4587909671": "packs/act-prep-12wk.html",
@@ -161,7 +173,7 @@ class BlogBuildTest(unittest.TestCase):
             sitemap.count("<loc>https://homeschoolaitutor.com/blog/how-to-let-your-homeschooler-use-chatgpt/</loc>"),
             1,
         )
-        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 43)
+        self.assertEqual(sitemap.count("<loc>https://homeschoolaitutor.com/blog/"), 49)
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="blog/index.html">Blog</a>', home)
         nested = (ROOT / "packs" / "psat-prep-12wk.html").read_text(encoding="utf-8")
@@ -200,7 +212,7 @@ class BlogBuildTest(unittest.TestCase):
         build_blog.build()
         self.assertEqual(POST.read_text(encoding="utf-8"), before)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sitemap.count("/blog/"), 43)
+        self.assertEqual(sitemap.count("/blog/"), 49)
 
     def test_january_posts_link_real_pages_and_recorded_listings(self):
         # hq#2573. Every internal link opens a page that exists, and each post offers a next step.
@@ -221,6 +233,7 @@ class BlogBuildTest(unittest.TestCase):
             "why-your-coffee-tastes-sour-or-bitter",
             *LISTING_POSTS,
             *EXAM_POSTS,
+            *JANUARY_COURSE_POSTS,
         ):
             src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
             for path in re.findall(r"(?:\]\(|href=\")(/[^)\"]*)", src):
@@ -232,7 +245,7 @@ class BlogBuildTest(unittest.TestCase):
             self.assertIn('class="cta"', src, slug)
 
     def test_listing_posts_help_first_and_link_one_listing(self):
-        for slug, (pack, listing) in {**LISTING_POSTS, **EXAM_POSTS}.items():
+        for slug, (pack, listing) in ONE_LISTING_POSTS.items():
             src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
             link = f"https://homeschoolaitutor.etsy.com/listing/{listing}"
             self.assertEqual(re.findall(r"https?://[a-z.]*etsy\.com[^)\"]*", src), [link], slug)
@@ -247,7 +260,7 @@ class BlogBuildTest(unittest.TestCase):
         rows = listing_coverage.coverage()
         self.assertTrue(all(row["id"] for row in rows))
         reached = {row["id"] for row in rows if row["articles"]}
-        for slug, (_, listing) in {**LISTING_POSTS, **EXAM_POSTS}.items():
+        for slug, (_, listing) in ONE_LISTING_POSTS.items():
             self.assertIn(listing, reached, slug)
 
     def test_exam_posts_say_what_was_read_and_promise_nothing(self):
@@ -263,7 +276,7 @@ class BlogBuildTest(unittest.TestCase):
     def test_exam_posts_leave_the_home_shelf_to_family_posts(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         index = (ROOT / "blog" / "index.html").read_text(encoding="utf-8")
-        for slug in EXAM_POSTS:
+        for slug in [*EXAM_POSTS, *JANUARY_COURSE_POSTS]:
             self.assertNotIn(f"blog/{slug}/", home, slug)
             self.assertIn(f"{slug}/", index, slug)
         self.assertIn("blog/start-homeschooling-mid-year/", home)
@@ -317,6 +330,54 @@ class BlogBuildTest(unittest.TestCase):
             self.assertIn(name, src.split("**Already on the list:**")[0])
         points = [int(n) for n in re.findall(r"^\| Question \d: [^|]*, (\d) points", src, re.M)]
         self.assertEqual(points, [3, 4, 4, 6])
+
+    def test_january_course_posts_say_who_the_course_is_for(self):
+        # hq#3040. The courses are written for adults, and the posts are for families.
+        for slug in JANUARY_COURSE_POSTS:
+            src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
+            pitch = next(par for par in src.split("\n\n") if "etsy.com/listing/" in par)
+            self.assertRegex(pitch, r"\badults?\b", slug)
+            self.assertRegex(pitch, r"(does not|promises no|cannot)", slug)
+        for slug in ("learn-to-run-together-parent-and-teen", "reset-your-teens-sleep-schedule"):
+            src = (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
+            self.assertIn("not medical advice", src, slug)
+
+    def test_january_tables_add_up(self):
+        def read(slug):
+            return (ROOT / "posts" / f"{slug}.md").read_text(encoding="utf-8")
+
+        # Couch to 5K, week 1, as printed on nhs.uk: 28 minutes 30 seconds, 8 of them running.
+        run = read("learn-to-run-together-parent-and-teen")
+        seconds = 0
+        for minutes, extra in re.findall(r"^\| (?:Warm up|Main part.*?|Last run|Cool down) \|.*\| (\d+) minutes?(?: (\d+) seconds)? \|$", run, re.M):
+            seconds += int(minutes) * 60 + int(extra or 0)
+        self.assertEqual(seconds, 28 * 60 + 30)
+        # The sleep table moves half an hour a day and always leaves nine hours in bed.
+        rows = re.findall(r"^\| (\d) \| (\d+):(\d+) \| (\d+):(\d+) \|$", read("reset-your-teens-sleep-schedule"), re.M)
+        self.assertEqual(len(rows), 7)
+        ups = []
+        for _, up_h, up_m, out_h, out_m in rows:
+            up, out = int(up_h) * 60 + int(up_m), int(out_h) % 12 * 60 + int(out_m)
+            out -= 720 if out >= 600 else 0  # 10:00 to 11:59 is the evening before
+            self.assertEqual(up - out, 9 * 60)
+            ups.append(up)
+        self.assertEqual([a - b for a, b in zip(ups, ups[1:])], [30, 30, 30, 30, 30, 0])
+        # The checklist says thirty.
+        listed = [int(n) for n in re.findall(r"^(\d+)\. ", read("life-skills-checklist-for-homeschool-teens"), re.M)]
+        self.assertEqual(listed, list(range(1, 31)))
+
+    def test_pin_text_for_the_january_course_posts(self):
+        with (ROOT / "tools" / "pins" / "january-course-posts.csv").open(encoding="utf-8", newline="") as handle:
+            pins = list(csv.DictReader(handle))
+        self.assertEqual(len({pin["title"] for pin in pins}), 12)
+        for slug in JANUARY_COURSE_POSTS:
+            self.assertEqual(sum(f"/blog/{slug}/" in pin["link"] for pin in pins), 2, slug)
+        for pin in pins:
+            self.assertTrue(pin["status"].startswith("hold"), pin["pin_id"])
+            self.assertEqual(pin["date"], "", pin["pin_id"])
+            self.assertLessEqual(len(pin["title"]), 100, pin["pin_id"])
+            self.assertLessEqual(len(pin["description"]), 500, pin["pin_id"])
+            self.assertNotRegex(pin["title"] + pin["description"], "[!\u2013\u2014\u2018\u2019\u201c\u201d]")
 
     def test_pin_text_for_the_listing_posts(self):
         with (ROOT / "tools" / "pins" / "listing-posts.csv").open(encoding="utf-8", newline="") as handle:

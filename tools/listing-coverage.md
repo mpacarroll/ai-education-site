@@ -5,12 +5,12 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 
 | Kind | Listings | With no article |
 | --- | --- | --- |
-| course | 138 | 52 |
+| course | 138 | 46 |
 | bundle | 3 | 0 |
-| printable kit | 40 | 17 |
-| all | 181 | 69 |
+| printable kit | 40 | 15 |
+| all | 181 | 61 |
 
-## No article: course (52)
+## No article: course (46)
 
 - Fix Your Bike, listing 4588000998, `packs/bike-repair-12wk.html`
 - Build a Better Memory, listing 4588054497, `packs/build-a-better-memory-12wk.html`
@@ -28,7 +28,6 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 - Grow Something, listing 4588014809, `packs/gardening-12wk.html`
 - The Art of Handwriting, listing 4588040574, `packs/handwriting-12wk.html`
 - The Hard Conversation, listing 4588081665, `packs/hard-conversations-12wk.html`
-- Declutter and Organize, listing 4588022154, `packs/home-organizing-12wk.html`
 - Fix It Yourself, listing 4588019169, `packs/home-repair-12wk.html`
 - How Cities Work, listing 4588100363, `packs/how-cities-work-12wk.html`
 - How the Internet Actually Works, listing 4588108392, `packs/how-the-internet-works-12wk.html`
@@ -39,7 +38,6 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 - A Sharp Kitchen, listing 4588026586, `packs/knife-sharpening-12wk.html`
 - Your Language Partner, listing 4588105219, `packs/language-partner-12wk.html`
 - Find Your Voice, listing 4588037993, `packs/learn-to-sing-12wk.html`
-- Things Nobody Taught You, listing 4588107121, `packs/life-skills-12wk.html`
 - Learn to Meditate, listing 4588066654, `packs/mindfulness-meditation-12wk.html`
 - How to Never Be Lost, listing 4588111099, `packs/natural-navigation-12wk.html`
 - The Physics of a Good Photo, listing 4588046686, `packs/physics-of-photography-12wk.html`
@@ -47,12 +45,8 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 - Say It So They Listen, listing 4588085811, `packs/public-speaking-12wk.html`
 - Read the Room, listing 4588093542, `packs/read-the-room-12wk.html`
 - Read the Sky, listing 4588118908, `packs/read-the-sky-12wk.html`
-- Land the Interview, listing 4588090197, `packs/resume-and-interview-12wk.html`
-- Learn to Run, listing 4588064773, `packs/running-form-12wk.html`
 - The Science of Baking, listing 4588027135, `packs/science-of-baking-12wk.html`
 - The Science of Focus, listing 4588071012, `packs/science-of-focus-12wk.html`
-- The Science of Habit, listing 4588068161, `packs/science-of-habit-12wk.html`
-- The Science of Sleep, listing 4588074318, `packs/science-of-sleep-12wk.html`
 - See Like an Artist, listing 4588052286, `packs/see-like-an-artist-12wk.html`
 - Read Faster, Remember More, listing 4588115599, `packs/speed-reading-12wk.html`
 - Read the Night Sky, listing 4588117265, `packs/stargazing-astronomy-12wk.html`
@@ -69,9 +63,8 @@ An article is a page in `learn/` or a post in `blog/`. Product, subject, age and
 
 None.
 
-## No article: printable kit (17)
+## No article: printable kit (15)
 
-- 2027 Goals and Habit Planner, listing 4616700386, `printables/2027-goals-and-habit-planner.html`
 - 2027 Homeschool Calendar, listing 4616709326, `printables/2027-homeschool-calendar.html`
 - Ancient History Unit Study, listing 4616726368, `printables/ancient-history-unit-study.html`
 - Birds and Nature Unit Study Workbook, listing 4616717652, `printables/birds-and-nature-unit-study.html`
@@ -80,7 +73,6 @@ None.
 - Garden and Spring Nature Planner, listing 4616723762, `printables/garden-and-spring-nature-planner.html`
 - Holiday Family Activity Pack, listing 4616698577, `printables/holiday-family-activity-pack.html`
 - Homeschool Meal Planner, listing 4616703735, `printables/homeschool-meal-planner.html`
-- Homeschool Portfolio Binder, listing 4616708768, `printables/homeschool-portfolio-binder.html`
 - Language Study Tracker, listing 4616712715, `printables/language-study-tracker.html`
 - Little Years Homeschool Log, listing 4616716729, `printables/little-years-homeschool-log.html`
 - Thankful Journal, listing 4616701209, `printables/thankful-journal.html`
@@ -142,13 +134,15 @@ None.
 | Your First Guitar (4588033921) | `packs/guitar-first-steps-12wk.html` | learn/gifts-that-teach-a-skill.html, learn/guitar-first-steps-at-home.html |
 | The Handy Kid (4587770520) | `packs/handy-kid-12wk.html` | blog/teach-your-child-to-use-tools |
 | History Is an Argument (4585412690) | `packs/history-inquiry-12wk.html` | learn/homeschool-critical-thinking-curriculum.html, learn/homeschool-history-curriculum-high-school.html, learn/socratic-method-with-ai.html |
+| Declutter and Organize (4588022154) | `packs/home-organizing-12wk.html` | blog/declutter-your-homeschool-room |
 | How to Do Honors-Level Work (4587711665) | `packs/honors-research-methods-12wk.html` | learn/ai-at-work-basics-for-teens.html |
 | How Sentences Actually Work (4588102021) | `packs/how-sentences-work-12wk.html` | blog/how-to-teach-sentence-structure |
 | Ace the IELTS (4587931125) | `packs/ielts-prep-12wk.html` | blog/ielts-study-plan-8-weeks |
 | Ace the ISEE and SSAT (4587947086) | `packs/isee-ssat-prep-12wk.html` | blog/how-to-teach-word-problems, blog/isee-or-ssat-which-test-and-how-to-prepare |
 | Learn to Knit and Crochet (4588023873) | `packs/knitting-and-crochet-12wk.html` | learn/gifts-that-teach-a-skill.html |
 | Speak First (4587720924) | `packs/language-immersion-12wk.html` | blog/teach-a-foreign-language-you-dont-speak |
-| Big Kid Skills (4587736807) | `packs/life-skills-for-kids-12wk.html` | learn/one-hour-a-week-homeschool-with-ai.html, learn/screen-time-rules-for-ai-tutoring.html |
+| Things Nobody Taught You (4588107121) | `packs/life-skills-12wk.html` | blog/life-skills-checklist-for-homeschool-teens |
+| Big Kid Skills (4587736807) | `packs/life-skills-for-kids-12wk.html` | learn/one-hour-a-week-homeschool-with-ai.html, learn/screen-time-rules-for-ai-tutoring.html, blog/life-skills-checklist-for-homeschool-teens |
 | Think Straight (4588109693) | `packs/logic-and-argument-12wk.html` | learn/socratic-method-with-ai.html |
 | Ace the LSAT (4587941914) | `packs/lsat-prep-12wk.html` | blog/lsat-study-plan-april-or-june-2027 |
 | Good Manners, Real Confidence (4587744032) | `packs/manners-for-kids-12wk.html` | learn/teaching-manners-with-an-ai-role-play.html |
@@ -167,9 +161,13 @@ None.
 | Speak Up (4587745565) | `packs/public-speaking-for-kids-12wk.html` | learn/public-speaking-practice-for-kids.html |
 | Read to Understand (4584491357) | `packs/reading-comprehension-12wk.html` | learn/find-your-childs-starting-level.html, learn/homeschool-critical-thinking-curriculum.html, learn/homeschool-placement-test.html, learn/homeschool-reading-comprehension-curriculum.html, learn/homeschool-reading-level-check.html, learn/teach-your-child-to-read-with-ai.html, learn/use-chatgpt-as-a-homeschool-tutor.html, blog/homeschool-second-semester-reset, blog/how-to-let-your-homeschooler-use-chatgpt, blog/reading-comprehension-questions-for-any-book, blog/start-homeschooling-mid-year |
 | Learning to Read (4585381669) | `packs/reading-fundamentals-12wk.html` | learn/find-your-childs-starting-level.html, learn/homeschool-reading-comprehension-curriculum.html, learn/homeschool-reading-level-check.html, learn/teach-your-child-to-read-with-ai.html |
+| Land the Interview (4588090197) | `packs/resume-and-interview-12wk.html` | blog/first-resume-for-a-homeschooled-teen |
+| Learn to Run (4588064773) | `packs/running-form-12wk.html` | blog/learn-to-run-together-parent-and-teen |
 | Ace the SAT (4587953908) | `packs/sat-prep-12wk.html` | learn/how-we-test.html, learn/sat-prep-for-homeschoolers.html, learn/sat-prep-with-a-free-ai-tutor.html |
 | Little Scientist (4587723748) | `packs/science-experiments-for-kids-12wk.html` | learn/ai-tutor-prompts-that-dont-give-answers.html, learn/homeschool-science-curriculum-middle-school.html, learn/homeschool-science-fair-ideas.html, learn/homeschool-science-with-ai.html, learn/one-hour-a-week-homeschool-with-ai.html |
 | Ace the Science Fair (4587720337) | `packs/science-fair-12wk.html` | learn/homeschool-science-fair-ideas.html, learn/homeschool-science-with-ai.html |
+| The Science of Habit (4588068161) | `packs/science-of-habit-12wk.html` | blog/family-habits-that-last-past-january |
+| The Science of Sleep (4588074318) | `packs/science-of-sleep-12wk.html` | blog/reset-your-teens-sleep-schedule |
 | Build a Second Brain (4588096556) | `packs/second-brain-12wk.html` | learn/homeschool-record-keeping-with-ai.html |
 | Mend and Make (4588033952) | `packs/sewing-and-mending-12wk.html` | blog/homeschool-sewing-curriculum-guide |
 | Don't Get Fooled by Numbers (4588119771) | `packs/statistics-real-life-12wk.html` | learn/homeschool-math-with-ai-for-math-anxious-parents.html |
@@ -182,12 +180,14 @@ None.
 | Where Words Come From (4588130344) | `packs/where-words-come-from-12wk.html` | learn/homeschool-vocabulary-curriculum.html |
 | Write Like You Mean It (4585370955) | `packs/writing-literacy-12wk.html` | learn/best-free-ai-for-homeschool.html, learn/homeschool-writing-curriculum-middle-school.html, learn/use-chatgpt-as-a-homeschool-tutor.html, blog/help-a-reluctant-writer-at-home |
 | Make Something People Want (4587781597) | `packs/young-makers-12wk.html` | learn/homeschool-coding-with-ai.html |
+| 2027 Goals and Habit Planner (4616700386) | `printables/2027-goals-and-habit-planner.html` | blog/family-habits-that-last-past-january |
 | Attendance and Hours Log (4616719958) | `printables/attendance-and-hours-log.html` | learn/best-free-ai-for-homeschool.html, blog/homeschool-second-semester-reset, blog/start-homeschooling-mid-year |
 | Christmas and Winter Evenings (4616710571) | `printables/christmas-and-winter-evenings.html` | learn/gifts-that-teach-a-skill.html |
 | Daily Rhythm and Morning Basket (4616696277) | `printables/daily-rhythm-and-morning-basket.html` | learn/is-ai-safe-for-kids-homeschool-setup.html, learn/one-hour-a-week-homeschool-with-ai.html |
 | Handwriting Practice Pages Kit (4616715507) | `printables/handwriting-practice-pages.html` | learn/teach-your-child-to-read-with-ai.html |
 | High School Credits and Transcript (4616712994) | `printables/high-school-credits-and-transcript.html` | learn/ap-exam-prep-with-ai.html, learn/homeschool-history-curriculum-high-school.html, learn/homeschool-record-keeping-template.html, learn/sat-prep-with-a-free-ai-tutor.html |
 | History Timeline and Century Book (4616714770) | `printables/history-timeline-and-century-book.html` | blog/how-to-make-a-history-timeline |
+| Homeschool Portfolio Binder (4616708768) | `printables/homeschool-portfolio-binder.html` | blog/declutter-your-homeschool-room |
 | Homeschool Record Keeping Kit (4616699806) | `printables/homeschool-record-keeping-kit.html` | learn/find-your-childs-starting-level.html, learn/free-homeschool-math-placement-test.html, learn/homeschool-record-keeping-template.html, learn/use-chatgpt-as-a-homeschool-tutor.html, blog/start-homeschooling-mid-year |
 | Homeschool Weekly Planner 2026-27 (4616690291) | `printables/homeschool-weekly-planner.html` | learn/best-free-ai-for-homeschool.html, learn/homeschool-record-keeping-template.html, learn/one-hour-a-week-homeschool-with-ai.html, learn/use-chatgpt-as-a-homeschool-tutor.html |
 | Human Body Unit Study (4616722476) | `printables/human-body-unit-study.html` | learn/homeschool-science-with-ai.html |
