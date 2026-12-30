@@ -41,7 +41,7 @@ The multiple choice questions break down like this:
 
 Notice what comes last. People prepare for this exam by drilling grammar, and grammar on its own is a tenth of the questions. Revision is four tenths.
 
-The multiple choice section and the two essays together each count for half. At least two college teachers read each essay. Because people do the scoring, results come one to two weeks later, not on the day. Leave room for that if you have a deadline.
+The multiple choice section and the two essays together each count for half. At least two college teachers read each essay. Because people do the scoring, results are not ready on the day. College Board's pages say one to two weeks in one place and two to three in another, and colleges can get theirs later still. Check the [score dates table](https://clep.collegeboard.org/scores/college-composition-scoring-score-availability-dates) before you book, and leave a month if you have a deadline.
 
 ## Eight weeks, four hours a week
 

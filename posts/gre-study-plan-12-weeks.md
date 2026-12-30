@@ -61,7 +61,7 @@ After two weeks you will have a list. Count the lines of each kind. Someone with
 
 The math stops at about a second course in high school algebra. There is no trigonometry and no calculus. What you will find is arithmetic, algebra, geometry and data analysis, asked in ways that reward thinking before calculating.
 
-ETS publishes a free 100-page Math Review. Do not read it from the front. Take your list, go to the sections you missed, and work the exercises there.
+ETS publishes a free, book-length Math Review. Do not read it from the front. Take your list, go to the sections you missed, and work the exercises there.
 
 Then practice the question type that surprises people most. You are given two amounts and asked which is greater, or whether it is impossible to tell. Try this one:
 

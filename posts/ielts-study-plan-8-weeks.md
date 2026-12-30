@@ -28,7 +28,7 @@ Do not decide by which sounds easier. Ask the university, employer or immigratio
 | Writing | 60 minutes, 2 tasks | Task 1 is different |
 | Speaking | 11 to 14 minutes, with an examiner | Yes |
 
-One thing changed recently. From the middle of 2026 IELTS stopped offering the paper test, and moved to computer at different times in different countries. Some places let you write the Writing answers by hand, an option called Writing on Paper. So practice reading and listening on a screen, whatever your older cousin did. If you type slowly, ten minutes of typing a day is part of your English plan.
+One thing changed recently. From the middle of 2026 IELTS stopped offering the paper test, and moved to computer at different times in different countries. Some places let you write the Writing answers by hand, an option called Writing on Paper. It is not offered for IELTS for UKVI. So practice reading and listening on a screen, whatever your older cousin did. If you type slowly, ten minutes of typing a day is part of your English plan.
 
 ## How the band is worked out
 

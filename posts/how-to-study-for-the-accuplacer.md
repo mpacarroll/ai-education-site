@@ -107,7 +107,7 @@ An AI chat assistant is useful here, because the skills are narrow and you need 
 
 Check its answers now and then with a calculator. It makes mistakes, and it cannot predict your placement. Only the practice tests come from the people who write the real one. If your trouble is getting started at all, [how to study](/blog/teach-middle-schooler-how-to-study/) was written for younger students, but the method is the same.
 
-If you have more time and want a full plan, our guide [Ace the ACCUPLACER](https://homeschoolaitutor.etsy.com/listing/4587912670) covers twelve weeks with the prompts included, the essay too. It is not official material and does not promise a placement.
+If you have more time and want a full plan, our guide [Ace the ACCUPLACER](https://homeschoolaitutor.etsy.com/listing/4587912670) covers twelve weeks with the prompts included, the essay too. It does not teach the Advanced Algebra and Functions test in depth, so use College Board's free practice for that one. It is not official material and does not promise a placement.
 
 <div class="ctabox">
 <p>The free ACCUPLACER placement check takes 15 to 20 minutes with an AI tutor and shows which skills to start with. There is no sign-up.</p>

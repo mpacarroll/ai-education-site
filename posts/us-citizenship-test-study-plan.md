@@ -25,7 +25,7 @@ If you have not filed yet, you will take the 2025 test. Both are spoken, not wri
 
 Get your list from USCIS, the government office that gives the test. It is free: here are the [128 questions for the 2025 test](https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf), and the [study page with both versions](https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test). Never pay for the list itself.
 
-**If you are 65 or older** and have been a lawful permanent resident for 20 years or more, you study only the 20 questions marked with a star. The officer asks 10 and you need 6. You can take the civics test in the language of your choice.
+**If you were 65 or older when you filed**, and had been a lawful permanent resident for at least 20 years by then, you study only the 20 questions marked with a star. The officer asks 10 and you need 6. You can take the civics test in the language of your choice.
 
 ## The English part
 
@@ -65,7 +65,7 @@ Now several other questions on the list become easy as well, because they are ab
 
 ## Some answers change, so check the date
 
-A few answers depend on who holds office: the President, the Vice President, the Speaker of the House, your governor, your senators. You must give the name of the person serving **on the day of your interview**.
+A few answers depend on who holds office: the President, the Vice President, the Speaker of the House, the Chief Justice, your governor, your senators and your representative. For the last two, look at senate.gov and house.gov. Some of these can change in January 2027. You must give the name of the person serving **on the day of your interview**.
 
 Do not learn those from a book, a video or a chatbot. Look at the USCIS [test updates page](https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates) two weeks before, and again the night before. If your state or the country has just had an election, look twice.
 

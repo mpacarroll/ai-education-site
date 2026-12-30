@@ -29,6 +29,8 @@ Many schools accept either one. Some want one in particular, and that settles it
 | Wrong answers | No penalty | Lose a quarter of a point |
 | How often | Once in each of three seasons a year | Several, with limits for each format |
 
+The SSAT also ends with a short experimental section, 16 questions in 15 minutes, that does not count.
+
 Look at the first row again. The ISEE level goes by the grade your child is **applying to**. The SSAT level goes by the grade your child is **in now**. It is an easy way to register for the wrong one.
 
 The essay is not scored on either test, but it is written for the schools to read. Take it seriously.
@@ -42,7 +44,7 @@ Give your child a short sample of both and watch.
 - **The SSAT may suit** a child with a strong vocabulary who likes word relationships. Half of its verbal section is analogies.
 - **The ISEE may suit** a child who is steadier in math, or who gets anxious about whether to guess. It has more math, and its verbal section uses sentence completions, which give some context.
 
-Free samples are easy to find. The ISEE page has [free sample tests at every level](https://www.admission.org/assessments/isee/preparation), and the SSAT has a [free mini practice test](https://www.admission.org/assessments/ssat/ssat-practice). Do not agonize. Pick one within a week, because preparing for both is how children burn out.
+Free samples are easy to find. The ISEE page has [free sample tests at every level](https://www.admission.org/assessments/isee/preparation), and the SSAT has a [free mini practice test](https://www.admission.org/assessments/ssat/ssat-practice) of only 30 questions. Do not agonize. Pick one within a week, because preparing for both is how children burn out.
 
 ## Teach the guessing rule early
 
@@ -66,7 +68,7 @@ Keep it to four short sessions a week, 30 to 40 minutes each. A tired child lear
 
 **Week 6: reading.** One passage a day. Ask two questions: what is the main point, and which line proves your answer? If your child does not enjoy the passages, take turns reading aloud.
 
-**Week 7: a full rehearsal.** The whole test in one morning, with the real breaks. Bring a snack. Review it the next day, not the same day.
+**Week 7: a full rehearsal.** The whole test in one morning, with the real breaks. Bring a snack. Review it the next day, not the same day. For the SSAT, a full-length practice test is paid, so look for a guide book at the library first.
 
 **Week 8: light.** Two short sessions on weak spots. One essay with a clock. Then stop three days before the test.
 

@@ -25,7 +25,7 @@ The exam is fully digital, in the Bluebook app, and takes about 2 hours and 30 m
 | Listening | 25 questions in 40 minutes | 25% |
 | Reading | 30 questions in 40 minutes | 25% |
 
-The first two rows add up to 35%. They are also the only part of the exam you can prepare in full before you sit down.
+The first two rows add up to 35%. Both come from a project you research beforehand. You can prepare the talk in full. The four questions you will hear for the first time on the day.
 
 ## The project, in plain words
 
@@ -59,7 +59,7 @@ February 8 to March 7. Pick your topic by the end of week 3. Start with the sour
 
 Read in Spanish and take notes in Spanish. If you translate everything in your head, you will still be translating with a microphone in front of you.
 
-In the same weeks, do one timed reading set and one timed listening set. The exam uses articles, charts, interviews, reports, instructions and presentations, so change the kind each time.
+In the same weeks, do one timed reading set and one timed listening set. Reading uses articles, charts, literary texts and promotional material. Listening uses interviews, reports, instructions, presentations and audio with a chart. Change the kind each time.
 
 ## Weeks 7 to 9: the essay
 

@@ -9,7 +9,7 @@ summary: The GED is four separate exams, so you never have to be ready for all o
 
 The GED is not one enormous exam. It is four smaller ones, and you can take them on different days, in any order. That changes how to study. You do not need to be ready for everything. You need to be ready for one.
 
-This plan takes twelve weeks at about five hours a week. It fits an adult with a job, a parent studying after bedtime, or a teen whose state allows it. If you only have three hours a week, use the same steps and give it twenty weeks.
+This plan takes twelve weeks at about four hours a week. It fits an adult with a job, a parent studying after bedtime, or a teen whose state allows it. If you only have three hours a week, use the same steps and give it sixteen weeks.
 
 ## What you are facing
 
@@ -42,7 +42,7 @@ Do not study first. Mark every miss with one of three letters:
 - **K**: I did not know how to do it.
 - **S**: I knew it and slipped.
 
-Now choose your order. Start with the subject you are closest to passing. A pass in week 4 does more for your nerve than a perfect plan does. Put your hardest subject second, while you are still fresh, and not last.
+Now choose your order. Start with the subject you are closest to passing. An early pass does more for your nerve than a perfect plan does. Put your hardest subject second, while you are still fresh, and not last.
 
 For many people that looks like social studies, math, science, language arts. Yours may differ.
 

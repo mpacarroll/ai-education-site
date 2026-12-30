@@ -7,7 +7,7 @@ slug: lsat-study-plan-april-or-june-2027
 summary: The LSAT changes its layout in August 2027. April and June are the last tests in the current one. A 12-week plan with dates, four free official tests, and a way to review that works.
 ---
 
-The LSAT is getting a new layout in August 2027. The questions stay the same kind, and the score still runs from 120 to 180. What changes is how the sections are arranged. Registration has closed for January and for the regular February test. That leaves two dates in the current layout: April and June.
+The LSAT is getting a new layout in August 2027. The questions stay the same kind, and the score still runs from 120 to 180. What changes is how the sections are arranged. Registration for January closed on December 1, and for the regular February test on December 29. That leaves two dates in the current layout: April and June.
 
 This plan takes twelve weeks at eight to ten hours a week. That is a real commitment, and it suits someone who is starting fresh or nearly so.
 
@@ -20,7 +20,7 @@ This plan takes twelve weeks at eight to ten hours a week. That is a real commit
 
 Those are the dates for the United States and Canada. Test days elsewhere are different, and the Law School Admission Council, which runs the test, says its dates can change. Look at [the LSAC dates page](https://www.lsac.org/lsat/lsat-dates-deadlines) before you book travel or time off.
 
-If you can choose, April has one large advantage. If it goes badly, June is still there, in the layout you already know.
+If you can choose, April has one large advantage. If it goes badly, June is still there, in the layout you already know. Watch the calendar, though. April scores come out on April 28 and June registration closes on April 29, so be ready to decide that day.
 
 ## What you are facing
 
@@ -48,7 +48,7 @@ Four is not many, so plan them now. Use one in week 1, one in week 8, one in wee
 
 Take the first one timed, before you study anything. It will probably feel terrible. It is supposed to be a photograph, not a verdict.
 
-Then put the clock away for a month. Speed on this test comes from seeing the argument clearly, and you cannot hurry that part.
+Then put the clock away until week 8. Speed on this test comes from seeing the argument clearly, and you cannot hurry that part.
 
 ## Weeks 3 to 6: learn to take an argument apart
 
@@ -60,7 +60,7 @@ Try it on this one:
 
 *Every cafe on Main Street that stayed open late last year earned more than it did the year before. So staying open late raises a cafe's income.*
 
-The conclusion is the last sentence. The reason is the first. What is missing? We were never told about the cafes that closed early. Perhaps they earned more too, because a new office opened on the corner. The author needs you to believe that they did not.
+The conclusion is the last sentence. The reason is the first. What is missing? We were never told about the cafes that closed early. Perhaps they earned more too, because a new office opened on the corner. The author needs you to believe that the late hours made the difference, and not something that lifted every cafe.
 
 That gap is what most of the questions are about. Some ask you to name it. Some ask what would make it worse, or what would fill it. If you can say the gap before you read the choices, the choices stop pulling you around.
 

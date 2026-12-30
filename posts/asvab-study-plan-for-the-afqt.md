@@ -20,7 +20,7 @@ So the order is simple. Get the four right first. Then study the parts that matc
 | Word Knowledge | 15 | 9 minutes |
 | Paragraph Comprehension | 10 | 27 minutes |
 
-Some people also get a few unscored tryout questions in some parts, with extra time to do them.
+At a test site, everyone also gets unscored tryout questions in two to four parts of the full test, up to 15 in each, with extra time. So some parts may be longer than this table.
 
 Look at the clock in that table. Arithmetic Reasoning gives you more than three and a half minutes a question. Word Knowledge gives you 36 seconds. These need different practice: slow and careful for the first, quick for the second.
 

@@ -50,7 +50,7 @@ If you have an older prep book, use it for skills and not for timing.
 - **Reading**: I misread the question.
 - **Clock**: I ran out of time, or rushed.
 
-Then count. Most students find that one section and one letter explain half of the points they lost. That is the plan for the next month.
+Then count. Often one section and one letter explain a large share of the points lost. That is the plan for the next month.
 
 ## Weeks 3 to 8: two skills a week
 
@@ -89,7 +89,7 @@ Now check by going forward. 20 percent of 50 is 10, and 50 minus 10 is 40. Check
 
 **Week 10.** Your weakest section only. Three timed sections across the week, each reviewed the same day.
 
-**Week 11.** Practice Test 4 at the weekend, with everything you will bring: photo ID, sharpened number 2 pencils if you test on paper, and a permitted calculator. Look up your calculator on ACT's list. Finding out at the door is a bad way to learn.
+**Week 11.** Practice Test 4 at the weekend, with everything you will bring: photo ID, your printed admission ticket, sharpened number 2 pencils if you test on paper, a permitted calculator, and a charged laptop and charger if you registered to test on your own device. Look up your calculator on ACT's list. Finding out at the door is a bad way to learn.
 
 **Week 12.** Light work. Thirty minutes a day from your own list of misses, and nothing new. Stop on Thursday. Set out your things on Friday, and go to bed.
 
@@ -105,7 +105,7 @@ If your first practice test is far from where you want to be, April is the kinde
 
 You do not need to remember any trigonometry.
 
-1. Handle registration and the photo upload early.
+1. Handle registration and the photo upload early. For April 10 the photo is due by April 5, or ACT cancels the registration.
 2. Keep the clock, and keep the house quiet for it.
 3. Ask once a week, "What did you find out about your misses?" and listen.
 4. Do not compare the score to anyone else's.
