@@ -42,6 +42,10 @@ In-flight task state is separate: it lives in `.claude/state/handoff.md`, writte
 
 <!-- repo-knowledge: content below this line is preserved by sync-repo.sh -->
 
+## Before you change anything
+
+Every file in this repository can be read by anyone. Test a change with the `verify` skill (`.claude/skills/verify/SKILL.md`) and cite it when you say the change is ready. The principles are in `.claude/docs/`: `PRODUCT.md`, `DESIGN.md` and `SECURITY.md`. Keep notes under `.claude/`, not in a new top-level folder: a catalog publish replaces the top level.
+
 ## Blog
 
 The public site is static HTML (GitHub Pages, `CNAME` `homeschoolaitutor.com`, `.nojekyll`). Blog posts are Markdown in `posts/` and compiled by `python3 tools/build_blog.py` into `blog/index.html` and `blog/<slug>/index.html`. The same command inserts the Blog nav and footer link and the sitemap URLs. Commit the generated HTML. A catalog publish from the private repo's `tools/publish_site.sh` overwrites nav edits, so re-run the blog build afterward and keep `posts/`, `blog/`, and `tools/build_blog.py`.
